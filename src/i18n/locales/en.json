@@ -1,0 +1,79 @@
+{
+  "common": {
+    "skip": "Skip to main content",
+    "explore": "Explore research",
+    "join": "Join us",
+    "learnMore": "Learn more",
+    "viewAll": "View all",
+    "email": "Email",
+    "menu": "Menu",
+    "close": "Close",
+    "opensNew": "Opens in a new tab"
+  },
+  "home": {
+    "eyebrow": "ROBOT VISION LAB",
+    "researchEyebrow": "Research",
+    "scheduleEyebrow": "From the lab",
+    "scheduleTitle": "Upcoming paper talks"
+  },
+  "research": {
+    "eyebrow": "ROBOT VISION LAB",
+    "title": "Research",
+    "focus": "Research focus",
+    "approachTitle": "One continuous research loop",
+    "steps": {
+      "observe": "Observe",
+      "represent": "Represent",
+      "act": "Act"
+    }
+  },
+  "people": {
+    "eyebrow": "ROBOT VISION LAB",
+    "title": "People",
+    "roles": {
+      "pi": "Principal Investigator",
+      "postdoc": "Postdoctoral Researchers",
+      "phd": "PhD Students",
+      "master": "Master's Students",
+      "undergrad": "Undergraduate Researchers",
+      "alumni": "Alumni"
+    },
+    "sampleNote": "Showing v0.1.0 sample data. Member details can be updated directly in people.yaml."
+  },
+  "publications": {
+    "eyebrow": "ROBOT VISION LAB",
+    "title": "Publications",
+    "all": "All",
+    "filter": "Filter by year",
+    "featured": "Featured research",
+    "paper": "Paper",
+    "code": "Code",
+    "doi": "DOI",
+    "sampleNote": "Showing v0.1.0 sample publication data."
+  },
+  "schedule": {
+    "eyebrow": "ROBOT VISION LAB",
+    "title": "Paper Talk Schedule",
+    "track": "Track",
+    "weekOf": "Week of",
+    "presentedBy": "Presented by",
+    "upNext": "Up Next",
+    "thisWeek": "This week",
+    "sampleNote": "Showing a v0.1.0 sample schedule. Entries can be updated directly in schedule.yaml."
+  },
+  "join": {
+    "eyebrow": "ROBOT VISION LAB",
+    "title": "Join Us",
+    "contactTitle": "Start a conversation",
+    "location": "Lab location",
+    "phone": "Phone",
+    "social": "Around the web",
+    "visitMap": "Open map",
+    "emailUs": "Email the lab"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "There is nothing at this address.",
+    "back": "Return home"
+  }
+}

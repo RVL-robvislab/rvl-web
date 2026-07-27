@@ -1,0 +1,76 @@
+name: Robot Vision Lab
+shortName: RVL
+affiliation:
+  zh: 機器人視覺實驗室
+  en: Robot Vision Lab
+nav:
+  home:
+    zh: 首頁
+    en: Home
+  research:
+    zh: 研究
+    en: Research
+  people:
+    zh: 成員
+    en: People
+  publications:
+    zh: 論文
+    en: Publications
+  schedule:
+    zh: 排程
+    en: Schedule
+  join:
+    zh: 加入我們
+    en: Join us
+researchAreas:
+  - id: perception
+    number: "01"
+    title:
+      zh: 機器人感知
+      en: Robot Perception
+    summary:
+      zh: 融合視覺、深度與多模態感測，讓機器理解動態、開放的真實場景。
+      en: Fusing vision, depth, and multimodal sensing so robots can understand dynamic, open-world scenes.
+    topics:
+      - Object detection
+      - Semantic understanding
+      - Sensor fusion
+    accent: blue
+  - id: spatial
+    number: "02"
+    title:
+      zh: 3D 視覺與空間智慧
+      en: 3D Vision & Spatial Intelligence
+    summary:
+      zh: 從影像與點雲重建三維世界，研究定位、建圖與可泛化的空間表徵。
+      en: Reconstructing 3D worlds from images and point clouds through localization, mapping, and generalizable spatial representations.
+    topics:
+      - SLAM
+      - Scene reconstruction
+      - Neural representations
+    accent: violet
+  - id: embodied
+    number: "03"
+    title:
+      zh: 具身學習與控制
+      en: Embodied Learning & Control
+    summary:
+      zh: 結合感知、推理與動作，讓機器人能從互動中持續學習並完成複雜任務。
+      en: Connecting perception, reasoning, and action so robots can learn through interaction and complete complex tasks.
+    topics:
+      - Robot learning
+      - Reinforcement learning
+      - Vision-language-action
+    accent: coral
+contact:
+  email: rvl-lab@example.edu
+  phone: +886-2-XXXX-XXXX
+  address:
+    zh: 10608台北市忠孝東路三段一號宏裕科技研究大樓 14樓 1421實驗室
+    en: Room R000, Engineering Building, University Campus, Taiwan
+  mapUrl: https://maps.google.com/
+social:
+  - label: GitHub
+    url: https://github.com/
+  - label: Google Scholar
+    url: https://scholar.google.com/

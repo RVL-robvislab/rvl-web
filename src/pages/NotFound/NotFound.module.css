@@ -1,0 +1,14 @@
+.page {
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+}
+
+.page h1 {
+  max-width: 900px;
+  margin: 24px 0 54px;
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+}

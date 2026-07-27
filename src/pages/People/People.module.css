@@ -1,0 +1,126 @@
+.groups {
+  display: grid;
+  gap: clamp(90px, 12vw, 170px);
+}
+
+.groupTitle {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+
+.groupTitle > span {
+  color: var(--faint);
+  font-size: 0.72rem;
+}
+
+.peopleGrid {
+  display: grid;
+  gap: 52px 22px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 24px;
+}
+
+.person {
+  display: grid;
+  gap: 26px;
+}
+
+.portrait {
+  overflow: hidden;
+  aspect-ratio: 4 / 4.65;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-large);
+  background:
+    radial-gradient(circle at 67% 28%, #f8ebe2 0 10%, transparent 36%),
+    linear-gradient(145deg, #d9e3eb, #e8e4ef 52%, #f5dacd);
+}
+
+.portrait span {
+  display: grid;
+  width: 42%;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, white 42%, transparent);
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  font-size: clamp(2rem, 4vw, 4rem);
+  letter-spacing: -0.08em;
+  backdrop-filter: blur(10px);
+}
+
+.personInfo h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.title,
+.bio {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.bio {
+  max-width: 550px;
+  margin-top: 20px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 24px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.74rem;
+  text-transform: capitalize;
+}
+
+.pi {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.85fr) 1.15fr;
+  align-items: end;
+}
+
+.pi .personInfo {
+  padding-bottom: clamp(20px, 3vw, 44px);
+}
+
+.pi .personInfo h2 {
+  font-size: clamp(2.1rem, 4.2vw, 4.7rem);
+}
+
+.pi .portrait {
+  aspect-ratio: 1.1;
+}
+
+.group:first-child .peopleGrid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 850px) {
+  .peopleGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pi {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .peopleGrid {
+    grid-template-columns: 1fr;
+  }
+}

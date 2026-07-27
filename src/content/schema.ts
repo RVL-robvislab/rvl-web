@@ -1,0 +1,100 @@
+import { z } from "zod";
+
+export const localizedTextSchema = z.object({
+  zh: z.string().min(1),
+  en: z.string().min(1),
+});
+
+const nonEmptyStringSchema = z.string().min(1);
+
+export const siteConfigSchema = z.object({
+  name: z.string().min(1),
+  shortName: z.string().min(1),
+  affiliation: localizedTextSchema,
+  nav: z.object({
+    home: localizedTextSchema,
+    research: localizedTextSchema,
+    people: localizedTextSchema,
+    publications: localizedTextSchema,
+    schedule: localizedTextSchema,
+    join: localizedTextSchema,
+  }),
+  researchAreas: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        number: z.string().min(1),
+        title: localizedTextSchema,
+        summary: localizedTextSchema,
+        topics: z.array(z.string().min(1)).min(1),
+        accent: z.enum(["blue", "violet", "coral"]),
+      }),
+    )
+    .min(1),
+  contact: z.object({
+    email: z.string().min(1),
+    phone: z.string().min(1),
+    address: localizedTextSchema,
+    mapUrl: nonEmptyStringSchema,
+  }),
+  social: z.array(
+    z.object({
+      label: z.string().min(1),
+      url: nonEmptyStringSchema,
+    }),
+  ),
+});
+
+export const personSchema = z.object({
+  id: z.string().min(1),
+  name: localizedTextSchema,
+  role: z.enum(["pi", "postdoc", "phd", "master", "undergrad", "alumni"]),
+  title: localizedTextSchema,
+  bio: localizedTextSchema.optional(),
+  links: z
+    .object({
+      email: nonEmptyStringSchema.optional(),
+      github: nonEmptyStringSchema.optional(),
+      scholar: nonEmptyStringSchema.optional(),
+    })
+    .optional(),
+});
+
+export const publicationSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  authors: z.array(z.string().min(1)).min(1),
+  venue: z.string().min(1),
+  year: z.number().int().min(1900).max(2200),
+  tags: z.array(z.string().min(1)).default([]),
+  featured: z.boolean().default(false),
+  links: z
+    .object({
+      pdf: nonEmptyStringSchema.optional(),
+      doi: nonEmptyStringSchema.optional(),
+      code: nonEmptyStringSchema.optional(),
+    })
+    .optional(),
+});
+
+export const scheduleEntrySchema = z.object({
+  id: z.string().min(1),
+  weekOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date"),
+  track: z.enum(["A", "B"]),
+  presenterId: z.string().min(1),
+  paper: z.object({
+    title: z.string().min(1),
+    venue: z.string().min(1).optional(),
+    link: nonEmptyStringSchema.optional(),
+  }),
+});
+
+export const peopleSchema = z.array(personSchema);
+export const publicationsSchema = z.array(publicationSchema);
+export const scheduleSchema = z.array(scheduleEntrySchema);
+
+export type LocalizedText = z.infer<typeof localizedTextSchema>;
+export type SiteConfig = z.infer<typeof siteConfigSchema>;
+export type Person = z.infer<typeof personSchema>;
+export type Publication = z.infer<typeof publicationSchema>;
+export type ScheduleEntry = z.infer<typeof scheduleEntrySchema>;

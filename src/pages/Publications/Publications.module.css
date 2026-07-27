@@ -1,0 +1,140 @@
+.section {
+  margin-bottom: var(--section-space);
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filters button {
+  min-width: 58px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 9px 14px;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.filters button:hover,
+.filters .active {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.list {
+  margin-top: 30px;
+}
+
+.publication {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: 70px 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(40px, 6vw, 82px) 0;
+}
+
+.index {
+  color: var(--faint);
+  font-size: 0.72rem;
+}
+
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.tags em {
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--blue) 14%, var(--surface-light));
+  color: var(--blue);
+  font-style: normal;
+  padding: 5px 9px;
+}
+
+.main h2 {
+  max-width: 900px;
+  margin: 24px 0 20px;
+  font-size: clamp(1.65rem, 2.8vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.main > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 42px;
+}
+
+.bottom ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bottom li {
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  padding: 6px 10px;
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 620px) {
+  .filterHeader,
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .publication {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+}

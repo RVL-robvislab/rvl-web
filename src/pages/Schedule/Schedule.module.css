@@ -1,0 +1,230 @@
+.pageHeading {
+  border-bottom: 1px solid var(--line);
+  padding: clamp(46px, 5vw, 70px) 0;
+}
+
+.pageHeading h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 3.8vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.section {
+  margin-top: clamp(28px, 3vw, 42px);
+  margin-bottom: var(--section-space);
+}
+
+@media (max-width: 680px) {
+  .pageHeading {
+    padding: 42px 0;
+  }
+}
+
+/* Up next: the nearest upcoming week gets a distinct, larger treatment */
+
+.upNext {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-large);
+  background: var(--surface-light);
+  padding: clamp(24px, 3vw, 36px);
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.upNextDate {
+  margin: 6px 0 22px;
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+.upNextGrid {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.upNextSlot {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  border-left: 3px solid var(--blue);
+  padding-left: 18px;
+}
+
+.upNextSlot.b {
+  border-left-color: var(--coral);
+}
+
+.upNextSlot h3 {
+  margin: 4px 0 6px;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.paperLine {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  width: 52px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blue) 14%, var(--surface-light));
+  color: var(--blue);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.upNextSlot.b .avatar {
+  background: color-mix(in srgb, var(--coral) 16%, var(--surface-light));
+  color: var(--coral);
+}
+
+/* Full-term timeline: compact rows so the whole schedule stays scannable */
+
+.table {
+  border-top: 1px solid var(--line);
+}
+
+.monthDivider {
+  margin: 0;
+  padding: 26px 0 10px;
+  color: var(--faint);
+  letter-spacing: 0.1em;
+}
+
+.todayMarker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: var(--blue);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.todayMarker::before,
+.todayMarker::after {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--blue) 35%, transparent);
+  content: "";
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 84px repeat(2, 1fr);
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 10px;
+  border-radius: 12px;
+}
+
+.row.active {
+  background: color-mix(in srgb, var(--blue) 6%, transparent);
+  border-bottom-color: transparent;
+}
+
+.rowDate {
+  color: var(--faint);
+  font-size: 0.82rem;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  border-left: 3px solid var(--blue);
+  padding-left: 12px;
+}
+
+.slot.b {
+  border-left-color: var(--coral);
+}
+
+.slotAvatar {
+  flex-shrink: 0;
+  display: grid;
+  width: 34px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blue) 14%, var(--surface-light));
+  color: var(--blue);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.slot.b .slotAvatar {
+  background: color-mix(in srgb, var(--coral) 16%, var(--surface-light));
+  color: var(--coral);
+}
+
+.slotBody {
+  min-width: 0;
+}
+
+.slotBody strong {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.slotBody span {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.slotLink {
+  flex-shrink: 0;
+  display: grid;
+  width: 28px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+  .upNextGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .rowDate {
+    padding-left: 12px;
+  }
+
+  .slotBody strong,
+  .slotBody span {
+    white-space: normal;
+  }
+}

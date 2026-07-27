@@ -1,0 +1,54 @@
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(72px, 9vw, 124px) max(24px, calc((100vw - var(--max-width)) / 2))
+    clamp(64px, 8vw, 104px);
+}
+
+.content {
+  width: 100%;
+  padding-left: 22px;
+}
+
+.hero h1 {
+  margin: 20px 0 0;
+  font-size: clamp(2.8rem, 5.6vw, 5.8rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.hero::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(24px, calc((100vw - var(--max-width)) / 2));
+  width: 3px;
+  content: "";
+}
+
+.blue::before {
+  background: var(--blue);
+}
+
+.violet::before {
+  background: var(--violet);
+}
+
+.coral::before {
+  background: var(--coral);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 58px 16px 64px;
+  }
+
+  .hero::before {
+    left: 16px;
+  }
+
+  .content {
+    padding-left: 18px;
+  }
+}

@@ -1,0 +1,69 @@
+- id: prof-lin
+  name:
+    zh: 林教授
+    en: Prof. Lin
+  role: pi
+  title:
+    zh: 實驗室主持人・教授
+    en: Principal Investigator · Professor
+  bio:
+    zh: 研究領域涵蓋電腦視覺、機器學習與智慧機器人。
+    en: Research interests span computer vision, machine learning, and intelligent robotics.
+  links:
+    email: mailto:prof.lin@example.edu
+    scholar: https://scholar.google.com/
+- id: yu-chen
+  name:
+    zh: 陳予
+    en: Yu Chen
+  role: phd
+  title:
+    zh: 博士生・3D 視覺
+    en: PhD Student · 3D Vision
+  links:
+    email: mailto:yu.chen@example.edu
+    github: https://github.com/
+- id: wei-tsai
+  name:
+    zh: 蔡維
+    en: Wei Tsai
+  role: phd
+  title:
+    zh: 博士生・機器人學習
+    en: PhD Student · Robot Learning
+  links:
+    email: mailto:wei.tsai@example.edu
+- id: an-li
+  name:
+    zh: 李安
+    en: An Li
+  role: master
+  title:
+    zh: 碩士生・機器人感知
+    en: Master's Student · Robot Perception
+  links:
+    github: https://github.com/
+- id: jia-wu
+  name:
+    zh: 吳嘉
+    en: Jia Wu
+  role: master
+  title:
+    zh: 碩士生・多模態學習
+    en: Master's Student · Multimodal Learning
+- id: min-hsu
+  name:
+    zh: 許敏
+    en: Min Hsu
+  role: undergrad
+  title:
+    zh: 大學部研究生
+    en: Undergraduate Researcher
+- id: rui-wang
+  name:
+    zh: 王睿
+    en: Rui Wang
+  role: alumni
+  title:
+    zh: 校友・現任職於 Robotics Co.
+    en: Alumni · Now at Robotics Co.

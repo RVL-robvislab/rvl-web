@@ -1,0 +1,48 @@
+- id: 2026-08-03-a
+  weekOf: "2026-08-03"
+  track: A
+  presenterId: yu-chen
+  paper:
+    title: Generative World Models for Robot Learning
+    venue: RSS 2026
+    link: https://example.com/papers/world-models
+- id: 2026-08-03-b
+  weekOf: "2026-08-03"
+  track: B
+  presenterId: wei-tsai
+  paper:
+    title: Open-Vocabulary Mobile Manipulation
+    venue: ICRA 2026
+    link: https://example.com/papers/mobile-manipulation
+- id: 2026-08-10-a
+  weekOf: "2026-08-10"
+  track: A
+  presenterId: an-li
+  paper:
+    title: Neural Fields in Dynamic Environments
+    venue: CVPR 2026
+    link: https://example.com/papers/neural-fields
+- id: 2026-08-10-b
+  weekOf: "2026-08-10"
+  track: B
+  presenterId: jia-wu
+  paper:
+    title: Vision-Language-Action Models at Scale
+    venue: CoRL 2025
+    link: https://example.com/papers/vla
+- id: 2026-08-17-a
+  weekOf: "2026-08-17"
+  track: A
+  presenterId: min-hsu
+  paper:
+    title: Learning Dexterity from Human Videos
+    venue: NeurIPS 2025
+    link: https://example.com/papers/dexterity
+- id: 2026-08-17-b
+  weekOf: "2026-08-17"
+  track: B
+  presenterId: yu-chen
+  paper:
+    title: Universal Feature Fields for 3D Scenes
+    venue: ECCV 2026
+    link: https://example.com/papers/feature-fields

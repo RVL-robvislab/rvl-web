@@ -1,0 +1,57 @@
+- id: scene-foundation
+  title: Learning Generalizable 3D Scene Representations for Embodied Agents
+  authors:
+    - Yu Chen
+    - Wei Tsai
+    - RVL Team
+  venue: CVPR
+  year: 2026
+  tags:
+    - 3D Vision
+    - Embodied AI
+  featured: true
+  links:
+    pdf: https://example.com/papers/scene-representations.pdf
+    code: https://github.com/
+- id: active-perception
+  title: Active Multimodal Perception in Dynamic Indoor Environments
+  authors:
+    - An Li
+    - Yu Chen
+    - RVL Team
+  venue: ICRA
+  year: 2026
+  tags:
+    - Perception
+    - Robotics
+  featured: true
+  links:
+    doi: https://doi.org/10.0000/example
+- id: language-navigation
+  title: Language-Guided Navigation with Persistent Spatial Memory
+  authors:
+    - Wei Tsai
+    - Jia Wu
+    - RVL Team
+  venue: CoRL
+  year: 2025
+  tags:
+    - Robot Learning
+    - Vision-Language
+  featured: false
+  links:
+    pdf: https://example.com/papers/language-navigation.pdf
+    code: https://github.com/
+- id: robust-slam
+  title: Robust Neural SLAM under Appearance and Motion Changes
+  authors:
+    - Yu Chen
+    - RVL Team
+  venue: IROS
+  year: 2025
+  tags:
+    - SLAM
+    - 3D Vision
+  featured: false
+  links:
+    pdf: https://example.com/papers/robust-slam.pdf

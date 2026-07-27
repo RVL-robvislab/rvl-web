@@ -1,0 +1,123 @@
+.card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.visual {
+  position: relative;
+  overflow: hidden;
+  height: clamp(110px, 13vw, 180px);
+}
+
+.visual span {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 50%;
+}
+
+.visual span:nth-child(1) {
+  top: 16%;
+  left: 16%;
+  width: 58%;
+  aspect-ratio: 1;
+}
+
+.visual span:nth-child(2) {
+  right: 10%;
+  bottom: -30%;
+  width: 60%;
+  aspect-ratio: 1;
+}
+
+.visual span:nth-child(3) {
+  top: 23%;
+  right: 20%;
+  width: 20%;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, white 50%, transparent);
+  border: 0;
+  filter: blur(1px);
+}
+
+.blue .visual {
+  background: linear-gradient(145deg, #b7dcff, #eff7ff 70%);
+}
+
+.violet .visual {
+  background: linear-gradient(145deg, #d1c4ff, #f2efff 70%);
+}
+
+.coral .visual {
+  background: linear-gradient(145deg, #ffc8b8, #fff0e8 70%);
+}
+
+.body {
+  padding: clamp(24px, 2.5vw, 36px);
+}
+
+.number {
+  display: block;
+  margin-bottom: clamp(28px, 3vw, 42px);
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+.body h3 {
+  margin: 0 0 18px;
+  font-size: clamp(1.5rem, 2vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.body p {
+  max-width: 540px;
+  min-height: 4.8em;
+  margin: 0 0 30px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.body ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 34px;
+  padding: 0;
+  list-style: none;
+}
+
+.body li {
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  padding: 7px 12px;
+}
+
+.body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+
+.compact .body p {
+  min-height: 5.5em;
+}
+
+.compact .visual {
+  height: clamp(100px, 11vw, 150px);
+}
+
+.compact .number {
+  margin-bottom: 42px;
+}
+
+@media (max-width: 740px) {
+  .body p {
+    min-height: 0;
+  }
+}

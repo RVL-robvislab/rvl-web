@@ -1,0 +1,146 @@
+.hero {
+  border-bottom: 1px solid var(--line);
+}
+
+.heroInner {
+  padding-top: clamp(76px, 10vw, 140px);
+  padding-bottom: clamp(70px, 9vw, 124px);
+}
+
+.heroContent {
+  display: grid;
+  align-items: end;
+  gap: clamp(56px, 10vw, 150px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 24px 0 0;
+  font-size: clamp(3.6rem, 7.6vw, 7.8rem);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.94;
+}
+
+.heroLinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-self: end;
+}
+
+.primaryLink,
+.secondaryLink {
+  border-radius: 999px;
+  font-size: 0.84rem;
+  padding: 15px 22px;
+}
+
+.primaryLink {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--ink);
+  color: var(--page);
+}
+
+.secondaryLink {
+  border: 1px solid var(--line-strong);
+}
+
+.researchGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(58px, 8vw, 110px);
+}
+
+.scheduleHeading {
+  display: grid;
+  gap: 60px;
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+}
+
+.scheduleList {
+  margin-top: clamp(60px, 8vw, 110px);
+}
+
+.scheduleList article {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 210px minmax(0, 1fr) 280px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+}
+
+.scheduleList article:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.scheduleMeta {
+  display: flex;
+  gap: 16px;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+.scheduleList h3 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.scheduleList article > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .heroContent {
+    grid-template-columns: 1fr;
+  }
+
+  .heroLinks {
+    justify-self: start;
+  }
+
+  .researchGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .scheduleList article {
+    grid-template-columns: 160px 1fr;
+  }
+
+  .scheduleList article > p {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (max-width: 700px) {
+  .scheduleHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    display: flex;
+  }
+
+  .heroLinks {
+    flex-wrap: wrap;
+  }
+
+  .scheduleList article {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+
+  .scheduleList article > p {
+    grid-column: auto;
+  }
+}
