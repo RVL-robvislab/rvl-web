@@ -1,6 +1,8 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Layout from "./components/Layout/Layout";
+import DatasetDetail from "./pages/DatasetDetail/DatasetDetail";
+import Datasets from "./pages/Datasets/Datasets";
 import Home from "./pages/Home/Home";
 import Join from "./pages/Join/Join";
 import NotFound from "./pages/NotFound/NotFound";
@@ -29,6 +31,8 @@ export default function App() {
           <Route path="research" element={<Research />} />
           <Route path="people" element={<People />} />
           <Route path="publications" element={<Publications />} />
+          <Route path="datasets" element={<Datasets />} />
+          <Route path="datasets/:datasetId" element={<DatasetDetail />} />
           <Route path="schedule" element={<Schedule />} />
           <Route path="join" element={<Join />} />
           <Route path="*" element={<NotFound />} />

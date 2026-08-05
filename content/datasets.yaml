@@ -1,0 +1,50 @@
+- id: vaid
+  type: external
+  name: VAID
+  fullName: Vehicle Aerial Imaging from Drone
+  description:
+    zh: 用於航拍影像中車輛偵測與分類的資料集，收錄台灣不同地區的 5,985 張 RGB 航拍影像。
+    en: An aerial image dataset for vehicle detection and classification, with 5,985 RGB images collected across different regions of Taiwan.
+  url: https://vision.ee.ccu.edu.tw/aerialimage_web/index.html
+
+- id: uav-taipei
+  type: download
+  name: UAV Taipei
+  fullName: UAV Visual Localization Dataset
+  description:
+    zh: 用於無人機戶外視覺定位的資料集，內容涵蓋台北等地的無人機影像、衛星影像與跨季節場景。
+    en: An outdoor visual localization dataset for UAVs, covering drone imagery, satellite imagery, and cross-season scenes from Taipei and other locations.
+  files:
+    - name: Daan Park 100K
+      size: 10.92 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/Daan_park_100k.zip
+    - name: Daan Park
+      size: 3.87 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/Daan_park.zip
+    - name: NTU Playground 1M
+      size: 34.12 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/NTU_playground_1M.zip
+    - name: NTU Playground 100K
+      size: 10.86 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/NTU_playground_100k.zip
+    - name: NTU Playground Cross Season 100K
+      size: 11.8 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/NTU_playground_Cross_Season_100k.zip
+    - name: NTU Playground
+      size: 3.38 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/NTU_playground.zip
+    - name: Pohsun Dataset v1
+      size: 15.88 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/pohsun_datasets_v1.zip
+    - name: Satellites Dataset
+      size: 150.2 MB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/satellites.zip
+    - name: Taichung Station 100K
+      size: 15.16 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/Taichung_station_100k.zip
+    - name: Taipei Gallery 1M
+      size: 29.88 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/taipei_gallery_1M.zip
+    - name: UCLA Cross Season 100K
+      size: 64.65 GB
+      url: https://vision.ee.ccu.edu.tw/dataset/UAV_Taipei/UCLA_Cross_Season_100k_archive.zip

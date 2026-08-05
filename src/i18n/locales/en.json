@@ -5,6 +5,7 @@
     "join": "Join us",
     "learnMore": "Learn more",
     "viewAll": "View all",
+    "back": "Back to datasets",
     "email": "Email",
     "menu": "Menu",
     "close": "Close",
@@ -27,6 +28,22 @@
       "act": "Act"
     }
   },
+  "datasets": {
+    "eyebrow": "ROBOT VISION LAB",
+    "title": "Open Datasets",
+    "introTitle": "Advancing robot vision with real-world imagery.",
+    "intro": "Open visual datasets from the lab, spanning aerial vehicle detection and UAV visual localization.",
+    "collection": "Dataset collection",
+    "visitWebsite": "Visit dataset website",
+    "viewDownloads": "View downloads",
+    "detailEyebrow": "Open Dataset",
+    "downloadsTitle": "Download the data",
+    "downloadsIntro": "Select a file name to start downloading. If the download does not begin, copy the link into a new browser tab.",
+    "file": "File",
+    "size": "Size",
+    "download": "Download",
+    "availableFiles": "{{count}} files"
+  },
   "people": {
     "eyebrow": "ROBOT VISION LAB",
     "title": "People",
@@ -38,7 +55,7 @@
       "undergrad": "Undergraduate Researchers",
       "alumni": "Alumni"
     },
-    "sampleNote": "Showing v0.1.0 sample data. Member details can be updated directly in people.yaml."
+    "sampleNote": "Showing v0.1.1 sample data. Member details can be updated directly in people.yaml."
   },
   "publications": {
     "eyebrow": "ROBOT VISION LAB",
@@ -49,7 +66,7 @@
     "paper": "Paper",
     "code": "Code",
     "doi": "DOI",
-    "sampleNote": "Showing v0.1.0 sample publication data."
+    "sampleNote": "Showing v0.1.1 sample publication data."
   },
   "schedule": {
     "eyebrow": "ROBOT VISION LAB",
@@ -59,7 +76,7 @@
     "presentedBy": "Presented by",
     "upNext": "Up Next",
     "thisWeek": "This week",
-    "sampleNote": "Showing a v0.1.0 sample schedule. Entries can be updated directly in schedule.yaml."
+    "sampleNote": "Showing a v0.1.1 sample schedule. Entries can be updated directly in schedule.yaml."
   },
   "join": {
     "eyebrow": "ROBOT VISION LAB",

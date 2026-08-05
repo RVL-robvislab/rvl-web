@@ -5,6 +5,7 @@
     "join": "加入我們",
     "learnMore": "深入了解",
     "viewAll": "查看全部",
+    "back": "返回資料集",
     "email": "電子郵件",
     "menu": "選單",
     "close": "關閉",
@@ -27,6 +28,22 @@
       "act": "行動"
     }
   },
+  "datasets": {
+    "eyebrow": "ROBOT VISION LAB",
+    "title": "開放資料集",
+    "introTitle": "從真實世界影像，推進機器視覺研究。",
+    "intro": "實驗室公開的視覺資料集，涵蓋航拍車輛偵測與無人機視覺定位。",
+    "collection": "資料集列表",
+    "visitWebsite": "前往資料集網站",
+    "viewDownloads": "查看下載",
+    "detailEyebrow": "開放資料集",
+    "downloadsTitle": "下載資料",
+    "downloadsIntro": "點選檔案名稱即可開始下載；若瀏覽器未自動開始，請將連結複製到新分頁。",
+    "file": "檔案",
+    "size": "大小",
+    "download": "下載",
+    "availableFiles": "{{count}} 個檔案"
+  },
   "people": {
     "eyebrow": "ROBOT VISION LAB",
     "title": "實驗室成員",
@@ -38,7 +55,7 @@
       "undergrad": "大學部研究生",
       "alumni": "校友"
     },
-    "sampleNote": "目前顯示 v0.1.0 示意資料，正式成員資料可直接於 people.yaml 更新。"
+    "sampleNote": "目前顯示 v0.1.1 示意資料，正式成員資料可直接於 people.yaml 更新。"
   },
   "publications": {
     "eyebrow": "ROBOT VISION LAB",
@@ -49,7 +66,7 @@
     "paper": "論文",
     "code": "程式碼",
     "doi": "DOI",
-    "sampleNote": "目前顯示 v0.1.0 示意論文資料。"
+    "sampleNote": "目前顯示 v0.1.1 示意論文資料。"
   },
   "schedule": {
     "eyebrow": "ROBOT VISION LAB",
@@ -59,7 +76,7 @@
     "presentedBy": "分享者",
     "upNext": "最近一場",
     "thisWeek": "本週",
-    "sampleNote": "目前顯示 v0.1.0 示意排程；內容可直接於 schedule.yaml 更新。"
+    "sampleNote": "目前顯示 v0.1.1 示意排程；內容可直接於 schedule.yaml 更新。"
   },
   "join": {
     "eyebrow": "ROBOT VISION LAB",

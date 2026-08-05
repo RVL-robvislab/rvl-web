@@ -1,15 +1,17 @@
 import yaml from "js-yaml";
+import datasetsRaw from "../../content/datasets.yaml?raw";
 import peopleRaw from "../../content/people.yaml?raw";
 import publicationsRaw from "../../content/publications.yaml?raw";
 import scheduleRaw from "../../content/schedule.yaml?raw";
 import siteConfigRaw from "../../content/site.config.yaml?raw";
 import {
+  datasetsSchema,
   peopleSchema,
   publicationsSchema,
   scheduleSchema,
   siteConfigSchema,
 } from "./schema";
-import type { Person, ScheduleEntry } from "./schema";
+import type { Dataset, Person, ScheduleEntry } from "./schema";
 
 function parseYaml(source: string, filename: string): unknown {
   try {
@@ -24,6 +26,9 @@ export function loadContent() {
     parseYaml(siteConfigRaw, "content/site.config.yaml"),
   );
   const people = peopleSchema.parse(parseYaml(peopleRaw, "content/people.yaml"));
+  const datasets = datasetsSchema.parse(
+    parseYaml(datasetsRaw, "content/datasets.yaml"),
+  );
   const publications = publicationsSchema.parse(
     parseYaml(publicationsRaw, "content/publications.yaml"),
   );
@@ -42,6 +47,7 @@ export function loadContent() {
 
   return {
     site,
+    datasets,
     people,
     publications: [...publications].sort((a, b) => b.year - a.year),
     schedule: [...schedule].sort(
@@ -58,4 +64,14 @@ const peopleById = new Map<string, Person>(
 
 export function getPresenter(entry: ScheduleEntry): Person {
   return peopleById.get(entry.presenterId)!;
+}
+
+export function getDataset(datasetId: string): Dataset {
+  const dataset = content.datasets.find(({ id }) => id === datasetId);
+
+  if (!dataset) {
+    throw new Error(`Unknown dataset "${datasetId}"`);
+  }
+
+  return dataset;
 }

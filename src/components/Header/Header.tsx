@@ -10,6 +10,7 @@ const routes = [
   { key: "research", path: "/research" },
   { key: "people", path: "/people" },
   { key: "publications", path: "/publications" },
+  { key: "datasets", path: "/datasets" },
   { key: "schedule", path: "/schedule" },
   { key: "join", path: "/join" },
 ] as const;

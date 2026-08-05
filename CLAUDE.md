@@ -28,6 +28,7 @@ rvl-web/
 │   ├── site.config.yaml
 │   ├── people.yaml
 │   ├── publications.yaml
+│   ├── datasets.yaml
 │   └── schedule.yaml
 └── src/
     ├── pages/{Home,Research,People,Publications,Schedule,Join}/
@@ -39,7 +40,7 @@ rvl-web/
 
 ## Content Lives in `content/`, Not `src/`
 
-Data that changes often but carries no layout logic — members, publications, the weekly presentation schedule, contact info, nav copy — belongs in `content/*.yaml`, not hardcoded in `.tsx` components or component prop defaults. `src/content/schema.ts` (zod) defines the shape and validates at build time; a malformed yaml entry should fail the build, not be silently coerced. Components consume only the validated, typed output of `loadContent.ts`.
+Data that changes often but carries no layout logic — members, publications, datasets, the weekly presentation schedule, contact info, nav copy — belongs in `content/*.yaml`, not hardcoded in `.tsx` components or component prop defaults. `src/content/schema.ts` (zod) defines the shape and validates at build time; a malformed yaml entry should fail the build, not be silently coerced. Components consume only the validated, typed output of `loadContent.ts`.
 
 This lets non-engineers (lab assistants/students) update content by editing yaml and opening a PR, without touching `src/`. If a request is really "add a member" or "add a publication," the fix is a yaml edit, not a component change. When changing `schema.ts`, check that all `content/*.yaml` files still conform.
 

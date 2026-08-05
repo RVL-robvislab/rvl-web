@@ -2,7 +2,7 @@
 
 The official website for the Robot Vision Lab (RVL), a research lab working at the
 intersection of computer vision, robot perception, and embodied intelligence. The site
-introduces the lab's research, members, publications, and weekly schedule, in both
+introduces the lab's research, members, publications, datasets, and weekly schedule, in both
 Chinese and English.
 
 ## How to build

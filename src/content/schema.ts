@@ -16,6 +16,7 @@ export const siteConfigSchema = z.object({
     research: localizedTextSchema,
     people: localizedTextSchema,
     publications: localizedTextSchema,
+    datasets: localizedTextSchema,
     schedule: localizedTextSchema,
     join: localizedTextSchema,
   }),
@@ -89,12 +90,40 @@ export const scheduleEntrySchema = z.object({
   }),
 });
 
+const datasetBaseSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  fullName: z.string().min(1),
+  description: localizedTextSchema,
+});
+
+export const datasetSchema = z.discriminatedUnion("type", [
+  datasetBaseSchema.extend({
+    type: z.literal("external"),
+    url: nonEmptyStringSchema,
+  }),
+  datasetBaseSchema.extend({
+    type: z.literal("download"),
+    files: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          size: z.string().min(1),
+          url: nonEmptyStringSchema,
+        }),
+      )
+      .min(1),
+  }),
+]);
+
 export const peopleSchema = z.array(personSchema);
 export const publicationsSchema = z.array(publicationSchema);
 export const scheduleSchema = z.array(scheduleEntrySchema);
+export const datasetsSchema = z.array(datasetSchema).min(1);
 
 export type LocalizedText = z.infer<typeof localizedTextSchema>;
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
 export type Person = z.infer<typeof personSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type ScheduleEntry = z.infer<typeof scheduleEntrySchema>;
+export type Dataset = z.infer<typeof datasetSchema>;

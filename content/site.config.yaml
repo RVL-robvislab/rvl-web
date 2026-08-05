@@ -16,6 +16,9 @@ nav:
   publications:
     zh: 論文
     en: Publications
+  datasets:
+    zh: 資料集
+    en: Datasets
   schedule:
     zh: 排程
     en: Schedule
