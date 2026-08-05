@@ -3,28 +3,31 @@ shortName: RVL
 affiliation:
   zh: 機器人視覺實驗室
   en: Robot Vision Lab
+joinIntro:
+  zh: 招募機器人視覺研究夥伴
+  en: Seeking robot vision research students
 nav:
-  home:
-    zh: 首頁
-    en: Home
-  research:
-    zh: 研究
-    en: Research
-  people:
-    zh: 成員
-    en: People
-  publications:
-    zh: 論文
-    en: Publications
-  datasets:
-    zh: 資料集
-    en: Datasets
-  schedule:
-    zh: 排程
-    en: Schedule
-  join:
-    zh: 加入我們
-    en: Join us
+  - id: home
+    route: /
+    label: { zh: 首頁, en: Home }
+  - id: research
+    route: /research
+    label: { zh: 研究, en: Research }
+  - id: people
+    route: /people
+    label: { zh: 成員, en: People }
+  - id: publications
+    route: /publications
+    label: { zh: 論文, en: Publications }
+  - id: datasets
+    route: /datasets
+    label: { zh: 資料集, en: Datasets }
+  - id: schedule
+    route: /schedule
+    label: { zh: 排程, en: Schedule }
+  - id: join
+    route: /join
+    label: { zh: 加入我們, en: Join us }
 researchAreas:
   - id: perception
     number: "01"
@@ -66,12 +69,14 @@ researchAreas:
       - Vision-language-action
     accent: coral
 contact:
-  email: rvl-lab@example.edu
-  phone: +886-2-XXXX-XXXX
+  email: robvislab2002@gmail.com
+  phone: "02-27712171 #4265"
+  phoneUrl: "tel:+886-2-2771-2171,4265"
   address:
     zh: 10608台北市忠孝東路三段一號宏裕科技研究大樓 14樓 1421實驗室
     en: Room R000, Engineering Building, University Campus, Taiwan
-  mapUrl: https://maps.google.com/
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8C%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E5%AE%8F%E8%A3%95%E7%A7%91%E6%8A%80%E7%A0%94%E7%A9%B6%E5%A4%A7%E6%A8%93"
+  mapEmbedUrl: "https://www.google.com/maps?q=%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8C%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E5%AE%8F%E8%A3%95%E7%A7%91%E6%8A%80%E7%A0%94%E7%A9%B6%E5%A4%A7%E6%A8%93&output=embed"
 social:
   - label: GitHub
     url: https://github.com/

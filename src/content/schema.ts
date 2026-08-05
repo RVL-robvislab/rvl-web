@@ -11,22 +11,23 @@ export const siteConfigSchema = z.object({
   name: z.string().min(1),
   shortName: z.string().min(1),
   affiliation: localizedTextSchema,
-  nav: z.object({
-    home: localizedTextSchema,
-    research: localizedTextSchema,
-    people: localizedTextSchema,
-    publications: localizedTextSchema,
-    datasets: localizedTextSchema,
-    schedule: localizedTextSchema,
-    join: localizedTextSchema,
-  }),
+  joinIntro: localizedTextSchema,
+  nav: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        route: z.string().startsWith("/"),
+        label: localizedTextSchema,
+      }),
+    )
+    .min(1),
   researchAreas: z
     .array(
       z.object({
         id: z.string().min(1),
         number: z.string().min(1),
         title: localizedTextSchema,
-        summary: localizedTextSchema,
+        summary: localizedTextSchema.optional(),
         topics: z.array(z.string().min(1)).min(1),
         accent: z.enum(["blue", "violet", "coral"]),
       }),
@@ -35,8 +36,10 @@ export const siteConfigSchema = z.object({
   contact: z.object({
     email: z.string().min(1),
     phone: z.string().min(1),
+    phoneUrl: nonEmptyStringSchema,
     address: localizedTextSchema,
     mapUrl: nonEmptyStringSchema,
+    mapEmbedUrl: nonEmptyStringSchema,
   }),
   social: z.array(
     z.object({
@@ -123,6 +126,7 @@ export const datasetsSchema = z.array(datasetSchema).min(1);
 
 export type LocalizedText = z.infer<typeof localizedTextSchema>;
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
+export type NavItem = SiteConfig["nav"][number];
 export type Person = z.infer<typeof personSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type ScheduleEntry = z.infer<typeof scheduleEntrySchema>;
