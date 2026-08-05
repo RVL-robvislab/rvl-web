@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 import { content } from "../../content/loadContent";
 import type { Person } from "../../content/schema";
 import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
-import PageHero from "../../components/PageHero/PageHero";
-import Reveal from "../../components/Reveal/Reveal";
+import PageHeading from "../../components/PageHeading/PageHeading";
 import { useLanguage } from "../../i18n/useLanguage";
 import { getInitials } from "../../utils/text";
 import styles from "./People.module.css";
@@ -50,11 +49,7 @@ export default function People() {
 
   return (
     <>
-      <PageHero
-        eyebrow={t("people.eyebrow")}
-        title={t("people.title")}
-        accent="coral"
-      />
+      <PageHeading pageId="people" />
       <div className={`section container ${styles.groups}`}>
         {roleOrder.map((role) => {
           const people = peopleByRole.get(role) ?? [];
@@ -62,15 +57,12 @@ export default function People() {
 
           return (
             <section key={role} className={styles.group}>
-              <Reveal>
-                <div className={styles.groupTitle}>
-                  <p className="eyebrow">{t(`people.roles.${role}`)}</p>
-                  <span>{String(people.length).padStart(2, "0")}</span>
-                </div>
-              </Reveal>
+              <div className={styles.groupTitle}>
+                <p className="label">{t(`people.roles.${role}`)}</p>
+              </div>
               <div className={styles.peopleGrid}>
                 {people.map((person) => (
-                  <Reveal key={person.id}>
+                  <div key={person.id}>
                     <article
                       className={`${styles.person} ${
                         person.role === "pi" ? styles.pi : ""
@@ -88,13 +80,12 @@ export default function People() {
                         <PersonLinks person={person} />
                       </div>
                     </article>
-                  </Reveal>
+                  </div>
                 ))}
               </div>
             </section>
           );
         })}
-        <p className="sample-note">{t("people.sampleNote")}</p>
       </div>
     </>
   );

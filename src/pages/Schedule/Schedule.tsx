@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { content, getPresenter } from "../../content/loadContent";
 import type { ScheduleEntry } from "../../content/schema";
 import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
-import Reveal from "../../components/Reveal/Reveal";
+import PageHeading from "../../components/PageHeading/PageHeading";
 import { useLanguage } from "../../i18n/useLanguage";
 import { getInitials } from "../../utils/text";
 import styles from "./Schedule.module.css";
@@ -59,47 +59,39 @@ export default function Schedule() {
 
   return (
     <>
-      <section className={styles.pageHeading}>
-        <div className="container">
-          <Reveal>
-            <h1>{t("schedule.title")}</h1>
-          </Reveal>
-        </div>
-      </section>
+      <PageHeading pageId="schedule" />
       <section className={`container ${styles.section}`}>
         {upNextWeek && (
-          <Reveal>
-            <div className={styles.upNext}>
-              <p className="eyebrow">{t("schedule.upNext")}</p>
-              <p className={styles.upNextDate}>
-                {upNextDateFormatter.format(new Date(`${upNextWeek.weekOf}T12:00:00`))}
-              </p>
-              <div className={styles.upNextGrid}>
-                {upNextWeek.entries.map((entry) => {
-                  const presenter = getPresenter(entry);
-                  return (
-                    <div
-                      key={entry.id}
-                      className={`${styles.upNextSlot} ${
-                        entry.track === "A" ? styles.a : styles.b
-                      }`}
-                    >
-                      <div className={styles.avatar} aria-hidden="true">
-                        {getInitials(presenter.name.en)}
-                      </div>
-                      <div>
-                        <h3>{presenter.name[language]}</h3>
-                        <p className={styles.paperLine}>
-                          {entry.paper.title}
-                          {entry.paper.venue && ` · ${entry.paper.venue}`}
-                        </p>
-                      </div>
+          <div className={styles.upNext}>
+            <p className="label">{t("schedule.upNext")}</p>
+            <p className={styles.upNextDate}>
+              {upNextDateFormatter.format(new Date(`${upNextWeek.weekOf}T12:00:00`))}
+            </p>
+            <div className={styles.upNextGrid}>
+              {upNextWeek.entries.map((entry) => {
+                const presenter = getPresenter(entry);
+                return (
+                  <div
+                    key={entry.id}
+                    className={`${styles.upNextSlot} ${
+                      entry.track === "A" ? styles.a : styles.b
+                    }`}
+                  >
+                    <div className={styles.avatar} aria-hidden="true">
+                      {getInitials(presenter.name.en)}
                     </div>
-                  );
-                })}
-              </div>
+                    <div>
+                      <h3>{presenter.name[language]}</h3>
+                      <p className={styles.paperLine}>
+                        {entry.paper.title}
+                        {entry.paper.venue && ` · ${entry.paper.venue}`}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          </Reveal>
+          </div>
         )}
 
         <div className={styles.table}>
@@ -118,7 +110,7 @@ export default function Schedule() {
             return (
               <Fragment key={week.weekOf}>
                 {isNewMonth && (
-                  <p className={`eyebrow ${styles.monthDivider}`}>
+                  <p className={`label ${styles.monthDivider}`}>
                     {monthFormatter.format(date)}
                   </p>
                 )}
@@ -127,53 +119,50 @@ export default function Schedule() {
                     <span>{t("schedule.thisWeek")}</span>
                   </div>
                 )}
-                <Reveal>
-                  <div
-                    className={`${styles.row} ${
-                      index === upNextIndex ? styles.active : ""
-                    }`}
-                  >
-                    <div className={styles.rowDate}>{shortDate}</div>
-                    {week.entries.map((entry) => {
-                      const presenter = getPresenter(entry);
-                      return (
-                        <div
-                          key={entry.id}
-                          className={`${styles.slot} ${
-                            entry.track === "A" ? styles.a : styles.b
-                          }`}
-                        >
-                          <div className={styles.slotAvatar} aria-hidden="true">
-                            {getInitials(presenter.name.en)}
-                          </div>
-                          <div className={styles.slotBody}>
-                            <strong>{presenter.name[language]}</strong>
-                            <span>
-                              {entry.paper.title}
-                              {entry.paper.venue && ` · ${entry.paper.venue}`}
-                            </span>
-                          </div>
-                          {entry.paper.link && (
-                            <a
-                              href={entry.paper.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              aria-label={entry.paper.title}
-                              className={styles.slotLink}
-                            >
-                              <ArrowIcon external />
-                            </a>
-                          )}
+                <div
+                  className={`${styles.row} ${
+                    index === upNextIndex ? styles.active : ""
+                  }`}
+                >
+                  <div className={styles.rowDate}>{shortDate}</div>
+                  {week.entries.map((entry) => {
+                    const presenter = getPresenter(entry);
+                    return (
+                      <div
+                        key={entry.id}
+                        className={`${styles.slot} ${
+                          entry.track === "A" ? styles.a : styles.b
+                        }`}
+                      >
+                        <div className={styles.slotAvatar} aria-hidden="true">
+                          {getInitials(presenter.name.en)}
                         </div>
-                      );
-                    })}
-                  </div>
-                </Reveal>
+                        <div className={styles.slotBody}>
+                          <strong>{presenter.name[language]}</strong>
+                          <span>
+                            {entry.paper.title}
+                            {entry.paper.venue && ` · ${entry.paper.venue}`}
+                          </span>
+                        </div>
+                        {entry.paper.link && (
+                          <a
+                            href={entry.paper.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={entry.paper.title}
+                            className={styles.slotLink}
+                          >
+                            <ArrowIcon external />
+                          </a>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </Fragment>
             );
           })}
         </div>
-        <p className="sample-note">{t("schedule.sampleNote")}</p>
       </section>
     </>
   );

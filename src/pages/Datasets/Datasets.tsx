@@ -1,35 +1,24 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
-import PageHero from "../../components/PageHero/PageHero";
-import Reveal from "../../components/Reveal/Reveal";
+import PageHeading from "../../components/PageHeading/PageHeading";
 import { content } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
 import styles from "./Datasets.module.css";
+import { useLocalizedPath } from "../../i18n/useLocalizedPath";
+import { supportsViewTransitions } from "../../utils/viewTransitions";
 
 export default function Datasets() {
   const { t } = useTranslation();
   const language = useLanguage();
+  const localizedPath = useLocalizedPath();
 
   return (
     <>
-      <PageHero
-        eyebrow={t("datasets.eyebrow")}
-        title={t("datasets.title")}
-        accent="blue"
-      />
+      <PageHeading pageId="datasets" />
       <section className="section container">
-        <Reveal>
-          <div className={styles.intro}>
-            <h2 className="section-heading">{t("datasets.introTitle")}</h2>
-            <p>{t("datasets.intro")}</p>
-          </div>
-        </Reveal>
-
         <div className={styles.collection}>
-          <Reveal>
-            <p className="eyebrow">{t("datasets.collection")}</p>
-          </Reveal>
+          <p className="label">{t("datasets.collection")}</p>
           <div className={styles.grid}>
             {content.datasets.map((dataset, index) => {
               const cardContent = (
@@ -61,7 +50,7 @@ export default function Datasets() {
               );
 
               return (
-                <Reveal key={dataset.id}>
+                <div key={dataset.id}>
                   {dataset.type === "external" ? (
                     <a
                       className={styles.card}
@@ -72,11 +61,15 @@ export default function Datasets() {
                       {cardContent}
                     </a>
                   ) : (
-                    <Link className={styles.card} to={`/datasets/${dataset.id}`}>
+                    <Link
+                      className={styles.card}
+                      to={localizedPath(`/datasets/${dataset.id}`)}
+                      viewTransition={supportsViewTransitions()}
+                    >
                       {cardContent}
                     </Link>
                   )}
-                </Reveal>
+                </div>
               );
             })}
           </div>

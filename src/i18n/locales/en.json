@@ -1,52 +1,34 @@
 {
   "common": {
     "skip": "Skip to main content",
-    "explore": "Explore research",
     "join": "Join us",
-    "learnMore": "Learn more",
-    "viewAll": "View all",
     "back": "Back to datasets",
     "email": "Email",
     "menu": "Menu",
     "close": "Close",
     "opensNew": "Opens in a new tab"
   },
-  "home": {
-    "eyebrow": "ROBOT VISION LAB",
-    "researchEyebrow": "Research",
-    "scheduleEyebrow": "From the lab",
-    "scheduleTitle": "Upcoming paper talks"
-  },
   "research": {
-    "eyebrow": "ROBOT VISION LAB",
-    "title": "Research",
-    "focus": "Research focus",
-    "approachTitle": "One continuous research loop",
-    "steps": {
-      "observe": "Observe",
-      "represent": "Represent",
-      "act": "Act"
-    }
+    "focus": "Research areas",
+    "context": "Research context"
+  },
+  "pageNav": {
+    "label": "Page navigation",
+    "next": "Next page",
+    "previousPage": "Previous page: {{page}}",
+    "nextPage": "Next page: {{page}}"
   },
   "datasets": {
-    "eyebrow": "ROBOT VISION LAB",
-    "title": "Open Datasets",
-    "introTitle": "Advancing robot vision with real-world imagery.",
-    "intro": "Open visual datasets from the lab, spanning aerial vehicle detection and UAV visual localization.",
     "collection": "Dataset collection",
     "visitWebsite": "Visit dataset website",
     "viewDownloads": "View downloads",
-    "detailEyebrow": "Open Dataset",
-    "downloadsTitle": "Download the data",
-    "downloadsIntro": "Select a file name to start downloading. If the download does not begin, copy the link into a new browser tab.",
+    "downloadsTitle": "Data downloads",
     "file": "File",
     "size": "Size",
     "download": "Download",
     "availableFiles": "{{count}} files"
   },
   "people": {
-    "eyebrow": "ROBOT VISION LAB",
-    "title": "People",
     "roles": {
       "pi": "Principal Investigator",
       "postdoc": "Postdoctoral Researchers",
@@ -54,43 +36,30 @@
       "master": "Master's Students",
       "undergrad": "Undergraduate Researchers",
       "alumni": "Alumni"
-    },
-    "sampleNote": "Showing v0.1.1 sample data. Member details can be updated directly in people.yaml."
+    }
   },
   "publications": {
-    "eyebrow": "ROBOT VISION LAB",
-    "title": "Publications",
     "all": "All",
     "filter": "Filter by year",
     "featured": "Featured research",
     "paper": "Paper",
     "code": "Code",
-    "doi": "DOI",
-    "sampleNote": "Showing v0.1.1 sample publication data."
+    "doi": "DOI"
   },
   "schedule": {
-    "eyebrow": "ROBOT VISION LAB",
-    "title": "Paper Talk Schedule",
-    "track": "Track",
-    "weekOf": "Week of",
-    "presentedBy": "Presented by",
     "upNext": "Up Next",
-    "thisWeek": "This week",
-    "sampleNote": "Showing a v0.1.1 sample schedule. Entries can be updated directly in schedule.yaml."
+    "thisWeek": "This week"
   },
   "join": {
-    "eyebrow": "ROBOT VISION LAB",
-    "title": "Join Us",
-    "contactTitle": "Start a conversation",
+    "contact": "Contact",
     "location": "Lab location",
     "phone": "Phone",
-    "social": "Around the web",
+    "social": "Links",
     "visitMap": "Open map",
     "emailUs": "Email the lab"
   },
   "notFound": {
-    "eyebrow": "404",
-    "title": "There is nothing at this address.",
+    "title": "Page not found",
     "back": "Return home"
   }
 }
