@@ -1,5 +1,4 @@
-import { Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "./components/Layout/Layout";
 import DatasetDetail from "./pages/DatasetDetail/DatasetDetail";
 import Datasets from "./pages/Datasets/Datasets";
@@ -10,34 +9,35 @@ import People from "./pages/People/People";
 import Publications from "./pages/Publications/Publications";
 import Research from "./pages/Research/Research";
 import Schedule from "./pages/Schedule/Schedule";
+import LanguageRoute, { LanguageRedirect } from "./i18n/LanguageRoute";
+import SiteIndex from "./pages/SiteIndex/SiteIndex";
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
-
-  return null;
-}
+const router = createBrowserRouter([
+  { path: "/", element: <LanguageRedirect /> },
+  {
+    path: ":lang",
+    element: <LanguageRoute />,
+    children: [
+      {
+        element: <Layout />,
+        children: [
+          { index: true, element: <Home /> },
+          { path: "research", element: <Research /> },
+          { path: "people", element: <People /> },
+          { path: "publications", element: <Publications /> },
+          { path: "datasets", element: <Datasets /> },
+          { path: "datasets/:datasetId", element: <DatasetDetail /> },
+          { path: "schedule", element: <Schedule /> },
+          { path: "join", element: <Join /> },
+          { path: "index", element: <SiteIndex /> },
+          { path: "*", element: <NotFound /> },
+        ],
+      },
+    ],
+  },
+  { path: "*", element: <LanguageRoute /> },
+]);
 
 export default function App() {
-  return (
-    <>
-      <ScrollToTop />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="research" element={<Research />} />
-          <Route path="people" element={<People />} />
-          <Route path="publications" element={<Publications />} />
-          <Route path="datasets" element={<Datasets />} />
-          <Route path="datasets/:datasetId" element={<DatasetDetail />} />
-          <Route path="schedule" element={<Schedule />} />
-          <Route path="join" element={<Join />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
