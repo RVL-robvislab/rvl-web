@@ -14,7 +14,7 @@
 }
 
 .collection {
-  margin-top: clamp(80px, 10vw, 140px);
+  margin-top: 0;
 }
 
 .grid {

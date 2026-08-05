@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 import { content } from "../../content/loadContent";
 import type { Publication } from "../../content/schema";
 import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
-import PageHero from "../../components/PageHero/PageHero";
-import Reveal from "../../components/Reveal/Reveal";
+import PageHeading from "../../components/PageHeading/PageHeading";
 import styles from "./Publications.module.css";
 
 const linkLabelKeys = {
@@ -45,35 +44,33 @@ export default function Publications() {
 
   return (
     <>
-      <PageHero eyebrow={t("publications.eyebrow")} title={t("publications.title")} />
+      <PageHeading pageId="publications" />
       <section className={`section container ${styles.section}`}>
-        <Reveal>
-          <div className={styles.filterHeader}>
-            <p className="eyebrow">{t("publications.filter")}</p>
-            <div className={styles.filters}>
+        <div className={styles.filterHeader}>
+          <p className="label">{t("publications.filter")}</p>
+          <div className={styles.filters}>
+            <button
+              type="button"
+              className={selectedYear === "all" ? styles.active : undefined}
+              onClick={() => setSelectedYear("all")}
+            >
+              {t("publications.all")}
+            </button>
+            {years.map((year) => (
               <button
+                key={year}
                 type="button"
-                className={selectedYear === "all" ? styles.active : undefined}
-                onClick={() => setSelectedYear("all")}
+                className={selectedYear === year ? styles.active : undefined}
+                onClick={() => setSelectedYear(year)}
               >
-                {t("publications.all")}
+                {year}
               </button>
-              {years.map((year) => (
-                <button
-                  key={year}
-                  type="button"
-                  className={selectedYear === year ? styles.active : undefined}
-                  onClick={() => setSelectedYear(year)}
-                >
-                  {year}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
-        </Reveal>
+        </div>
         <div className={styles.list}>
           {publications.map((publication, index) => (
-            <Reveal key={publication.id}>
+            <div key={publication.id}>
               <article className={styles.publication}>
                 <div className={styles.index}>{String(index + 1).padStart(2, "0")}</div>
                 <div className={styles.main}>
@@ -95,10 +92,9 @@ export default function Publications() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </div>
           ))}
         </div>
-        <p className="sample-note">{t("publications.sampleNote")}</p>
       </section>
     </>
   );

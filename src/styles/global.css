@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap");
+@import "./motion.css";
 
 :root {
   --page: #f7f8f5;
@@ -35,7 +36,35 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--page);
+  background-color: var(--page);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 42px 42px;
+  overscroll-behavior-y: contain;
+}
+
+main[data-ordered="true"] {
+  view-transition-name: rvl-page;
+}
+
+main[data-swiping="true"] {
+  position: relative;
+  z-index: 1;
+  transform: translate3d(var(--swipe-x, 0), 0, 0);
+  will-change: transform;
+}
+
+main[data-swipe-settling="true"] {
+  transform: translate3d(var(--swipe-x, 0), 0, 0);
+  transition: transform var(--dur-snap) var(--ease-snap);
 }
 
 body,
@@ -72,7 +101,12 @@ img {
   margin-top: var(--section-space);
 }
 
-.eyebrow {
+/*
+ * A label names the block it sits on. It is not a page opener: the eyebrow +
+ * headline + tagline stack that produced "every page has one sentence" was
+ * removed with PageHero and must not come back through this class.
+ */
+.label {
   margin: 0;
   color: var(--muted);
   font-size: 0.72rem;
@@ -90,14 +124,6 @@ img {
   line-height: 1.05;
 }
 
-.section-intro {
-  max-width: 620px;
-  margin: 34px 0 0 auto;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.5vw, 1.3rem);
-  line-height: 1.65;
-}
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -105,14 +131,6 @@ img {
   border-bottom: 1px solid var(--line-strong);
   padding: 0 0 7px;
   font-size: 0.86rem;
-}
-
-.sample-note {
-  border-top: 1px solid var(--line);
-  color: var(--faint);
-  font-size: 0.75rem;
-  margin-top: 48px;
-  padding-top: 16px;
 }
 
 .skip-link {
@@ -149,5 +167,14 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

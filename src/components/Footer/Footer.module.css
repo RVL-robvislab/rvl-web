@@ -58,3 +58,9 @@
     gap: 8px;
   }
 }
+
+@media print {
+  .footer {
+    display: none;
+  }
+}

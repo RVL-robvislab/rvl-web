@@ -9,10 +9,6 @@
   gap: 50px;
 }
 
-.heading > div {
-  max-width: 980px;
-}
-
 .emailButton {
   display: flex;
   min-width: max-content;
@@ -77,18 +73,26 @@
   letter-spacing: 0;
 }
 
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 28px;
+.mapArticle {
+  padding-right: 0;
+  padding-bottom: 0;
 }
 
-.socials a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid var(--line-strong);
-  font-size: 0.85rem;
+.mapFrame {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  margin-top: 24px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.mapFrame iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  inset: 0;
 }
 
 @media (max-width: 800px) {
@@ -109,5 +113,13 @@
     border-right: 0;
     padding-right: 0;
     padding-left: 0;
+  }
+
+  .infoGrid .mapArticle {
+    padding-bottom: 0;
+  }
+
+  .mapFrame {
+    min-height: 300px;
   }
 }
