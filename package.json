@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "bun run lint:copy && bun run lint:content && bun run lint:motion",
     "build": "tsc -b && vite build",
+    "lint:copy": "bun scripts/lint-copy.ts",
+    "lint:content": "bun scripts/check-content.ts",
+    "lint:motion": "bun scripts/check-motion.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
