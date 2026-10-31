@@ -9,7 +9,7 @@ const forbidden = [
   { label: "canvas element", pattern: /<canvas\b/iu },
   {
     label: "infinite CSS animation",
-    pattern: /animation-iteration-count\s*:\s*infinite\b/iu,
+    pattern: /animation(?:-iteration-count)?\s*:[^;{}]*\binfinite\b/iu,
   },
 ];
 

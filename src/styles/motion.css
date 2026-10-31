@@ -16,15 +16,6 @@ main {
   }
 }
 
-@keyframes scan-translate {
-  from {
-    transform: translate(0, 0);
-  }
-  to {
-    transform: translate(var(--scan-to-x, 200%), var(--scan-to-y, 200%));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   main {
     animation: none;

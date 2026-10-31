@@ -41,8 +41,12 @@
     "doi": "DOI"
   },
   "schedule": {
-    "upNext": "Up Next",
-    "thisWeek": "This week"
+    "thisWeek": "This week",
+    "upNext": "Up next",
+    "unscheduled": "Nothing scheduled this week",
+    "noUpcoming": "no upcoming sessions",
+    "trackUnscheduled": "Not scheduled",
+    "empty": "No sessions yet"
   },
   "join": {
     "contact": "Contact",

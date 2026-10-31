@@ -1,46 +1,31 @@
 import { Fragment, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { content, getPresenter } from "../../content/loadContent";
-import type { ScheduleEntry } from "../../content/schema";
 import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
 import PageHeading from "../../components/PageHeading/PageHeading";
 import { useLanguage } from "../../i18n/useLanguage";
 import { getInitials } from "../../utils/text";
+import {
+  groupByWeek,
+  scheduleStatus,
+  TRACKS,
+  type ScheduleWeek,
+} from "../../utils/week";
 import styles from "./Schedule.module.css";
-
-type WeekGroup = {
-  weekOf: string;
-  entries: ScheduleEntry[];
-};
 
 export default function Schedule() {
   const { t } = useTranslation();
   const language = useLanguage();
   const locale = language === "zh" ? "zh-TW" : "en-US";
 
-  const weeks = useMemo(
-    () =>
-      content.schedule.reduce<WeekGroup[]>((groups, entry) => {
-        const current = groups.at(-1);
-        if (current?.weekOf === entry.weekOf) {
-          current.entries.push(entry);
-        } else {
-          groups.push({ weekOf: entry.weekOf, entries: [entry] });
-        }
-        return groups;
-      }, []),
-    [],
-  );
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const upNextIndex = (() => {
-    const index = weeks.findIndex(
-      (week) => new Date(`${week.weekOf}T00:00:00`) >= today,
-    );
-    return index === -1 ? weeks.length - 1 : index;
-  })();
-  const upNextWeek = weeks[upNextIndex] as WeekGroup | undefined;
+  const weeks = useMemo(() => groupByWeek(content.schedule), []);
+  const status = scheduleStatus(content.schedule);
+  const highlighted: ScheduleWeek | null =
+    status.kind === "scheduled"
+      ? { weekOf: status.weekOf, entries: status.entries }
+      : status.kind === "unscheduled"
+        ? status.next
+        : null;
 
   const monthFormatter = useMemo(
     () => new Intl.DateTimeFormat(locale, { year: "numeric", month: "long" }),
@@ -61,38 +46,65 @@ export default function Schedule() {
     <>
       <PageHeading pageId="schedule" />
       <section className={`container ${styles.section}`}>
-        {upNextWeek && (
-          <div className={styles.upNext}>
-            <p className="label">{t("schedule.upNext")}</p>
-            <p className={styles.upNextDate}>
-              {upNextDateFormatter.format(new Date(`${upNextWeek.weekOf}T12:00:00`))}
+        <div className={styles.upNext}>
+          <p className="label">
+            {status.kind === "unscheduled" && status.next
+              ? t("schedule.upNext")
+              : t("schedule.thisWeek")}
+          </p>
+          {status.kind === "empty" && <p>{t("schedule.empty")}</p>}
+          {status.kind === "unscheduled" && (
+            <p>
+              {t("schedule.unscheduled")}
+              {!status.next && ` · ${t("schedule.noUpcoming")}`}
             </p>
-            <div className={styles.upNextGrid}>
-              {upNextWeek.entries.map((entry) => {
-                const presenter = getPresenter(entry);
-                return (
-                  <div
-                    key={entry.id}
-                    className={`${styles.upNextSlot} ${
-                      entry.track === "A" ? styles.a : styles.b
-                    }`}
-                  >
-                    <div className={styles.avatar} aria-hidden="true">
-                      {getInitials(presenter.name.en)}
+          )}
+          {highlighted && (
+            <>
+              <p className={styles.upNextDate}>
+                {upNextDateFormatter.format(new Date(`${highlighted.weekOf}T12:00:00`))}
+              </p>
+              <div className={styles.upNextGrid}>
+                {TRACKS.map((track) => {
+                  const entry = highlighted.entries.find(
+                    (item) => item.track === track,
+                  );
+                  const trackClass = track === "A" ? styles.a : styles.b;
+                  if (!entry) {
+                    return (
+                      <div key={track} className={`${styles.upNextSlot} ${trackClass}`}>
+                        <div>
+                          <h3>{track}</h3>
+                          <p className={styles.paperLine}>
+                            {t("schedule.trackUnscheduled")}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  }
+                  const presenter = getPresenter(entry);
+                  return (
+                    <div
+                      key={entry.id}
+                      className={`${styles.upNextSlot} ${trackClass}`}
+                    >
+                      <div className={styles.avatar} aria-hidden="true">
+                        {getInitials(presenter.name.en)}
+                      </div>
+                      <div>
+                        <h3>{presenter.name[language]}</h3>
+                        <p className={styles.paperLine}>
+                          {entry.paper.title}
+                          {entry.paper.venue && ` · ${entry.paper.venue}`}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3>{presenter.name[language]}</h3>
-                      <p className={styles.paperLine}>
-                        {entry.paper.title}
-                        {entry.paper.venue && ` · ${entry.paper.venue}`}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
 
         <div className={styles.table}>
           {weeks.map((week, index) => {
@@ -114,14 +126,14 @@ export default function Schedule() {
                     {monthFormatter.format(date)}
                   </p>
                 )}
-                {index === upNextIndex && (
+                {week.weekOf === status.weekOf && (
                   <div className={styles.todayMarker}>
                     <span>{t("schedule.thisWeek")}</span>
                   </div>
                 )}
                 <div
                   className={`${styles.row} ${
-                    index === upNextIndex ? styles.active : ""
+                    week.weekOf === highlighted?.weekOf ? styles.active : ""
                   }`}
                 >
                   <div className={styles.rowDate}>{shortDate}</div>

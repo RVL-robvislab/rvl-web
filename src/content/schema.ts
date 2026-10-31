@@ -83,7 +83,12 @@ export const publicationSchema = z.object({
 
 export const scheduleEntrySchema = z.object({
   id: z.string().min(1),
-  weekOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date"),
+  weekOf: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date")
+    .refine((value) => new Date(`${value}T00:00:00Z`).getUTCDay() === 1, {
+      message: "weekOf must be a Monday",
+    }),
   track: z.enum(["A", "B"]),
   presenterId: z.string().min(1),
   paper: z.object({
@@ -122,7 +127,7 @@ export const datasetSchema = z.discriminatedUnion("type", [
 export const peopleSchema = z.array(personSchema);
 export const publicationsSchema = z.array(publicationSchema);
 export const scheduleSchema = z.array(scheduleEntrySchema);
-export const datasetsSchema = z.array(datasetSchema).min(1);
+export const datasetsSchema = z.array(datasetSchema);
 
 export type LocalizedText = z.infer<typeof localizedTextSchema>;
 export type SiteConfig = z.infer<typeof siteConfigSchema>;

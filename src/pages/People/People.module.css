@@ -18,21 +18,6 @@
   margin-top: 24px;
 }
 
-.peopleGrid::after {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  width: 32%;
-  height: 32%;
-  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-  content: "";
-  pointer-events: none;
-  --scan-to-x: 205%;
-  --scan-to-y: 205%;
-  animation: scan-translate 5.6s var(--ease-snap) infinite alternate;
-}
-
 .person {
   display: grid;
   gap: 26px;
@@ -61,12 +46,6 @@
   letter-spacing: -0.08em;
   backdrop-filter: blur(10px);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 50%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .peopleGrid::after {
-    animation: none;
-  }
 }
 
 .personInfo h2 {

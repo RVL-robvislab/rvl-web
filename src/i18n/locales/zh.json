@@ -41,8 +41,12 @@
     "doi": "DOI"
   },
   "schedule": {
-    "upNext": "最近一場",
-    "thisWeek": "本週"
+    "thisWeek": "本週",
+    "upNext": "下一場",
+    "unscheduled": "本週未排定",
+    "noUpcoming": "尚無後續場次",
+    "trackUnscheduled": "未排定",
+    "empty": "尚無排程"
   },
   "join": {
     "contact": "聯絡方式",

@@ -4,7 +4,21 @@ Guidance for Claude Code working in this repository.
 
 ## Project Overview
 
-RVL (Robot Vision Lab) lab website rebuild. Currently at the **v0.1.0 planning/scaffolding stage** — `src/`, `content/`, `package.json` and other implementation files do not exist yet. There are no build/lint/test commands to run until scaffolding lands; check a file exists before assuming a command works.
+RVL (Robot Vision Lab) lab website. The app is scaffolded and builds; current work is the v0.1.1 redesign — three competing designs on `redesign/*` branches, one of which wins an internal vote. Plans live in `planning/` (gitignored, local only); `planning/v0.1.1/README.md` is the current source of truth for design decisions.
+
+## Commands
+
+```
+bun install
+bun run dev            # vite dev server
+bun run build          # prebuild runs lint:copy, lint:content, lint:motion, check:week; then tsc -b && vite build
+bun run lint           # eslint
+bun run format         # prettier --write
+bun run lint:copy      # copy budget for content/*.yaml + locales
+bun run lint:content   # zod + cross-file validation of content/*.yaml
+bun run lint:motion    # no rAF loops, canvas, or infinite animations in src/
+bun run check:week     # self-check for src/utils/week.ts date semantics
+```
 
 ## Tech Stack
 
@@ -13,45 +27,31 @@ Settled decisions — confirm with a human before deviating from any of these:
 - Bun (runtime/package manager) + Vite (build)
 - React 18 + TypeScript, React Router
 - CSS Modules (`*.module.css`) per component — no Tailwind, no utility-class styling
-- react-i18next for zh/en, copy in `src/i18n/locales/{zh,en}`
+- react-i18next for zh/en, copy in `src/i18n/locales/{zh,en}.json`
 - zod schemas in `src/content/schema.ts` validate `content/*.yaml` at build time
 - ESLint + Prettier
 - Cloudflare Pages (static output)
 
-## Directory Structure
-
-```
-rvl-web/
-├── assets/           # brand assets (logo, etc.)
-├── public/           # static files
-├── content/          # config-driven content, editable without touching src/
-│   ├── site.config.yaml
-│   ├── people.yaml
-│   ├── publications.yaml
-│   ├── datasets.yaml
-│   └── schedule.yaml
-└── src/
-    ├── pages/{Home,Research,People,Publications,Schedule,Join}/
-    ├── components/
-    ├── content/{schema.ts, loadContent.ts}
-    ├── i18n/
-    └── styles/
-```
-
 ## Content Lives in `content/`, Not `src/`
 
-Data that changes often but carries no layout logic — members, publications, datasets, the weekly presentation schedule, contact info, nav copy — belongs in `content/*.yaml`, not hardcoded in `.tsx` components or component prop defaults. `src/content/schema.ts` (zod) defines the shape and validates at build time; a malformed yaml entry should fail the build, not be silently coerced. Components consume only the validated, typed output of `loadContent.ts`.
+Data that changes often but carries no layout logic — members, publications, datasets, the weekly presentation schedule, contact info, nav — belongs in `content/*.yaml`, not hardcoded in `.tsx` components or prop defaults. `src/content/schema.ts` (zod) defines the shape; `src/content/buildContent.ts` validates it plus cross-file rules (schedule presenters exist, nav routes exist). A malformed entry must fail the build, not be silently coerced. Components consume only the validated output of `src/content/loadContent.ts`.
 
-This lets non-engineers (lab assistants/students) update content by editing yaml and opening a PR, without touching `src/`. If a request is really "add a member" or "add a publication," the fix is a yaml edit, not a component change. When changing `schema.ts`, check that all `content/*.yaml` files still conform.
+Non-engineers (lab assistants/students) update content by editing yaml and opening a PR. "Add a member" or "add a publication" is a yaml edit, not a component change. When changing `schema.ts`, check that all `content/*.yaml` files still conform.
+
+Every list must render correctly with 0, 1, or many entries; optional fields that are missing are omitted from the UI, never shown as empty placeholders.
 
 ## Conventions
 
-- **i18n**: bilingual fields in `content/*.yaml` use a nested `{ zh: ..., en: ... }` shape, not separate all-zh/all-en files. Language-routing mechanism (`/:lang(zh|en)?/...` vs. localStorage) isn't decided yet — ask before picking one.
-- **Styling**: each component/page pairs with a same-named `*.module.css`. Shared tokens (color, type scale, spacing) live in `src/styles/`; reference them instead of hardcoding values.
+- **Language routing (settled)**: explicit path prefix `/zh/...` and `/en/...`; the URL is the only source of the render language. `nav[].route` in yaml stays language-agnostic; `useLocalizedPath` adds the prefix. Switching language keeps path + hash.
+- **Bilingual fields** in `content/*.yaml` use a nested `{ zh: ..., en: ... }` shape.
+- **Navigation**: conventional top header and normal vertical scrolling. No page-order/swipe/overscroll navigation (removed in v0.1.1).
+- **Motion**: animations must be triggered by user action (navigation, hover, focus, expand). `lint:motion` enforces this; `prefers-reduced-motion` disables motion.
+- **Dates**: "this week" is computed only via `src/utils/week.ts` (Asia/Taipei, Monday-start, evaluated in the browser). Schedule `weekOf` must be a Monday.
+- **Styling**: each component/page pairs with a same-named `*.module.css`. Shared tokens (color, type scale, spacing, motion) live in `src/styles/`; reference them instead of hardcoding values.
 
 ## Verification
 
-After UI-affecting changes, verify the result in an actual browser using the `agent-browser` CLI (installed via `cargo` first or run ad hoc with `bunx`) instead of relying on type-checks alone. Start the dev server, drive `agent-browser` against it to navigate/screenshot the affected page(s), and check both the golden path and any edge cases touched by the change. Report explicitly if this verification wasn't possible.
+After UI-affecting changes, verify the result in an actual browser using the `agent-browser` CLI instead of relying on type-checks alone. Start the dev server, drive `agent-browser` against it to navigate/screenshot the affected page(s) in zh and en at desktop and 390px width, and check both the golden path and edge cases touched by the change. Report explicitly if this verification wasn't possible.
 
 ## Commits
 
