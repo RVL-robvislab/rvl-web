@@ -16,6 +16,7 @@ try {
     datasets: read("datasets.yaml"),
     publications: read("publications.yaml"),
     schedule: read("schedule.yaml"),
+    projects: read("projects.yaml"),
   });
   console.log(`Content validation passed (${content.site.nav.length} nav items)`);
 } catch (error) {

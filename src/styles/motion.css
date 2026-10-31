@@ -16,8 +16,28 @@ main {
   }
 }
 
+/*
+ * Scroll-driven reveal for showcase items: the user's own scrolling drives it,
+ * nothing runs on its own. Browsers without scroll timelines show the item as-is.
+ */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* Movement only, never opacity: content must stay visible in print and static captures. */
+@keyframes reveal {
+  from {
+    transform: translateY(28px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  main {
+  main,
+  .reveal {
     animation: none;
   }
 

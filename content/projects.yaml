@@ -1,0 +1,33 @@
+# Showcase projects for the home page (plan B). Sample data — replace with
+# real projects. `area` must match a researchAreas id in site.config.yaml.
+# `media` is optional; without it the project still renders completely.
+#
+#   media:
+#     image: /media/projects/xxx.jpg      # or:
+#     video: /media/projects/xxx.mp4      # needs poster
+#     poster: /media/projects/xxx.jpg
+#     alt: { zh: ..., en: ... }
+- id: open-world-detection
+  area: perception
+  title:
+    zh: 開放世界物件偵測
+    en: Open-world detection
+  summary:
+    zh: 讓機器人在從未見過的環境中，辨認並定位新的物體類別。
+    en: Teaching robots to find and name object categories they have never seen before.
+- id: drone-localization
+  area: spatial
+  title:
+    zh: 無人機視覺定位
+    en: Drone visual localization
+  summary:
+    zh: 只靠相機畫面與衛星影像，讓無人機在沒有 GPS 時知道自己在哪裡。
+    en: Locating a drone from camera and satellite imagery alone, without GPS.
+- id: language-manipulation
+  area: embodied
+  title:
+    zh: 語言指令操作
+    en: Language-guided manipulation
+  summary:
+    zh: 機器手臂聽懂一句自然語言指令，並在真實桌面上完成對應動作。
+    en: A robot arm that turns one spoken instruction into the right action on a real table.

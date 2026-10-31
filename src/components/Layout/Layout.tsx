@@ -4,11 +4,14 @@ import Footer from "../Footer/Footer";
 import Header from "../Header/Header";
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
+  // New page → top, unless the URL names a section (e.g. /research → /#research).
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
 
   return (
     <>

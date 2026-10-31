@@ -1,67 +1,57 @@
 import { useTranslation } from "react-i18next";
-import eyeRobotLogo from "../../../assets/rvl-eye-robot-logo-v3-transparent-trimmed.png";
-import { content } from "../../content/loadContent";
-import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
 import PageHeading from "../../components/PageHeading/PageHeading";
+import { content } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
 import styles from "./Join.module.css";
 
+/* Where the home page's "apply" leads: write to us, find us (map embed). */
 export default function Join() {
   const { t } = useTranslation();
   const language = useLanguage();
+  const { contact, social, joinIntro } = content.site;
 
   return (
     <>
-      <PageHeading
-        pageId="join"
-        subtitle={content.site.joinIntro[language]}
-        artwork={eyeRobotLogo}
-      />
-      <section className={`section container ${styles.contact}`}>
-        <div className={styles.heading}>
-          <p className="label">{t("join.contact")}</p>
-          <a
-            className={styles.emailButton}
-            href={`mailto:${content.site.contact.email}`}
-          >
-            {t("join.emailUs")} <ArrowIcon />
+      <PageHeading pageId="join" lead={joinIntro[language]} />
+      <div className={`container ${styles.layout}`}>
+        <div className={styles.contact}>
+          <a className="button" href={`mailto:${contact.email}`}>
+            {t("join.emailUs")} →
           </a>
+          <dl className={styles.list}>
+            <dt>{t("common.email")}</dt>
+            <dd>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </dd>
+            <dt>{t("join.phone")}</dt>
+            <dd>
+              <a href={contact.phoneUrl}>{contact.phone}</a>
+            </dd>
+            <dt>{t("join.location")}</dt>
+            <dd>{contact.address[language]}</dd>
+            {social.length > 0 && (
+              <>
+                <dt>{t("join.social")}</dt>
+                <dd className={styles.inline}>
+                  {social.map((item) => (
+                    <a key={item.url} href={item.url} target="_blank" rel="noreferrer">
+                      {item.label}
+                    </a>
+                  ))}
+                </dd>
+              </>
+            )}
+          </dl>
         </div>
-        <div className={styles.infoGrid}>
-          <article>
-            <span>01</span>
-            <h3>{t("common.email")}</h3>
-            <a href={`mailto:${content.site.contact.email}`}>
-              {content.site.contact.email}
-            </a>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>{t("join.location")}</h3>
-            <p>{content.site.contact.address[language]}</p>
-            <a href={content.site.contact.mapUrl} target="_blank" rel="noreferrer">
-              {t("join.visitMap")} <ArrowIcon external />
-            </a>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>{t("join.phone")}</h3>
-            <a href={content.site.contact.phoneUrl}>{content.site.contact.phone}</a>
-          </article>
-          <article className={styles.mapArticle}>
-            <span>04</span>
-            <div className={styles.mapFrame}>
-              <iframe
-                src={content.site.contact.mapEmbedUrl}
-                title={`${t("join.location")} — Google Maps`}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </article>
-        </div>
-      </section>
+        <iframe
+          className={styles.map}
+          src={contact.mapEmbedUrl}
+          title={`${t("join.location")} — Google Maps`}
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
     </>
   );
 }

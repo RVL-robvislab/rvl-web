@@ -1,26 +1,17 @@
 {
   "common": {
     "skip": "跳到主要內容",
-    "join": "加入我們",
     "back": "返回資料集",
     "email": "電子郵件",
     "menu": "選單",
-    "close": "關閉",
-    "opensNew": "在新分頁開啟"
-  },
-  "research": {
-    "focus": "研究領域",
-    "context": "研究脈絡"
+    "close": "關閉"
   },
   "datasets": {
-    "collection": "資料集列表",
     "visitWebsite": "前往資料集網站",
     "viewDownloads": "查看下載",
     "downloadsTitle": "下載資料",
-    "file": "檔案",
-    "size": "大小",
     "download": "下載",
-    "availableFiles": "{{count}} 個檔案"
+    "empty": "尚無資料集"
   },
   "people": {
     "roles": {
@@ -30,15 +21,11 @@
       "master": "碩士生",
       "undergrad": "大學部研究生",
       "alumni": "校友"
-    }
+    },
+    "empty": "尚無成員"
   },
   "publications": {
-    "all": "全部",
-    "filter": "依年份篩選",
-    "featured": "精選研究",
-    "paper": "論文",
-    "code": "程式碼",
-    "doi": "DOI"
+    "empty": "尚無論文"
   },
   "schedule": {
     "thisWeek": "本週",
@@ -46,18 +33,29 @@
     "unscheduled": "本週未排定",
     "noUpcoming": "尚無後續場次",
     "trackUnscheduled": "未排定",
-    "empty": "尚無排程"
+    "empty": "尚無排程",
+    "track": "{{track}} 軌"
   },
   "join": {
     "contact": "聯絡方式",
     "location": "實驗室位置",
     "phone": "電話",
     "social": "相關連結",
-    "visitMap": "開啟地圖",
     "emailUs": "寫信給我們"
   },
   "notFound": {
     "title": "頁面不存在",
     "back": "回到首頁"
+  },
+  "home": {
+    "apply": "申請加入",
+    "seeProjects": "看看我們在做什麼",
+    "projects": "專案",
+    "youWillWorkOn": "你會在這裡研究",
+    "team": "團隊",
+    "meetEveryone": "認識所有成員"
+  },
+  "projects": {
+    "open": "專案頁面"
   }
 }

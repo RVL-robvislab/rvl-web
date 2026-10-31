@@ -10,9 +10,6 @@ nav:
   - id: home
     route: /
     label: { zh: 首頁, en: Home }
-  - id: research
-    route: /research
-    label: { zh: 研究, en: Research }
   - id: people
     route: /people
     label: { zh: 成員, en: People }

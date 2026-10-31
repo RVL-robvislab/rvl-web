@@ -65,7 +65,7 @@ function walk(node: unknown, path: string, source: string, found: Leaf[]): void 
 
 const root = new URL("../", import.meta.url);
 const sources: Array<{ name: string; data: unknown }> = [
-  ...["site.config.yaml"].map((file) => ({
+  ...["site.config.yaml", "projects.yaml"].map((file) => ({
     name: `content/${file}`,
     data: yaml.load(readFileSync(new URL(`content/${file}`, root), "utf8")),
   })),
