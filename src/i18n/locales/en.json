@@ -22,7 +22,9 @@
       "undergrad": "Undergraduate Researchers",
       "alumni": "Alumni"
     },
-    "empty": "No members yet"
+    "empty": "No members yet",
+    "alumniOther": "Year unknown",
+    "earlierAlumni": "Earlier alumni"
   },
   "publications": {
     "empty": "No publications yet"

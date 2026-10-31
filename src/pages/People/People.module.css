@@ -19,3 +19,34 @@
 .empty {
   color: var(--muted);
 }
+
+.year {
+  margin-top: 32px;
+}
+
+.year h3 {
+  color: var(--muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.year .grid {
+  margin-top: 16px;
+}
+
+.earlier {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.earlier summary {
+  padding-top: 20px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.count {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

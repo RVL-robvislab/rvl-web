@@ -22,7 +22,9 @@
       "undergrad": "大學部研究生",
       "alumni": "校友"
     },
-    "empty": "尚無成員"
+    "empty": "尚無成員",
+    "alumniOther": "畢業年不詳",
+    "earlierAlumni": "更早的校友"
   },
   "publications": {
     "empty": "尚無論文"
