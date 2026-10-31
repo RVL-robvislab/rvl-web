@@ -54,6 +54,8 @@ export const personSchema = z.object({
   name: localizedTextSchema,
   role: z.enum(["pi", "postdoc", "phd", "master", "undergrad", "alumni"]),
   photo: nonEmptyStringSchema.optional(),
+  /** Alumni only: graduation year (western). Groups the alumni list. */
+  graduated: z.number().int().min(1900).max(2200).optional(),
   /** What `role` doesn't say: rank, focus, or where an alumnus is now. Don't repeat the role. */
   title: localizedTextSchema.optional(),
   bio: localizedTextSchema.optional(),
