@@ -1,5 +1,6 @@
 import type { Person } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
+import { asset } from "../../utils/asset";
 import styles from "./PersonCard.module.css";
 
 const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as const;
@@ -24,7 +25,7 @@ export default function PersonCard({
   return (
     <article className={`reveal ${styles.person} ${detailed ? styles.detailed : ""}`}>
       {person.photo && (
-        <img className={styles.photo} src={person.photo} alt="" loading="lazy" />
+        <img className={styles.photo} src={asset(person.photo)} alt="" loading="lazy" />
       )}
       <div>
         <h3>{person.name[language]}</h3>

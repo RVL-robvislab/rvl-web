@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { content } from "../../content/loadContent";
 import type { Project } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
+import { asset } from "../../utils/asset";
 import styles from "./ProjectCard.module.css";
 
 /*
@@ -24,15 +25,15 @@ export default function ProjectCard({ project }: { project: Project }) {
           muted
           playsInline
           preload="none"
-          poster={media.poster}
+          poster={media.poster && asset(media.poster)}
           aria-label={media.alt[language]}
         >
-          <source src={media.video} />
+          <source src={asset(media.video)} />
         </video>
       ) : media?.image ? (
         <img
           className={styles.media}
-          src={media.image}
+          src={asset(media.image)}
           alt={media.alt[language]}
           loading="lazy"
         />
