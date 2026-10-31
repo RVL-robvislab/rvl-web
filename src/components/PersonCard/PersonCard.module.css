@@ -19,6 +19,8 @@
   height: 64px;
   border-radius: 50%;
   object-fit: cover;
+  /* Portraits are often taller than wide with the face near the top: crop from the top. */
+  object-position: 50% 0;
 }
 
 .person h3 {
