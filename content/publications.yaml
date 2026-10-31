@@ -1,8 +1,8 @@
 - id: scene-foundation
   title: Learning Generalizable 3D Scene Representations for Embodied Agents
   authors:
-    - Yu Chen
-    - Wei Tsai
+    - Yukina Minato
+    - Uika Misumi
     - RVL Team
   venue: CVPR
   year: 2026
@@ -16,8 +16,8 @@
 - id: active-perception
   title: Active Multimodal Perception in Dynamic Indoor Environments
   authors:
-    - An Li
-    - Yu Chen
+    - Tomori Takamatsu
+    - Yukina Minato
     - RVL Team
   venue: ICRA
   year: 2026
@@ -30,8 +30,8 @@
 - id: language-navigation
   title: Language-Guided Navigation with Persistent Spatial Memory
   authors:
-    - Wei Tsai
-    - Jia Wu
+    - Uika Misumi
+    - Arale Nakamachi
     - RVL Team
   venue: CoRL
   year: 2025
@@ -45,7 +45,7 @@
 - id: robust-slam
   title: Robust Neural SLAM under Appearance and Motion Changes
   authors:
-    - Yu Chen
+    - Yukina Minato
     - RVL Team
   venue: IROS
   year: 2025

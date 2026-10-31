@@ -1,66 +1,455 @@
-- id: prof-lin
+# 示範資料：角色姓名與官方插畫取自 BanG Dream!；學籍、研究與論文皆為虛構。
+# 60 位角色、12 個樂團，每團 5 位；照片與姓名來源見 people.sources.md。
+- id: toyama-kasumi
   name:
-    zh: 林教授
-    en: Prof. Lin
+    zh: "戶山香澄"
+    en: "Kasumi Toyama"
   role: pi
-  title:
-    zh: 教授
-    en: Professor
+  photo: /images/people/toyama-kasumi.webp
   bio:
-    zh: 研究領域涵蓋電腦視覺、機器學習與智慧機器人。
-    en: Research interests span computer vision, machine learning, and intelligent robotics.
+    zh: 示範教授，研究領域涵蓋電腦視覺、機器學習與智慧機器人。
+    en: Demo professor researching computer vision, machine learning, and intelligent robotics.
   links:
-    email: mailto:prof.lin@example.edu
+    email: mailto:kasumi.toyama@example.edu
     scholar: https://scholar.google.com/
-- id: yu-chen
+- id: ushigome-rimi
   name:
-    zh: 陳予
-    en: Yu Chen
-  role: phd
-  title:
-    zh: 3D 視覺
-    en: 3D Vision
-  links:
-    email: mailto:yu.chen@example.edu
-    github: https://github.com/
-- id: wei-tsai
-  name:
-    zh: 蔡維
-    en: Wei Tsai
-  role: phd
-  title:
-    zh: 機器人學習
-    en: Robot Learning
-  links:
-    email: mailto:wei.tsai@example.edu
-- id: an-li
-  name:
-    zh: 李安
-    en: An Li
-  role: master
-  title:
-    zh: 機器人感知
-    en: Robot Perception
-  links:
-    github: https://github.com/
-- id: jia-wu
-  name:
-    zh: 吳嘉
-    en: Jia Wu
-  role: master
-  title:
-    zh: 多模態學習
-    en: Multimodal Learning
-- id: min-hsu
-  name:
-    zh: 許敏
-    en: Min Hsu
-  role: undergrad
-- id: rui-wang
-  name:
-    zh: 王睿
-    en: Rui Wang
+    zh: "牛込里美"
+    en: "Rimi Ushigome"
   role: alumni
+  photo: /images/people/ushigome-rimi.webp
   title:
-    zh: 現任職於 Robotics Co.
-    en: Now at Robotics Co.
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: yamabuki-saya
+  name:
+    zh: "山吹沙綾"
+    en: "Saya Yamabuki"
+  role: alumni
+  photo: /images/people/yamabuki-saya.webp
+  title:
+    zh: "機器人感知"
+    en: "Robot Perception"
+- id: ichigaya-arisa
+  name:
+    zh: "市谷有咲"
+    en: "Arisa Ichigaya"
+  role: alumni
+  photo: /images/people/ichigaya-arisa.webp
+  title:
+    zh: "多模態學習"
+    en: "Multimodal Learning"
+- id: hanazono-tae
+  name:
+    zh: "花園多惠"
+    en: "Tae Hanazono"
+  role: alumni
+  photo: /images/people/hanazono-tae.webp
+  title:
+    zh: "3D 視覺"
+    en: "3D Vision"
+- id: hikawa-sayo
+  name:
+    zh: "冰川紗夜"
+    en: "Sayo Hikawa"
+  role: alumni
+  photo: /images/people/hikawa-sayo.webp
+  title:
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: udagawa-ako
+  name:
+    zh: "宇田川亞子"
+    en: "Ako Udagawa"
+  role: alumni
+  photo: /images/people/udagawa-ako.webp
+  title:
+    zh: "機器人感知"
+    en: "Robot Perception"
+- id: minato-yukina
+  name:
+    zh: "湊友希那"
+    en: "Yukina Minato"
+  role: alumni
+  photo: /images/people/minato-yukina.webp
+  title:
+    zh: "多模態學習"
+    en: "Multimodal Learning"
+- id: shirokane-rinko
+  name:
+    zh: "白金燐子"
+    en: "Rinko Shirokane"
+  role: alumni
+  photo: /images/people/shirokane-rinko.webp
+  title:
+    zh: "3D 視覺"
+    en: "3D Vision"
+- id: imai-lisa
+  name:
+    zh: "今井莉莎"
+    en: "Lisa Imai"
+  role: alumni
+  photo: /images/people/imai-lisa.webp
+  title:
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: shirasagi-chisato
+  name:
+    zh: "白鷺千聖"
+    en: "Chisato Shirasagi"
+  role: alumni
+  photo: /images/people/shirasagi-chisato.webp
+  title:
+    zh: "機器人感知"
+    en: "Robot Perception"
+- id: wakamiya-eve
+  name:
+    zh: "若宮伊芙"
+    en: "Eve Wakamiya"
+  role: alumni
+  photo: /images/people/wakamiya-eve.webp
+  title:
+    zh: "多模態學習"
+    en: "Multimodal Learning"
+- id: maruyama-aya
+  name:
+    zh: "丸山彩"
+    en: "Aya Maruyama"
+  role: alumni
+  photo: /images/people/maruyama-aya.webp
+  title:
+    zh: "3D 視覺"
+    en: "3D Vision"
+- id: yamato-maya
+  name:
+    zh: "大和麻彌"
+    en: "Maya Yamato"
+  role: alumni
+  photo: /images/people/yamato-maya.webp
+  title:
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: hikawa-hina
+  name:
+    zh: "冰川日菜"
+    en: "Hina Hikawa"
+  role: alumni
+  photo: /images/people/hikawa-hina.webp
+  title:
+    zh: "機器人感知"
+    en: "Robot Perception"
+- id: kitazawa-hagumi
+  name:
+    zh: "北澤育美"
+    en: "Hagumi Kitazawa"
+  role: alumni
+  photo: /images/people/kitazawa-hagumi.webp
+- id: michelle
+  name:
+    zh: "米歇爾"
+    en: "Michelle"
+  role: alumni
+  photo: /images/people/michelle.webp
+- id: tsurumaki-kokoro
+  name:
+    zh: "弦卷心"
+    en: "Kokoro Tsurumaki"
+  role: alumni
+  photo: /images/people/tsurumaki-kokoro.webp
+- id: seta-kaoru
+  name:
+    zh: "瀬田薰"
+    en: "Kaoru Seta"
+  role: alumni
+  photo: /images/people/seta-kaoru.webp
+- id: matsubara-kanon
+  name:
+    zh: "松原花音"
+    en: "Kanon Matsubara"
+  role: alumni
+  photo: /images/people/matsubara-kanon.webp
+- id: uehara-himari
+  name:
+    zh: "上原緋瑪麗"
+    en: "Himari Uehara"
+  role: alumni
+  photo: /images/people/uehara-himari.webp
+- id: hazawa-tsugumi
+  name:
+    zh: "羽澤鶇"
+    en: "Tsugumi Hazawa"
+  role: alumni
+  photo: /images/people/hazawa-tsugumi.webp
+- id: mitake-ran
+  name:
+    zh: "美竹蘭"
+    en: "Ran Mitake"
+  role: alumni
+  photo: /images/people/mitake-ran.webp
+- id: udagawa-tomoe
+  name:
+    zh: "宇田川巴"
+    en: "Tomoe Udagawa"
+  role: alumni
+  photo: /images/people/udagawa-tomoe.webp
+- id: aoba-moca
+  name:
+    zh: "青葉摩卡"
+    en: "Moca Aoba"
+  role: alumni
+  photo: /images/people/aoba-moca.webp
+- id: yashio-rui
+  name:
+    zh: "八潮瑠唯"
+    en: "Rui Yashio"
+  role: alumni
+  photo: /images/people/yashio-rui.webp
+  title:
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: hiromachi-nanami
+  name:
+    zh: "廣町七深"
+    en: "Nanami Hiromachi"
+  role: alumni
+  photo: /images/people/hiromachi-nanami.webp
+  title:
+    zh: "機器人感知"
+    en: "Robot Perception"
+- id: kurata-mashiro
+  name:
+    zh: "倉田真白"
+    en: "Mashiro Kurata"
+  role: alumni
+  photo: /images/people/kurata-mashiro.webp
+  title:
+    zh: "多模態學習"
+    en: "Multimodal Learning"
+- id: futaba-tsukushi
+  name:
+    zh: "二葉筑紫"
+    en: "Tsukushi Futaba"
+  role: alumni
+  photo: /images/people/futaba-tsukushi.webp
+  title:
+    zh: "3D 視覺"
+    en: "3D Vision"
+- id: kirigaya-toko
+  name:
+    zh: "桐谷透子"
+    en: "Toko Kirigaya"
+  role: alumni
+  photo: /images/people/kirigaya-toko.webp
+  title:
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: pareo
+  name:
+    zh: "鳰原令王那"
+    en: "PAREO"
+  role: alumni
+  photo: /images/people/pareo.webp
+- id: masking
+  name:
+    zh: "佐藤益木"
+    en: "MASKING"
+  role: alumni
+  photo: /images/people/masking.webp
+- id: layer
+  name:
+    zh: "和奏瑞依"
+    en: "LAYER"
+  role: alumni
+  photo: /images/people/layer.webp
+- id: chu2
+  name:
+    zh: "珠手知由"
+    en: "CHU2"
+  role: alumni
+  photo: /images/people/chu2.webp
+- id: lock
+  name:
+    zh: "朝日六花"
+    en: "LOCK"
+  role: alumni
+  photo: /images/people/lock.webp
+- id: chihaya-anon
+  name:
+    zh: "千早愛音"
+    en: "Anon Chihaya"
+  role: phd
+  photo: /images/people/chihaya-anon.webp
+  title:
+    zh: "多模態學習"
+    en: "Multimodal Learning"
+- id: nagasaki-soyo
+  name:
+    zh: "長崎そよ"
+    en: "Soyo Nagasaki"
+  role: phd
+  photo: /images/people/nagasaki-soyo.webp
+  title:
+    zh: "3D 視覺"
+    en: "3D Vision"
+- id: takamatsu-tomori
+  name:
+    zh: "高松燈"
+    en: "Tomori Takamatsu"
+  role: phd
+  photo: /images/people/takamatsu-tomori.webp
+  title:
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: shiina-taki
+  name:
+    zh: "椎名立希"
+    en: "Taki Shiina"
+  role: phd
+  photo: /images/people/shiina-taki.webp
+  title:
+    zh: "機器人感知"
+    en: "Robot Perception"
+- id: kaname-rana
+  name:
+    zh: "要楽奈"
+    en: "Rana Kaname"
+  role: phd
+  photo: /images/people/kaname-rana.webp
+  title:
+    zh: "多模態學習"
+    en: "Multimodal Learning"
+- id: togawa-sakiko
+  name:
+    zh: "豊川祥子"
+    en: "Sakiko Togawa"
+  role: phd
+  photo: /images/people/togawa-sakiko.webp
+  title:
+    zh: "3D 視覺"
+    en: "3D Vision"
+- id: yahata-umiri
+  name:
+    zh: "八幡海鈴"
+    en: "Umiri Yahata"
+  role: phd
+  photo: /images/people/yahata-umiri.webp
+  title:
+    zh: "機器人學習"
+    en: "Robot Learning"
+- id: misumi-uika
+  name:
+    zh: "三角初華"
+    en: "Uika Misumi"
+  role: phd
+  photo: /images/people/misumi-uika.webp
+  title:
+    zh: "機器人感知"
+    en: "Robot Perception"
+- id: yutenji-nyamu
+  name:
+    zh: "祐天寺にゃむ"
+    en: "Nyamu Yutenji"
+  role: phd
+  photo: /images/people/yutenji-nyamu.webp
+  title:
+    zh: "多模態學習"
+    en: "Multimodal Learning"
+- id: wakaba-mutsumi
+  name:
+    zh: "若葉睦"
+    en: "Mutsumi Wakaba"
+  role: phd
+  photo: /images/people/wakaba-mutsumi.webp
+  title:
+    zh: "3D 視覺"
+    en: "3D Vision"
+- id: minetsuki-ritsu
+  name:
+    zh: "峰月律"
+    en: "Ritsu Minetsuki"
+  role: master
+  photo: /images/people/minetsuki-ritsu.webp
+- id: sengoku-yuno
+  name:
+    zh: "千石ユノ"
+    en: "Yuno Sengoku"
+  role: master
+  photo: /images/people/sengoku-yuno.webp
+- id: nakamachi-arale
+  name:
+    zh: "仲町あられ"
+    en: "Arale Nakamachi"
+  role: master
+  photo: /images/people/nakamachi-arale.webp
+- id: fuji-miyako
+  name:
+    zh: "藤都子"
+    en: "Miyako Fuji"
+  role: master
+  photo: /images/people/fuji-miyako.webp
+- id: miyanaga-nonoka
+  name:
+    zh: "宮永ののか"
+    en: "Nonoka Miyanaga"
+  role: master
+  photo: /images/people/miyanaga-nonoka.webp
+- id: kotohira-nagi
+  name:
+    zh: "琴平凪"
+    en: "Nagi Kotohira"
+  role: master
+  photo: /images/people/kotohira-nagi.webp
+- id: hamasaki-mahoro
+  name:
+    zh: "浜崎まほろ"
+    en: "Mahoro Hamasaki"
+  role: master
+  photo: /images/people/hamasaki-mahoro.webp
+- id: shiomi-hotaru
+  name:
+    zh: "汐見蛍"
+    en: "Hotaru Shiomi"
+  role: master
+  photo: /images/people/shiomi-hotaru.webp
+- id: izumi-houka
+  name:
+    zh: "和泉朋花"
+    en: "Houka Izumi"
+  role: master
+  photo: /images/people/izumi-houka.webp
+- id: izawa-natsume
+  name:
+    zh: "伊沢なつめ"
+    en: "Natsume Izawa"
+  role: master
+  photo: /images/people/izawa-natsume.webp
+- id: yakura-yomogi
+  name:
+    zh: "矢倉蓬咲"
+    en: "Yomogi Yakura"
+  role: master
+  photo: /images/people/yakura-yomogi.webp
+- id: umezato-chieri
+  name:
+    zh: "梅里ちえり"
+    en: "Chieri Umezato"
+  role: master
+  photo: /images/people/umezato-chieri.webp
+- id: suga-raika
+  name:
+    zh: "須賀蕾叶"
+    en: "Raika Suga"
+  role: master
+  photo: /images/people/suga-raika.webp
+- id: shinomiya-shizuku
+  name:
+    zh: "四宮寧月"
+    en: "Shizuku Shinomiya"
+  role: master
+  photo: /images/people/shinomiya-shizuku.webp
+- id: mahashi-miku
+  name:
+    zh: "馬橋心玖"
+    en: "Miku Mahashi"
+  role: master
+  photo: /images/people/mahashi-miku.webp

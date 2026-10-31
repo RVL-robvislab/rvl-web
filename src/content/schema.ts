@@ -53,6 +53,7 @@ export const personSchema = z.object({
   id: z.string().min(1),
   name: localizedTextSchema,
   role: z.enum(["pi", "postdoc", "phd", "master", "undergrad", "alumni"]),
+  photo: nonEmptyStringSchema.optional(),
   /** What `role` doesn't say: rank, focus, or where an alumnus is now. Don't repeat the role. */
   title: localizedTextSchema.optional(),
   bio: localizedTextSchema.optional(),
