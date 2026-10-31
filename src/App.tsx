@@ -10,7 +10,6 @@ import Publications from "./pages/Publications/Publications";
 import Research from "./pages/Research/Research";
 import Schedule from "./pages/Schedule/Schedule";
 import LanguageRoute, { LanguageRedirect } from "./i18n/LanguageRoute";
-import SiteIndex from "./pages/SiteIndex/SiteIndex";
 
 const router = createBrowserRouter([
   { path: "/", element: <LanguageRedirect /> },
@@ -29,7 +28,6 @@ const router = createBrowserRouter([
           { path: "datasets/:datasetId", element: <DatasetDetail /> },
           { path: "schedule", element: <Schedule /> },
           { path: "join", element: <Join /> },
-          { path: "index", element: <SiteIndex /> },
           { path: "*", element: <NotFound /> },
         ],
       },

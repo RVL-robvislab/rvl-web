@@ -6,7 +6,6 @@ import { content } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
 import styles from "./Datasets.module.css";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
-import { supportsViewTransitions } from "../../utils/viewTransitions";
 
 export default function Datasets() {
   const { t } = useTranslation();
@@ -64,7 +63,6 @@ export default function Datasets() {
                     <Link
                       className={styles.card}
                       to={localizedPath(`/datasets/${dataset.id}`)}
-                      viewTransition={supportsViewTransitions()}
                     >
                       {cardContent}
                     </Link>

@@ -7,7 +7,6 @@ import { useLanguage } from "../../i18n/useLanguage";
 import NotFound from "../NotFound/NotFound";
 import styles from "./DatasetDetail.module.css";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
-import { supportsViewTransitions } from "../../utils/viewTransitions";
 
 export default function DatasetDetail() {
   const { datasetId } = useParams();
@@ -31,11 +30,7 @@ export default function DatasetDetail() {
     <>
       <PageHeading pageId="datasets" subtitle={dataset.fullName} />
       <section className="section container">
-        <Link
-          className={styles.back}
-          to={localizedPath("/datasets")}
-          viewTransition={supportsViewTransitions()}
-        >
+        <Link className={styles.back} to={localizedPath("/datasets")}>
           <span aria-hidden="true">←</span> {t("common.back")}
         </Link>
         <div className={styles.intro}>

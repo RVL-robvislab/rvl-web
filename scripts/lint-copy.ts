@@ -1,25 +1,23 @@
 /*
- * Copy budget (README §3.1). Managed fields are found by rule, not by hand:
- * enumerating them meant every new key defaulted to unchecked, which is how a
- * `notFound.title` sentence and three `sampleNote` paragraphs slipped past.
+ * Copy budget (planning/v0.1.1 §2). Managed fields are found by key suffix,
+ * so new keys are checked by default:
+ * - LABEL keys (titles, nav) stay short noun phrases.
+ * - SENTENCE keys may hold exactly one sentence — the page's one-line intro.
  */
 import { readFileSync } from "node:fs";
 import yaml from "js-yaml";
 
-/** A leaf is managed when its key ends in one of these, or it is nav copy. */
-const MANAGED_KEY = /(title|label|eyebrow|note|intro|tagline|heading|summary)$/i;
-const MANAGED_PATH = /^nav\[/;
+const LABEL_KEY = /(title|label|eyebrow|heading)$/i;
+const SENTENCE_KEY = /(note|intro|tagline|summary)$/i;
 
-/** Leaves that are content rather than chrome, and may be full sentences. */
-const EXEMPT = [/^content\/site\.config\.yaml:researchAreas\[\d+\]\.summary$/];
+type Kind = "label" | "sentence";
+type Leaf = { field: string; kind: Kind; language: "zh" | "en"; value: string };
 
-type Leaf = { field: string; language: "zh" | "en"; value: string };
-
-function isManaged(path: string, field: string): boolean {
+function kindOf(path: string): Kind | null {
   const key = path.replace(/\[\d+\]$/, "");
-  if (EXEMPT.some((pattern) => pattern.test(field))) return false;
-  const navLabel = MANAGED_PATH.test(path) && path.endsWith(".label");
-  return MANAGED_KEY.test(key) || navLabel;
+  if (LABEL_KEY.test(key)) return "label";
+  if (SENTENCE_KEY.test(key)) return "sentence";
+  return null;
 }
 
 function walk(node: unknown, path: string, source: string, found: Leaf[]): void {
@@ -38,9 +36,10 @@ function walk(node: unknown, path: string, source: string, found: Leaf[]): void 
     typeof record.en === "string"
   ) {
     const field = `${source}:${path}`;
-    if (isManaged(path, field)) {
-      found.push({ field, language: "zh", value: record.zh });
-      found.push({ field, language: "en", value: record.en });
+    const kind = kindOf(path);
+    if (kind) {
+      found.push({ field, kind, language: "zh", value: record.zh });
+      found.push({ field, kind, language: "en", value: record.en });
     }
     return;
   }
@@ -49,9 +48,11 @@ function walk(node: unknown, path: string, source: string, found: Leaf[]): void 
     const next = path ? `${path}.${key}` : key;
     if (typeof value === "string") {
       const field = `${source}:${next}`;
-      if (isManaged(next, field)) {
+      const kind = kindOf(next);
+      if (kind) {
         found.push({
           field,
+          kind,
           language: source.endsWith("zh.json") ? "zh" : "en",
           value,
         });
@@ -80,18 +81,28 @@ const managed: Leaf[] = [];
 for (const { name, data } of sources) walk(data, "", name, managed);
 
 const errors: string[] = [];
-for (const { field, language, value } of managed) {
+for (const { field, kind, language, value } of managed) {
   const where = `${field} (${language})`;
+  if (kind === "sentence") {
+    // One sentence: no terminal punctuation except possibly at the very end.
+    const body = value.trim().replace(/[。.！!？?]$/u, "");
+    if (/[。！？!?]|\.\s/u.test(body))
+      errors.push(`${where} has more than one sentence`);
+    const limit = language === "zh" ? 60 : 30;
+    const size =
+      language === "zh" ? Array.from(value).length : value.trim().split(/\s+/u).length;
+    if (size > limit)
+      errors.push(
+        `${where} exceeds ${limit} ${language === "zh" ? "characters" : "words"}`,
+      );
+    continue;
+  }
   if (language === "zh") {
     if (/[。！？!?]/u.test(value))
       errors.push(`${where} contains sentence punctuation`);
-    if (/(^|[\s，、])(是|為)([\s，、]|$)/u.test(value))
-      errors.push(`${where} contains a copular sentence`);
     if (Array.from(value).length > 12) errors.push(`${where} exceeds 12 characters`);
   } else {
-    if (value.includes(".")) errors.push(`${where} contains a period`);
-    if (/\b(is|are|was|were|be|been|has|have|does|do)\b/iu.test(value))
-      errors.push(`${where} contains a finite verb`);
+    if (/[.!?]$/u.test(value.trim())) errors.push(`${where} ends like a sentence`);
     if (value.trim().split(/\s+/u).length > 12)
       errors.push(`${where} exceeds 12 words`);
   }

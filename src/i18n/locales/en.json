@@ -12,12 +12,6 @@
     "focus": "Research areas",
     "context": "Research context"
   },
-  "pageNav": {
-    "label": "Page navigation",
-    "next": "Next page",
-    "previousPage": "Previous page: {{page}}",
-    "nextPage": "Next page: {{page}}"
-  },
   "datasets": {
     "collection": "Dataset collection",
     "visitWebsite": "Visit dataset website",

@@ -48,23 +48,6 @@ body {
       transparent 1px
     );
   background-size: 42px 42px;
-  overscroll-behavior-y: contain;
-}
-
-main[data-ordered="true"] {
-  view-transition-name: rvl-page;
-}
-
-main[data-swiping="true"] {
-  position: relative;
-  z-index: 1;
-  transform: translate3d(var(--swipe-x, 0), 0, 0);
-  will-change: transform;
-}
-
-main[data-swipe-settling="true"] {
-  transform: translate3d(var(--swipe-x, 0), 0, 0);
-  transition: transform var(--dur-snap) var(--ease-snap);
 }
 
 body,
