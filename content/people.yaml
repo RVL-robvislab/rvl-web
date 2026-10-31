@@ -284,7 +284,7 @@
     en: "Multimodal Learning"
 - id: nagasaki-soyo
   name:
-    zh: "長崎そよ"
+    zh: "長崎爽世"
     en: "Soyo Nagasaki"
   role: phd
   photo: /images/people/nagasaki-soyo.webp
@@ -311,8 +311,8 @@
     en: "Robot Perception"
 - id: kaname-rana
   name:
-    zh: "要楽奈"
-    en: "Rana Kaname"
+    zh: "要樂奈"
+    en: "Rāna Kaname"
   role: phd
   photo: /images/people/kaname-rana.webp
   title:
@@ -320,7 +320,7 @@
     en: "Multimodal Learning"
 - id: togawa-sakiko
   name:
-    zh: "豊川祥子"
+    zh: "豐川祥子"
     en: "Sakiko Togawa"
   role: phd
   photo: /images/people/togawa-sakiko.webp
@@ -347,8 +347,8 @@
     en: "Robot Perception"
 - id: yutenji-nyamu
   name:
-    zh: "祐天寺にゃむ"
-    en: "Nyamu Yutenji"
+    zh: "祐天寺若麥"
+    en: "Nyamu Yūtenji"
   role: phd
   photo: /images/people/yutenji-nyamu.webp
   title:
@@ -371,13 +371,13 @@
   photo: /images/people/minetsuki-ritsu.webp
 - id: sengoku-yuno
   name:
-    zh: "千石ユノ"
+    zh: "千石由乃"
     en: "Yuno Sengoku"
   role: master
   photo: /images/people/sengoku-yuno.webp
 - id: nakamachi-arale
   name:
-    zh: "仲町あられ"
+    zh: "仲町阿拉蕾"
     en: "Arale Nakamachi"
   role: master
   photo: /images/people/nakamachi-arale.webp
@@ -389,7 +389,7 @@
   photo: /images/people/fuji-miyako.webp
 - id: miyanaga-nonoka
   name:
-    zh: "宮永ののか"
+    zh: "宮永野乃花"
     en: "Nonoka Miyanaga"
   role: master
   photo: /images/people/miyanaga-nonoka.webp
@@ -401,13 +401,13 @@
   photo: /images/people/kotohira-nagi.webp
 - id: hamasaki-mahoro
   name:
-    zh: "浜崎まほろ"
+    zh: "濱崎茉幌"
     en: "Mahoro Hamasaki"
   role: master
   photo: /images/people/hamasaki-mahoro.webp
 - id: shiomi-hotaru
   name:
-    zh: "汐見蛍"
+    zh: "汐見螢"
     en: "Hotaru Shiomi"
   role: master
   photo: /images/people/shiomi-hotaru.webp
@@ -419,7 +419,7 @@
   photo: /images/people/izumi-houka.webp
 - id: izawa-natsume
   name:
-    zh: "伊沢なつめ"
+    zh: "伊澤棗"
     en: "Natsume Izawa"
   role: master
   photo: /images/people/izawa-natsume.webp
@@ -431,13 +431,13 @@
   photo: /images/people/yakura-yomogi.webp
 - id: umezato-chieri
   name:
-    zh: "梅里ちえり"
+    zh: "梅里千櫻梨"
     en: "Chieri Umezato"
   role: master
   photo: /images/people/umezato-chieri.webp
 - id: suga-raika
   name:
-    zh: "須賀蕾叶"
+    zh: "須賀蕾葉"
     en: "Raika Suga"
   role: master
   photo: /images/people/suga-raika.webp
