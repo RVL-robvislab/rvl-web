@@ -73,7 +73,9 @@ export default function People() {
                       </div>
                       <div className={styles.personInfo}>
                         <h2>{person.name[language]}</h2>
-                        <p className={styles.title}>{person.title[language]}</p>
+                        {person.title && (
+                          <p className={styles.title}>{person.title[language]}</p>
+                        )}
                         {person.bio && (
                           <p className={styles.bio}>{person.bio[language]}</p>
                         )}
