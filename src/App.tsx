@@ -11,30 +11,34 @@ import Research from "./pages/Research/Research";
 import Schedule from "./pages/Schedule/Schedule";
 import LanguageRoute, { LanguageRedirect } from "./i18n/LanguageRoute";
 
-const router = createBrowserRouter([
-  { path: "/", element: <LanguageRedirect /> },
-  {
-    path: ":lang",
-    element: <LanguageRoute />,
-    children: [
-      {
-        element: <Layout />,
-        children: [
-          { index: true, element: <Home /> },
-          { path: "research", element: <Research /> },
-          { path: "people", element: <People /> },
-          { path: "publications", element: <Publications /> },
-          { path: "datasets", element: <Datasets /> },
-          { path: "datasets/:datasetId", element: <DatasetDetail /> },
-          { path: "schedule", element: <Schedule /> },
-          { path: "join", element: <Join /> },
-          { path: "*", element: <NotFound /> },
-        ],
-      },
-    ],
-  },
-  { path: "*", element: <LanguageRoute /> },
-]);
+const router = createBrowserRouter(
+  [
+    { path: "/", element: <LanguageRedirect /> },
+    {
+      path: ":lang",
+      element: <LanguageRoute />,
+      children: [
+        {
+          element: <Layout />,
+          children: [
+            { index: true, element: <Home /> },
+            { path: "research", element: <Research /> },
+            { path: "people", element: <People /> },
+            { path: "publications", element: <Publications /> },
+            { path: "datasets", element: <Datasets /> },
+            { path: "datasets/:datasetId", element: <DatasetDetail /> },
+            { path: "schedule", element: <Schedule /> },
+            { path: "join", element: <Join /> },
+            { path: "*", element: <NotFound /> },
+          ],
+        },
+      ],
+    },
+    { path: "*", element: <LanguageRoute /> },
+  ],
+  // Router paths are relative to the deploy base ("/a/" → "/a").
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, "") },
+);
 
 export default function App() {
   return <RouterProvider router={router} />;

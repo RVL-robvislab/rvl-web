@@ -43,7 +43,7 @@ export default function LanguageRoute() {
         link.dataset.rvlAlternate = alternateLanguage;
         document.head.append(link);
       }
-      link.href = `${window.location.origin}/${alternateLanguage}${languageFreePath}`;
+      link.href = `${window.location.origin}${import.meta.env.BASE_URL}${alternateLanguage}${languageFreePath}`;
     }
     return () => {
       cancelled = true;
