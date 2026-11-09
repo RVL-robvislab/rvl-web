@@ -4,7 +4,7 @@ Guidance for Claude Code working in this repository.
 
 ## Project Overview
 
-RVL (Robot Vision Lab) lab website. The app is scaffolded and builds; current work is the v0.1.1 redesign — three competing designs on `redesign/*` branches, one of which wins an internal vote. Plans live in `planning/` (gitignored, local only); `planning/v0.1.1/README.md` is the current source of truth for design decisions.
+RVL (Robot Vision Lab) lab website. The app is scaffolded and builds; the v0.1.1 redesign is settled — design B (showcase) won the internal vote (2026-11-10) and is merged into `dev`; A and C were discarded. Per the vote rules, B's design is final: only real content gets filled in, no further design changes. Plans live in `planning/` (gitignored, local only); `planning/v0.1.1/README.md` is the current source of truth for design decisions.
 
 ## Commands
 
