@@ -1,26 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+TC:wght@400;500;700&display=swap");
 @import "./motion.css";
 
+/*
+ * Plan B — showcase (planning/v0.1.1 §3.3).
+ * Big type, generous space, a dark hero, and the three research colours used
+ * everywhere a project or area appears. Must look finished with no media.
+ */
 :root {
-  --page: #f7f8f5;
-  --surface: #eef0ec;
-  --surface-light: #fcfdfb;
-  --ink: #111310;
-  --muted: #5d625d;
-  --faint: #8e938e;
-  --line: #dcded9;
-  --line-strong: #c9ccc6;
-  --blue: #3678f6;
-  --violet: #7259e8;
-  --coral: #f2785d;
-  --max-width: 1380px;
-  --text-width: 820px;
-  --header-height: 78px;
-  --radius-large: 28px;
-  --section-space: clamp(80px, 9vw, 140px);
+  --page: #f7f6f2;
+  --surface: #ffffff;
+  --ink: #101215;
+  --muted: #5a5f66;
+  --faint: #8b9097;
+  --line: #e4e2dc;
+  --on-dark: #f3f2ee;
+  --on-dark-muted: #a8acb3;
+  --blue: #2f6bff;
+  --violet: #7a4cff;
+  --coral: #ff6a45;
+  --max-width: 1240px;
+  --header-height: 72px;
+  --section-space: clamp(72px, 10vw, 128px);
+  --radius: 20px;
+  --font: "DM Sans", "Noto Sans TC", sans-serif;
   color: var(--ink);
   background: var(--page);
-  font-family: "DM Sans", "Noto Sans TC", sans-serif;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -36,41 +43,34 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background-color: var(--page);
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--ink) 3.5%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--ink) 3.5%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 42px 42px;
-  overscroll-behavior-y: contain;
-}
-
-main[data-ordered="true"] {
-  view-transition-name: rvl-page;
-}
-
-main[data-swiping="true"] {
-  position: relative;
-  z-index: 1;
-  transform: translate3d(var(--swipe-x, 0), 0, 0);
-  will-change: transform;
-}
-
-main[data-swipe-settling="true"] {
-  transform: translate3d(var(--swipe-x, 0), 0, 0);
-  transition: transform var(--dur-snap) var(--ease-snap);
-}
-
-body,
-button,
-a {
+  background: var(--page);
   -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -78,17 +78,29 @@ a {
   text-decoration: none;
 }
 
+main a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
 button {
   font-family: inherit;
 }
 
-img {
+img,
+video {
+  display: block;
   max-width: 100%;
 }
 
 ::selection {
-  background: #c8d9ff;
-  color: var(--ink);
+  background: color-mix(in srgb, var(--blue) 22%, transparent);
 }
 
 .container {
@@ -97,40 +109,40 @@ img {
   margin-left: auto;
 }
 
-.section {
-  margin-top: var(--section-space);
+/* Research-area accents: set --accent from a project's or area's colour. */
+.accent-blue {
+  --accent: var(--blue);
 }
 
-/*
- * A label names the block it sits on. It is not a page opener: the eyebrow +
- * headline + tagline stack that produced "every page has one sentence" was
- * removed with PageHero and must not come back through this class.
- */
-.label {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+.accent-violet {
+  --accent: var(--violet);
 }
 
-.section-heading {
-  max-width: 880px;
-  margin: 18px 0 0;
-  font-size: clamp(2.2rem, 4.2vw, 4.4rem);
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 1.05;
+.accent-coral {
+  --accent: var(--coral);
 }
 
-.text-link {
+/* Primary call to action. */
+.button {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  border-bottom: 1px solid var(--line-strong);
-  padding: 0 0 7px;
-  font-size: 0.86rem;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-weight: 700;
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    background var(--dur-snap) var(--ease-snap);
+}
+
+.button:hover {
+  background: var(--blue);
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .skip-link {
@@ -140,7 +152,7 @@ img {
   left: 16px;
   border-radius: 0 0 8px 8px;
   background: var(--ink);
-  color: var(--page);
+  color: var(--on-dark);
   padding: 12px 18px;
 }
 
@@ -150,31 +162,17 @@ img {
 
 @media (max-width: 700px) {
   :root {
-    --header-height: 68px;
-    --radius-large: 20px;
-    --section-space: 80px;
+    --header-height: 64px;
+    --radius: 16px;
   }
 
   .container {
     width: min(100% - 32px, var(--max-width));
-  }
-
-  .section-intro {
-    margin-left: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

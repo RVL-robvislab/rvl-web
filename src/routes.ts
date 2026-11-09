@@ -6,7 +6,6 @@ export const contentRoutes = [
   "/datasets",
   "/schedule",
   "/join",
-  "/index",
 ] as const;
 
 export function isDetailPathOf(route: string, normalizedPath: string): boolean {

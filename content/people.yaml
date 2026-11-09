@@ -1,69 +1,1545 @@
-- id: prof-lin
+# 來源：https://ntut-rvl.github.io/web/ （GitHub ntut-rvl/web 的 members.json、past_members.json、HueiyungPage.tsx），見 people.sources.md。
+- id: huei-yung-lin
   name:
-    zh: 林教授
-    en: Prof. Lin
+    zh: "林惠勇"
+    en: "Huei-Yung Lin"
   role: pi
+  photo: /images/people/huei-yung-lin.webp
   title:
-    zh: 實驗室主持人・教授
-    en: Principal Investigator · Professor
+    zh: "國立臺北科技大學資訊工程系教授"
+    en: "Professor, CSIE, National Taipei University of Technology"
   bio:
-    zh: 研究領域涵蓋電腦視覺、機器學習與智慧機器人。
-    en: Research interests span computer vision, machine learning, and intelligent robotics.
-  links:
-    email: mailto:prof.lin@example.edu
-    scholar: https://scholar.google.com/
-- id: yu-chen
+    zh: "美國紐約州立大學石溪分校電機工程博士（2002），2013 年起任國立中正大學電機工程學系教授，2022 年起任國立臺北科技大學資訊工程系教授。研究領域為機器人學、電腦視覺與機器學習。"
+    en: "PhD in Electrical Engineering, State University of New York at Stony Brook (2002). Professor at National Chung Cheng University since 2013 and at National Taipei University of Technology since 2022. Research interests: robotics, computer vision, and machine learning."
+- id: syahrul-munir
   name:
-    zh: 陳予
-    en: Yu Chen
+    zh: "Syahrul Munir"
+    en: "Syahrul Munir"
   role: phd
-  title:
-    zh: 博士生・3D 視覺
-    en: PhD Student · 3D Vision
+  photo: /images/people/syahrul-munir.webp
   links:
-    email: mailto:yu.chen@example.edu
-    github: https://github.com/
-- id: wei-tsai
+    email: mailto:t111999406@ntut.org.tw
+- id: teresa-tamba
   name:
-    zh: 蔡維
-    en: Wei Tsai
+    zh: "Teresa Tamba"
+    en: "Teresa Tamba"
   role: phd
-  title:
-    zh: 博士生・機器人學習
-    en: PhD Student · Robot Learning
+  photo: /images/people/teresa-tamba.webp
   links:
-    email: mailto:wei.tsai@example.edu
-- id: an-li
+    email: mailto:t113999409@ntut.edu.tw
+- id: kuei-ju-chang
   name:
-    zh: 李安
-    en: An Li
+    zh: "張桂茹"
+    en: "Kuei-Ju Chang"
   role: master
-  title:
-    zh: 碩士生・機器人感知
-    en: Master's Student · Robot Perception
+  photo: /images/people/kuei-ju-chang.webp
   links:
-    github: https://github.com/
-- id: jia-wu
+    email: mailto:ivy985363@gmail.com
+- id: le-yeh-chang
   name:
-    zh: 吳嘉
-    en: Jia Wu
+    zh: "張樂業"
+    en: "Le-Yeh Chang"
   role: master
-  title:
-    zh: 碩士生・多模態學習
-    en: Master's Student · Multimodal Learning
-- id: min-hsu
+  photo: /images/people/le-yeh-chang.webp
+  links:
+    email: mailto:aa540799@gmail.com
+- id: chi-wei-yeh
   name:
-    zh: 許敏
-    en: Min Hsu
-  role: undergrad
-  title:
-    zh: 大學部研究生
-    en: Undergraduate Researcher
-- id: rui-wang
+    zh: "葉騏緯"
+    en: "Chi-Wei Yeh"
+  role: master
+  photo: /images/people/chi-wei-yeh.webp
+  links:
+    email: mailto:yehchiwei.work@gmail.com
+- id: wen-hsuan-tsai
   name:
-    zh: 王睿
-    en: Rui Wang
+    zh: "蔡汶璇"
+    en: "Wen-Hsuan Tsai"
+  role: master
+  photo: /images/people/wen-hsuan-tsai.webp
+  links:
+    email: mailto:0976925501wenshen@gmail.com
+- id: hsin-che-huang
+  name:
+    zh: "黃新哲"
+    en: "Hsin-Che Huang"
+  role: master
+  photo: /images/people/hsin-che-huang.webp
+  links:
+    email: mailto:ajimmyhuang86@gmail.com
+- id: yu-huan-xiao
+  name:
+    zh: "蕭宇桓"
+    en: "Yu-Huan Xiao"
+  role: master
+  photo: /images/people/yu-huan-xiao.webp
+  links:
+    email: mailto:yuhuanx0819@gmail.com
+- id: wei-lun-chang
+  name:
+    zh: "張瑋倫"
+    en: "Wei-Lun Chang"
+  role: master
+  photo: /images/people/wei-lun-chang.webp
+  links:
+    email: mailto:w2909549987@gmail.com
+- id: doan-pham-thao-nhu
+  name:
+    zh: "Doan Pham Thao Nhu"
+    en: "Doan Pham Thao Nhu"
+  role: master
+  photo: /images/people/doan-pham-thao-nhu.webp
+  links:
+    email: mailto:nhudpt20@gmail.com
+- id: jeslin-konthoujam
+  name:
+    zh: "Jeslin Konthoujam"
+    en: "Jeslin Konthoujam"
+  role: master
+  photo: /images/people/jeslin-konthoujam.webp
+  links:
+    email: mailto:jeslinkonthoujam99@gmail.com
+- id: hao-che-hsu
+  name:
+    zh: "徐浩哲"
+    en: "Hao-Che Hsu"
+  role: master
+  photo: /images/people/hao-che-hsu.webp
+  links:
+    email: mailto:99010hsu@gmail.com
+- id: huan-yu-chen
+  name:
+    zh: "陳奐宇"
+    en: "Huan-Yu Chen"
+  role: master
+  photo: /images/people/huan-yu-chen.webp
+  links:
+    email: mailto:tom126768349@gmail.com
+- id: yu-ting-kao
+  name:
+    zh: "高鈺婷"
+    en: "Yu-Ting Kao"
+  role: master
+  photo: /images/people/yu-ting-kao.webp
+  links:
+    email: mailto:elmwu930827@gmail.com
+- id: quang-chien-ta
+  name:
+    zh: "Quang-Chien TA"
+    en: "Quang-Chien TA"
+  role: master
+  photo: /images/people/quang-chien-ta.webp
+  links:
+    email: mailto:wangchinn.t@gmail.com
+- id: wen-chun-chen
+  name:
+    zh: "陳玟君"
+    en: "Wen-Chun Chen"
+  role: master
+  photo: /images/people/wen-chun-chen.webp
+  links:
+    email: mailto:wen.chen553736@gmail.com
+- id: wei-ting-hsu
+  name:
+    zh: "許崴婷"
+    en: "Wei-Ting Hsu"
+  role: master
+  photo: /images/people/wei-ting-hsu.webp
+  links:
+    email: mailto:tina.hsu0816@gmail.com
+- id: nicholas-cheng
+  name:
+    zh: "鄭尼可"
+    en: "Nicholas Cheng"
+  role: master
+  photo: /images/people/nicholas-cheng.webp
+  links:
+    email: mailto:nicklas0326@gmail.com
+- id: chuan-chi-chang
+  name:
+    zh: "張娟綺"
+    en: "Chuan-Chi Chang"
+  role: master
+  photo: /images/people/chuan-chi-chang.webp
+  links:
+    email: mailto:ella920911@gmail.com
+- id: phan-duc-huy
+  name:
+    zh: "Phan Duc Huy"
+    en: "Phan Duc Huy"
+  role: master
+  photo: /images/people/phan-duc-huy.webp
+  links:
+    email: mailto:huypd158@gmail.com
+- id: chung-wei-fang
+  name:
+    zh: "方崇瑋"
+    en: "Chung-Wei Fang"
   role: alumni
+  photo: /images/people/chung-wei-fang.webp
+  graduated: 2026
   title:
-    zh: 校友・現任職於 Robotics Co.
-    en: Alumni · Now at Robotics Co.
+    zh: "碩士"
+    en: "M.S."
+- id: chun-jie-zhuang
+  name:
+    zh: "莊淳傑"
+    en: "Chun-Jie Zhuang"
+  role: alumni
+  photo: /images/people/chun-jie-zhuang.webp
+  graduated: 2026
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: ming-wei-su
+  name:
+    zh: "蘇洺緯"
+    en: "Ming-Wei Su"
+  role: alumni
+  photo: /images/people/ming-wei-su.webp
+  graduated: 2026
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: min-hsuan-lee
+  name:
+    zh: "李旻璇"
+    en: "Min-Hsuan Lee"
+  role: alumni
+  photo: /images/people/min-hsuan-lee.webp
+  graduated: 2026
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: tsan-ru-lin
+  name:
+    zh: "林粲儒"
+    en: "Tsan-Ru Lin"
+  role: alumni
+  photo: /images/people/tsan-ru-lin.webp
+  graduated: 2026
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: yu-ting-cheng
+  name:
+    zh: "鄭宇廷"
+    en: "Yu-Ting Cheng"
+  role: alumni
+  photo: /images/people/yu-ting-cheng.webp
+  graduated: 2026
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: i-ting-lee
+  name:
+    zh: "李依庭"
+    en: "I-Ting Lee"
+  role: alumni
+  photo: /images/people/i-ting-lee.webp
+  graduated: 2026
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: wen-wen-lin
+  name:
+    zh: "林文文"
+    en: "Wen-Wen Lin"
+  role: alumni
+  photo: /images/people/wen-wen-lin.webp
+  graduated: 2026
+  title:
+    zh: "碩士 · 實驗室助理"
+    en: "M.S. · Lab Assistant"
+- id: ming-yiao-chen
+  name:
+    zh: "陳明躍"
+    en: "Ming-Yiao Chen"
+  role: alumni
+  photo: /images/people/ming-yiao-chen.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 旺宏電子"
+    en: "M.S. · Macronix"
+- id: yu-yu-hsiao
+  name:
+    zh: "蕭宥羽"
+    en: "Yu-Yu Hsiao"
+  role: alumni
+  photo: /images/people/yu-yu-hsiao.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 廣達"
+    en: "M.S. · Quanta"
+- id: jou-an-tsai
+  name:
+    zh: "蔡媃安"
+    en: "Jou-An Tsai"
+  role: alumni
+  photo: /images/people/jou-an-tsai.webp
+  graduated: 2025
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: jing-xian-lai
+  name:
+    zh: "賴靖嫺"
+    en: "Jing-Xian Lai"
+  role: alumni
+  photo: /images/people/jing-xian-lai.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 羅技"
+    en: "M.S. · Logitech"
+- id: shih-han-wei
+  name:
+    zh: "魏士涵"
+    en: "Shih-Han Wei"
+  role: alumni
+  photo: /images/people/shih-han-wei.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 華碩"
+    en: "M.S. · ASUS"
+- id: ting-ting-you
+  name:
+    zh: "游婷婷"
+    en: "Ting-Ting You"
+  role: alumni
+  photo: /images/people/ting-ting-you.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 優式機器人"
+    en: "M.S. · U-Robot"
+- id: pao-hsun-chen
+  name:
+    zh: "陳柏勳"
+    en: "Pao-Hsun Chen"
+  role: alumni
+  graduated: 2025
+  title:
+    zh: "碩士 · 歐特明"
+    en: "M.S. · oToBrite"
+- id: yong-jhen-jheng
+  name:
+    zh: "鄭泳禎"
+    en: "Yong-Jhen Jheng"
+  role: alumni
+  photo: /images/people/yong-jhen-jheng.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 和碩"
+    en: "M.S. · Pegatron"
+- id: yu-hsiang-fan
+  name:
+    zh: "番鈺翔"
+    en: "Yu-Hsiang Fan"
+  role: alumni
+  photo: /images/people/yu-hsiang-fan.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 明基電通"
+    en: "M.S. · BenQ"
+- id: hsin-ling-lu
+  name:
+    zh: "呂欣玲"
+    en: "Hsin-Ling Lu"
+  role: alumni
+  photo: /images/people/hsin-ling-lu.webp
+  graduated: 2025
+  title:
+    zh: "碩士 · 華碩"
+    en: "M.S. · ASUS"
+- id: yi-chang-tsai
+  name:
+    zh: "蔡益昌"
+    en: "Yi-Chang Tsai"
+  role: alumni
+  photo: /images/people/yi-chang-tsai.webp
+  graduated: 2024
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: heng-chih-hsiao
+  name:
+    zh: "蕭恒智"
+    en: "Heng-Chih Hsiao"
+  role: alumni
+  photo: /images/people/heng-chih-hsiao.webp
+  graduated: 2024
+  title:
+    zh: "碩士 · 創未來科技（研發替代役）"
+    en: "M.S. · Chuang Wei Lai (alternative service)"
+- id: ching-lun-lin
+  name:
+    zh: "林敬倫"
+    en: "Ching-Lun Lin"
+  role: alumni
+  photo: /images/people/ching-lun-lin.webp
+  graduated: 2024
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: xi-sheng-zhang
+  name:
+    zh: "張席盛"
+    en: "Xi-Sheng Zhang"
+  role: alumni
+  photo: /images/people/xi-sheng-zhang.webp
+  graduated: 2024
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: kai-chen-kang
+  name:
+    zh: "康愷辰"
+    en: "Kai-Chen Kang"
+  role: alumni
+  photo: /images/people/kai-chen-kang.webp
+  graduated: 2024
+  title:
+    zh: "碩士 · 聯詠"
+    en: "M.S. · Novatek"
+- id: li-yu-chen
+  name:
+    zh: "陳立宇"
+    en: "Li-Yu Chen"
+  role: alumni
+  photo: /images/people/li-yu-chen.webp
+  graduated: 2024
+  title:
+    zh: "碩士 · 廣達電腦（研發替代役）"
+    en: "M.S. · Quanta (alternative service)"
+- id: yi-ya-chen
+  name:
+    zh: "陳薏雅"
+    en: "Yi-Ya Chen"
+  role: alumni
+  photo: /images/people/yi-ya-chen.webp
+  graduated: 2024
+  title:
+    zh: "碩士 · 友達光電"
+    en: "M.S. · AUO"
+- id: tzu-fang-chang
+  name:
+    zh: "張資芳"
+    en: "Tzu-Fang Chang"
+  role: alumni
+  graduated: 2024
+  title:
+    zh: "碩士 · 北爾電子"
+    en: "M.S. · Beier Electronics"
+- id: tsai-yu-hsu
+  name:
+    zh: "許采玉"
+    en: "Tsai-Yu Hsu"
+  role: alumni
+  photo: /images/people/tsai-yu-hsu.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · 華碩"
+    en: "M.S. · ASUS"
+- id: yu-chin-lin
+  name:
+    zh: "林鈺琴"
+    en: "Yu-Chin Lin"
+  role: alumni
+  photo: /images/people/yu-chin-lin.webp
+  graduated: 2023
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: chu-an-pai
+  name:
+    zh: "白筑安"
+    en: "Chu-An Pai"
+  role: alumni
+  photo: /images/people/chu-an-pai.webp
+  graduated: 2023
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: hsin-ying-huang
+  name:
+    zh: "黃馨瑩"
+    en: "Hsin-Ying Huang"
+  role: alumni
+  photo: /images/people/hsin-ying-huang.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · 研華"
+    en: "M.S. · Advantech"
+- id: kai-lun-chang
+  name:
+    zh: "張凱倫"
+    en: "Kai-Lun Chang"
+  role: alumni
+  photo: /images/people/kai-lun-chang.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · 台積電（研發替代役）"
+    en: "M.S. · TSMC (alternative service)"
+- id: li-chia-kuo
+  name:
+    zh: "郭禮嘉"
+    en: "Li-Chia Kuo"
+  role: alumni
+  photo: /images/people/li-chia-kuo.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · 正文"
+    en: "M.S. · Gemtek"
+- id: yan-hsun-huang
+  name:
+    zh: "黃彥勛"
+    en: "Yan-Hsun Huang"
+  role: alumni
+  photo: /images/people/yan-hsun-huang.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · 聯電（研發替代役）"
+    en: "M.S. · UMC (alternative service)"
+- id: yi-chao-huang
+  name:
+    zh: "黃一釗"
+    en: "Yi-Chao Huang"
+  role: alumni
+  photo: /images/people/yi-chao-huang.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · Garmin"
+    en: "M.S. · Garmin"
+- id: yu-xuan-chen
+  name:
+    zh: "陳育鉉"
+    en: "Yu-Xuan Chen"
+  role: alumni
+  photo: /images/people/yu-xuan-chen.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · 台積電（研發替代役）"
+    en: "M.S. · TSMC (alternative service)"
+- id: yong-ci-chen
+  name:
+    zh: "陳泳慈"
+    en: "Yong-Ci Chen"
+  role: alumni
+  photo: /images/people/yong-ci-chen.webp
+  graduated: 2023
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: sung-chi-yang
+  name:
+    zh: "楊淞淇"
+    en: "Sung-Chi Yang"
+  role: alumni
+  photo: /images/people/sung-chi-yang.webp
+  graduated: 2023
+  title:
+    zh: "碩士 · 瀚宇彩晶"
+    en: "M.S. · HannStar Display"
+- id: feng-an-hsieh
+  name:
+    zh: "謝豐安"
+    en: "Feng-An Hsieh"
+  role: alumni
+  photo: /images/people/feng-an-hsieh.webp
+  graduated: 2022
+  title:
+    zh: "碩士 · 慧榮科技（研發替代役）"
+    en: "M.S. · Silicon Motion (alternative service)"
+- id: hong-ze-shen
+  name:
+    zh: "沈宏澤"
+    en: "Hong-Ze Shen"
+  role: alumni
+  photo: /images/people/hong-ze-shen.webp
+  graduated: 2022
+  title:
+    zh: "碩士 · 聯發科技（研發替代役）"
+    en: "M.S. · MediaTek (alternative service)"
+- id: jun-yi-li
+  name:
+    zh: "李俊毅"
+    en: "Jun-Yi Li"
+  role: alumni
+  photo: /images/people/jun-yi-li.webp
+  graduated: 2022
+  title:
+    zh: "碩士 · 群聯電子（研發替代役）"
+    en: "M.S. · Phison (alternative service)"
+- id: yi-hao-li
+  name:
+    zh: "李溢豪"
+    en: "Yi-Hao Li"
+  role: alumni
+  photo: /images/people/yi-hao-li.webp
+  graduated: 2022
+  title:
+    zh: "碩士 · 建興儲存（研發替代役）"
+    en: "M.S. · Lite-On Storage (alternative service)"
+- id: kai-chun-tu
+  name:
+    zh: "涂凱鈞"
+    en: "Kai-Chun Tu"
+  role: alumni
+  photo: /images/people/kai-chun-tu.webp
+  graduated: 2022
+  title:
+    zh: "碩士 · Foundi"
+    en: "M.S. · Foundi"
+- id: wun-jia-wu
+  name:
+    zh: "吳文嘉"
+    en: "Wun-Jia Wu"
+  role: alumni
+  photo: /images/people/wun-jia-wu.webp
+  graduated: 2022
+  title:
+    zh: "碩士 · 聯詠"
+    en: "M.S. · Novatek"
+- id: huei-fang-lin
+  name:
+    zh: "林蕙芳"
+    en: "Huei-Fang Lin"
+  role: alumni
+  photo: /images/people/huei-fang-lin.webp
+  graduated: 2022
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: yi-rung-lin
+  name:
+    zh: "林依融"
+    en: "Yi-Rung Lin"
+  role: alumni
+  photo: /images/people/yi-rung-lin.webp
+  graduated: 2022
+  title:
+    zh: "碩士 · 安矽思"
+    en: "M.S. · Ansys"
+- id: jia-rong-zhan
+  name:
+    zh: "詹佳融"
+    en: "Jia-Rong Zhan"
+  role: alumni
+  photo: /images/people/jia-rong-zhan.webp
+  graduated: 2021
+  title:
+    zh: "碩士 · 奇景光電"
+    en: "M.S. · Himax"
+- id: chun-han-tseng
+  name:
+    zh: "曾俊翰"
+    en: "Chun-Han Tseng"
+  role: alumni
+  photo: /images/people/chun-han-tseng.webp
+  graduated: 2021
+  title:
+    zh: "碩士 · 奇景光電（研發替代役）"
+    en: "M.S. · Himax (alternative service)"
+- id: po-yu-hsieh
+  name:
+    zh: "謝博宇"
+    en: "Po-Yu Hsieh"
+  role: alumni
+  photo: /images/people/po-yu-hsieh.webp
+  graduated: 2021
+  title:
+    zh: "碩士 · 工研院（研發替代役）"
+    en: "M.S. · ITRI (alternative service)"
+- id: ming-chi-yeh
+  name:
+    zh: "葉洺齊"
+    en: "Ming-Chi Yeh"
+  role: alumni
+  photo: /images/people/ming-chi-yeh.webp
+  graduated: 2021
+  title:
+    zh: "碩士 · 合勤"
+    en: "M.S. · Zyxel"
+- id: chun-ke-chang
+  name:
+    zh: "張浚格"
+    en: "Chun-Ke Chang"
+  role: alumni
+  photo: /images/people/chun-ke-chang.webp
+  graduated: 2021
+  title:
+    zh: "碩士 · 和碩"
+    en: "M.S. · Pegatron"
+- id: cheng-hsueh-ho
+  name:
+    zh: "何承學"
+    en: "Cheng-Hsueh Ho"
+  role: alumni
+  photo: /images/people/cheng-hsueh-ho.webp
+  graduated: 2021
+  title:
+    zh: "碩士 · 點序科技"
+    en: "M.S. · Appotech"
+- id: mu-yun-tsai
+  name:
+    zh: "蔡沐雲"
+    en: "Mu-Yun Tsai"
+  role: alumni
+  photo: /images/people/mu-yun-tsai.webp
+  graduated: 2021
+  title:
+    zh: "碩士 · 友達光電"
+    en: "M.S. · AUO"
+- id: xin-hong-wu
+  name:
+    zh: "吳信鋐"
+    en: "Xin-Hong Wu"
+  role: alumni
+  photo: /images/people/xin-hong-wu.webp
+  graduated: 2020
+  title:
+    zh: "碩士 · 聯詠科技"
+    en: "M.S. · Novatek"
+- id: ying-chi-chiu
+  name:
+    zh: "邱映綺"
+    en: "Ying-Chi Chiu"
+  role: alumni
+  photo: /images/people/ying-chi-chiu.webp
+  graduated: 2020
+  title:
+    zh: "碩士 · 緯創"
+    en: "M.S. · Wistron"
+- id: jun-zhi-zhang
+  name:
+    zh: "張濬識"
+    en: "Jun-Zhi Zhang"
+  role: alumni
+  graduated: 2020
+  title:
+    zh: "碩士 · 敦泰電子"
+    en: "M.S. · FocalTech"
+- id: ssu-yun-lin
+  name:
+    zh: "林思妘"
+    en: "Ssu-Yun Lin"
+  role: alumni
+  photo: /images/people/ssu-yun-lin.webp
+  graduated: 2020
+  title:
+    zh: "碩士 · 緯穎科技"
+    en: "M.S. · Wiwynn"
+- id: bing-ting-dong
+  name:
+    zh: "董秉庭"
+    en: "Bing-Ting Dong"
+  role: alumni
+  photo: /images/people/bing-ting-dong.webp
+  graduated: 2020
+  title:
+    zh: "碩士 · 萬潤科技"
+    en: "M.S. · All Ring Tech"
+- id: shih-feng-kao
+  name:
+    zh: "高士峯"
+    en: "Shih-Feng Kao"
+  role: alumni
+  photo: /images/people/shih-feng-kao.webp
+  graduated: 2020
+  title:
+    zh: "碩士 · 台積電"
+    en: "M.S. · TSMC"
+- id: yi-ting-liu
+  name:
+    zh: "劉奕廷"
+    en: "Yi-Ting Liu"
+  role: alumni
+  photo: /images/people/yi-ting-liu.webp
+  graduated: 2020
+  title:
+    zh: "碩士 · 中華電信"
+    en: "M.S. · Chunghwa Telecom"
+- id: tran-van-luan
+  name:
+    zh: "陳文倫"
+    en: "Tran Van Luan"
+  role: alumni
+  photo: /images/people/tran-van-luan.webp
+  graduated: 2020
+  title:
+    zh: "博士 · Eastern International University, Vietnam"
+    en: "Ph.D. · Eastern International University, Vietnam"
+- id: bo-yang-zhuo
+  name:
+    zh: "卓柏揚"
+    en: "Bo-Yang Zhuo"
+  role: alumni
+  photo: /images/people/bo-yang-zhuo.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 大量科技"
+    en: "M.S. · Taiwan Mass"
+- id: huai-mu-wang
+  name:
+    zh: "王淮慕"
+    en: "Huai-Mu Wang"
+  role: alumni
+  photo: /images/people/huai-mu-wang.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 旺宏"
+    en: "M.S. · Macronix"
+- id: guo-jhen-sun
+  name:
+    zh: "孫國禎"
+    en: "Guo-Jhen Sun"
+  role: alumni
+  photo: /images/people/guo-jhen-sun.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 大立光"
+    en: "M.S. · Largan"
+- id: zong-yao-wu
+  name:
+    zh: "吳宗耀"
+    en: "Zong-Yao Wu"
+  role: alumni
+  photo: /images/people/zong-yao-wu.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 和碩"
+    en: "M.S. · Pegatron"
+- id: shih-lun-tseng
+  name:
+    zh: "曾世綸"
+    en: "Shih-Lun Tseng"
+  role: alumni
+  photo: /images/people/shih-lun-tseng.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 鴻齡"
+    en: "M.S. · Hongling"
+- id: tien-wen-yeh
+  name:
+    zh: "葉天文"
+    en: "Tien-Wen Yeh"
+  role: alumni
+  photo: /images/people/tien-wen-yeh.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 工研院"
+    en: "M.S. · ITRI"
+- id: chih-yi-li
+  name:
+    zh: "李芝逸"
+    en: "Chih-Yi Li"
+  role: alumni
+  photo: /images/people/chih-yi-li.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 瑞昱"
+    en: "M.S. · Realtek"
+- id: i-tzu-chen
+  name:
+    zh: "陳怡姿"
+    en: "I-Tzu Chen"
+  role: alumni
+  photo: /images/people/i-tzu-chen.webp
+  graduated: 2019
+  title:
+    zh: "碩士 · 佳能"
+    en: "M.S. · Canon"
+- id: yu-kai-chen
+  name:
+    zh: "陳昱凱"
+    en: "Yu-Kai Chen"
+  role: alumni
+  graduated: 2018
+  title:
+    zh: "碩士 · 力新"
+    en: "M.S. · Lixin"
+- id: tse-an-liu
+  name:
+    zh: "劉哲安"
+    en: "Tse-An Liu"
+  role: alumni
+  graduated: 2018
+  title:
+    zh: "碩士 · 日本 ZMP"
+    en: "M.S. · ZMP (Japan)"
+- id: chen-wei-lai
+  name:
+    zh: "賴程威"
+    en: "Chen-Wei Lai"
+  role: alumni
+  graduated: 2018
+  title:
+    zh: "碩士 · 和碩科技"
+    en: "M.S. · Pegatron"
+- id: fang-ning-yang
+  name:
+    zh: "楊方寧"
+    en: "Fang-Ning Yang"
+  role: alumni
+  graduated: 2018
+  title:
+    zh: "碩士 · 台灣微軟"
+    en: "M.S. · Microsoft Taiwan"
+- id: cheng-yan-wu
+  name:
+    zh: "吳承諺"
+    en: "Cheng-Yan Wu"
+  role: alumni
+  graduated: 2018
+  title:
+    zh: "碩士 · 技嘉科技"
+    en: "M.S. · GIGABYTE"
+- id: yi-chun-huang
+  name:
+    zh: "黃翊淳"
+    en: "Yi-Chun Huang"
+  role: alumni
+  graduated: 2018
+  title:
+    zh: "碩士 · 友達光電"
+    en: "M.S. · AUO"
+- id: po-yuan-huang
+  name:
+    zh: "黃柏源"
+    en: "Po-Yuan Huang"
+  role: alumni
+  photo: /images/people/po-yuan-huang.webp
+  graduated: 2018
+  title:
+    zh: "碩士 · 台積電"
+    en: "M.S. · TSMC"
+- id: guo-sheng-cai
+  name:
+    zh: "蔡國勝"
+    en: "Guo-Sheng Cai"
+  role: alumni
+  photo: /images/people/guo-sheng-cai.webp
+  graduated: 2018
+  title:
+    zh: "碩士"
+    en: "M.S."
+- id: jyun-ming-dai
+  name:
+    zh: "戴俊旻"
+    en: "Jyun-Ming Dai"
+  role: alumni
+  graduated: 2017
+  title:
+    zh: "碩士 · 聯發科"
+    en: "M.S. · MediaTek"
+- id: yun-jia-ye
+  name:
+    zh: "葉昀嘉"
+    en: "Yun-Jia Ye"
+  role: alumni
+  graduated: 2017
+  title:
+    zh: "碩士 · 和碩科技（研發替代役）"
+    en: "M.S. · Pegatron (alternative service)"
+- id: jhih-lei-syu
+  name:
+    zh: "許志磊"
+    en: "Jhih-Lei Syu"
+  role: alumni
+  graduated: 2017
+  title:
+    zh: "碩士 · HTC 宏達電（研發替代役）"
+    en: "M.S. · HTC (alternative service)"
+- id: shu-jun-huang
+  name:
+    zh: "黃書君"
+    en: "Shu-Jun Huang"
+  role: alumni
+  graduated: 2017
+  title:
+    zh: "碩士 · 和碩科技（研發替代役）"
+    en: "M.S. · Pegatron (alternative service)"
+- id: lu-ting-wu
+  name:
+    zh: "吳律廷"
+    en: "Lu-Ting Wu"
+  role: alumni
+  graduated: 2017
+  title:
+    zh: "碩士 · 慧榮"
+    en: "M.S. · Silicon Motion"
+- id: cong-hung-do
+  name:
+    zh: "張琮鴻"
+    en: "Cong Hung Do"
+  role: alumni
+  graduated: 2017
+  title:
+    zh: "碩士 · Intel Vietnam"
+    en: "M.S. · Intel Vietnam"
+- id: kai-sheng-cheng
+  name:
+    zh: "鄭蓋聲"
+    en: "Kai-Sheng Cheng"
+  role: alumni
+  graduated: 2016
+  title:
+    zh: "碩士 · Cadence"
+    en: "M.S. · Cadence"
+- id: yu-yuan-tsou
+  name:
+    zh: "鄒育淵"
+    en: "Yu-Yuan Tsou"
+  role: alumni
+  graduated: 2016
+  title:
+    zh: "碩士 · 大心電子"
+    en: "M.S. · Hyperstone"
+- id: jian-he-shi
+  name:
+    zh: "施建合"
+    en: "Jian-He Shi"
+  role: alumni
+  graduated: 2016
+  title:
+    zh: "碩士 · 華碩科技（研發替代役）"
+    en: "M.S. · ASUS (alternative service)"
+- id: shih-cheng-liang
+  name:
+    zh: "梁世承"
+    en: "Shih-Cheng Liang"
+  role: alumni
+  graduated: 2016
+  title:
+    zh: "碩士 · 華碩科技（研發替代役）"
+    en: "M.S. · ASUS (alternative service)"
+- id: ya-fan-liu
+  name:
+    zh: "劉亞帆"
+    en: "Ya-Fan Liu"
+  role: alumni
+  graduated: 2015
+  title:
+    zh: "碩士 · 點旭"
+    en: "M.S. · Diansyu"
+- id: yan-ru-chen
+  name:
+    zh: "陳妍如"
+    en: "Yan-Ru Chen"
+  role: alumni
+  graduated: 2015
+  title:
+    zh: "碩士 · 華寶通訊"
+    en: "M.S. · Compal Communications"
+- id: cheng-yu-ho
+  name:
+    zh: "何承祐"
+    en: "Cheng-Yu Ho"
+  role: alumni
+  graduated: 2015
+  title:
+    zh: "碩士 · 威盛電子"
+    en: "M.S. · VIA Technologies"
+- id: yu-ting-chen
+  name:
+    zh: "陳昱廷"
+    en: "Yu-Ting Chen"
+  role: alumni
+  graduated: 2015
+  title:
+    zh: "碩士 · 慧榮科技"
+    en: "M.S. · Silicon Motion"
+- id: xin-zhong-peng
+  name:
+    zh: "彭信忠"
+    en: "Xin-Zhong Peng"
+  role: alumni
+  graduated: 2015
+  title:
+    zh: "碩士 · 台積電"
+    en: "M.S. · TSMC"
+- id: chih-hung-hsu
+  name:
+    zh: "許智宏"
+    en: "Chih-Hung Hsu"
+  role: alumni
+  graduated: 2015
+  title:
+    zh: "碩士 · 慧榮科技"
+    en: "M.S. · Silicon Motion"
+- id: chung-chieh-kao
+  name:
+    zh: "高崇傑"
+    en: "Chung-Chieh Kao"
+  role: alumni
+  graduated: 2014
+  title:
+    zh: "碩士 · 聯發科"
+    en: "M.S. · MediaTek"
+- id: chia-wei-yao
+  name:
+    zh: "姚家瑋"
+    en: "Chia-Wei Yao"
+  role: alumni
+  graduated: 2014
+  title:
+    zh: "碩士 · Moxa 四零四科技"
+    en: "M.S. · Moxa"
+- id: yu-ming-liao
+  name:
+    zh: "廖裕銘"
+    en: "Yu-Ming Liao"
+  role: alumni
+  graduated: 2014
+  title:
+    zh: "碩士 · 奇景光電"
+    en: "M.S. · Himax"
+- id: jiun-lung-tsai
+  name:
+    zh: "蔡君龍"
+    en: "Jiun-Lung Tsai"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 奇景光電"
+    en: "M.S. · Himax"
+- id: yung-yang-chiang
+  name:
+    zh: "蔣泳洋"
+    en: "Yung-Yang Chiang"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 和碩"
+    en: "M.S. · Pegatron"
+- id: chieh-hsing-he
+  name:
+    zh: "何建興"
+    en: "Chieh-Hsing He"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 鴻海"
+    en: "M.S. · Foxconn"
+- id: pu-chuan-kang
+  name:
+    zh: "康圃銓"
+    en: "Pu-Chuan Kang"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 堤維西交通"
+    en: "M.S. · TYC Brother"
+- id: shih-feng-yang
+  name:
+    zh: "楊世夆"
+    en: "Shih-Feng Yang"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 啟發科技"
+    en: "M.S. · Chifa Technology"
+- id: jui-wen-huang
+  name:
+    zh: "黃瑞雯"
+    en: "Jui-Wen Huang"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 聯詠科技"
+    en: "M.S. · Novatek"
+- id: yao-cheng-chuang
+  name:
+    zh: "莊曜誠"
+    en: "Yao-Cheng Chuang"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 鴻海"
+    en: "M.S. · Foxconn"
+- id: li-qi-chen
+  name:
+    zh: "陳立奇"
+    en: "Li-Qi Chen"
+  role: alumni
+  graduated: 2013
+  title:
+    zh: "碩士 · 光寶科技"
+    en: "M.S. · Lite-On"
+- id: xin-han-chou
+  name:
+    zh: "周昕翰"
+    en: "Xin-Han Chou"
+  role: alumni
+  graduated: 2012
+  title:
+    zh: "碩士 · 集邦"
+    en: "M.S. · TrendForce"
+- id: po-jen-chen
+  name:
+    zh: "陳柏任"
+    en: "Po-Jen Chen"
+  role: alumni
+  graduated: 2012
+  title:
+    zh: "碩士 · QNAP 威聯通"
+    en: "M.S. · QNAP"
+- id: yu-hsiang-lin
+  name:
+    zh: "林昱享"
+    en: "Yu-Hsiang Lin"
+  role: alumni
+  graduated: 2012
+  title:
+    zh: "碩士 · 奇景光電"
+    en: "M.S. · Himax"
+- id: chin-yu-hsu
+  name:
+    zh: "許晉瑜"
+    en: "Chin-Yu Hsu"
+  role: alumni
+  graduated: 2012
+  title:
+    zh: "碩士 · 完美移動"
+    en: "M.S. · Perfect Mobile"
+- id: nan-chi-huang
+  name:
+    zh: "黃南錡"
+    en: "Nan-Chi Huang"
+  role: alumni
+  graduated: 2011
+  title:
+    zh: "碩士 · 聯發科"
+    en: "M.S. · MediaTek"
+- id: chih-yung-huang
+  name:
+    zh: "黃智勇"
+    en: "Chih-Yung Huang"
+  role: alumni
+  graduated: 2011
+  title:
+    zh: "碩士 · 一二三視"
+    en: "M.S. · 123View"
+- id: po-han-li
+  name:
+    zh: "李柏翰"
+    en: "Po-Han Li"
+  role: alumni
+  graduated: 2011
+  title:
+    zh: "碩士 · 盟創科技"
+    en: "M.S. · MitraStar"
+- id: wen-tsai-huang
+  name:
+    zh: "黃文采"
+    en: "Wen-Tsai Huang"
+  role: alumni
+  graduated: 2011
+  title:
+    zh: "碩士 · 采富電子"
+    en: "M.S. · Tsai Fu Electronics"
+- id: min-liang-wang
+  name:
+    zh: "王民良"
+    en: "Min-Liang Wang"
+  role: alumni
+  graduated: 2011
+  title:
+    zh: "博士 · 台灣骨王"
+    en: "Ph.D. · Taiwan Main Orthopaedic"
+- id: yu-hua-xiao
+  name:
+    zh: "蕭郁樺"
+    en: "Yu-Hua Xiao"
+  role: alumni
+  graduated: 2010
+  title:
+    zh: "碩士 · 馬自達汽車"
+    en: "M.S. · Mazda"
+- id: pin-zhi-lin
+  name:
+    zh: "林品芝"
+    en: "Pin-Zhi Lin"
+  role: alumni
+  graduated: 2010
+  title:
+    zh: "碩士 · 芯鼎科技"
+    en: "M.S. · iCatch Technology"
+- id: jia-heng-zou
+  name:
+    zh: "鄒嘉恆"
+    en: "Jia-Heng Zou"
+  role: alumni
+  graduated: 2010
+  title:
+    zh: "碩士 · 承宏科技"
+    en: "M.S. · Chenghong Technology"
+- id: meng-hsuan-chia
+  name:
+    zh: "賈孟軒"
+    en: "Meng-Hsuan Chia"
+  role: alumni
+  graduated: 2010
+  title:
+    zh: "碩士 · QNAP 威聯通"
+    en: "M.S. · QNAP"
+- id: cheng-you-lin
+  name:
+    zh: "林正祐"
+    en: "Cheng-You Lin"
+  role: alumni
+  graduated: 2010
+  title:
+    zh: "碩士 · 群創"
+    en: "M.S. · Innolux"
+- id: chia-hao-hsieh
+  name:
+    zh: "謝家豪"
+    en: "Chia-Hao Hsieh"
+  role: alumni
+  graduated: 2010
+  title:
+    zh: "碩士 · 台灣積體電路"
+    en: "M.S. · TSMC"
+- id: jason-wu
+  name:
+    zh: "吳鴻"
+    en: "Jason Wu"
+  role: alumni
+  graduated: 2010
+  title:
+    zh: "碩士 · 現觀科技"
+    en: "M.S. · Viscovery"
+- id: ting-wen-chen
+  name:
+    zh: "陳鼎文"
+    en: "Ting-Wen Chen"
+  role: alumni
+  graduated: 2009
+  title:
+    zh: "碩士 · 晶睿通訊"
+    en: "M.S. · VIVOTEK"
+- id: ting-hung-liu
+  name:
+    zh: "劉庭宏"
+    en: "Ting-Hung Liu"
+  role: alumni
+  graduated: 2009
+  title:
+    zh: "碩士 · 中華電信研究院"
+    en: "M.S. · Chunghwa Telecom Labs"
+- id: yung-wei-chen
+  name:
+    zh: "陳永維"
+    en: "Yung-Wei Chen"
+  role: alumni
+  graduated: 2009
+  title:
+    zh: "碩士 · 台大博士班"
+    en: "M.S. · PhD studies, National Taiwan University"
+- id: kuei-cheng-chen
+  name:
+    zh: "陳奎呈"
+    en: "Kuei-Cheng Chen"
+  role: alumni
+  graduated: 2009
+  title:
+    zh: "碩士 · HTC 宏達電"
+    en: "M.S. · HTC"
+- id: hung-chia-wang
+  name:
+    zh: "王鴻嘉"
+    en: "Hung-Chia Wang"
+  role: alumni
+  graduated: 2009
+  title:
+    zh: "碩士 · 群聯"
+    en: "M.S. · Phison"
+- id: wen-cheng-fan-chiang
+  name:
+    zh: "范姜文成"
+    en: "Wen-Cheng Fan Chiang"
+  role: alumni
+  graduated: 2008
+  title:
+    zh: "碩士 · 聯新醫院"
+    en: "M.S. · Landseed Hospital"
+- id: wei-zhe-chang
+  name:
+    zh: "張維哲"
+    en: "Wei-Zhe Chang"
+  role: alumni
+  graduated: 2008
+  title:
+    zh: "碩士 · 宏碁"
+    en: "M.S. · Acer"
+- id: meng-shiun-yu
+  name:
+    zh: "余孟勳"
+    en: "Meng-Shiun Yu"
+  role: alumni
+  graduated: 2008
+  title:
+    zh: "碩士 · 耐能智慧"
+    en: "M.S. · Kneron"
+- id: li-wei-kao
+  name:
+    zh: "高立煒"
+    en: "Li-Wei Kao"
+  role: alumni
+  graduated: 2008
+  title:
+    zh: "碩士 · 群聯電子"
+    en: "M.S. · Phison"
+- id: kai-da-gu
+  name:
+    zh: "古凱達"
+    en: "Kai-Da Gu"
+  role: alumni
+  graduated: 2007
+  title:
+    zh: "碩士 · 樺漢"
+    en: "M.S. · Ennoconn"
+- id: yo-jen-tu
+  name:
+    zh: "涂又仁"
+    en: "Yo-Jen Tu"
+  role: alumni
+  graduated: 2007
+  title:
+    zh: "碩士 · 神基科技"
+    en: "M.S. · Getac"
+- id: jing-ren-wu
+  name:
+    zh: "吳景仁"
+    en: "Jing-Ren Wu"
+  role: alumni
+  graduated: 2007
+  title:
+    zh: "碩士 · 致茂電子"
+    en: "M.S. · Chroma ATE"
+- id: ping-hsiu-yu
+  name:
+    zh: "余秉修"
+    en: "Ping-Hsiu Yu"
+  role: alumni
+  graduated: 2007
+  title:
+    zh: "碩士 · 駿曦"
+    en: "M.S. · Junxi"
+- id: yuan-chi-chung
+  name:
+    zh: "鍾元基"
+    en: "Yuan-Chi Chung"
+  role: alumni
+  graduated: 2007
+  title:
+    zh: "碩士 · Cadence"
+    en: "M.S. · Cadence"
+- id: chia-hong-chang
+  name:
+    zh: "張嘉宏"
+    en: "Chia-Hong Chang"
+  role: alumni
+  graduated: 2006
+  title:
+    zh: "碩士 · 聯詠科技"
+    en: "M.S. · Novatek"
+- id: chi-chang-huang
+  name:
+    zh: "黃啟彰"
+    en: "Chi-Chang Huang"
+  role: alumni
+  graduated: 2006
+  title:
+    zh: "碩士 · 飛利浦建興"
+    en: "M.S. · Philips & Lite-On Digital Solutions"
+- id: jen-hung-lin
+  name:
+    zh: "林任宏"
+    en: "Jen-Hung Lin"
+  role: alumni
+  graduated: 2005
+  title:
+    zh: "碩士 · 牧德科技"
+    en: "M.S. · Machvision"
+- id: sung-chun-liang
+  name:
+    zh: "梁松峻"
+    en: "Sung-Chun Liang"
+  role: alumni
+  graduated: 2005
+  title:
+    zh: "碩士 · 瑞士伯恩大學博士深造"
+    en: "M.S. · PhD studies, University of Bern"
+- id: bo-wen-tsai
+  name:
+    zh: "蔡博文"
+    en: "Bo-Wen Tsai"
+  role: alumni
+  graduated: 2005
+  title:
+    zh: "碩士 · 華寶通訊"
+    en: "M.S. · Compal Communications"
+- id: chuan-yi-ho
+  name:
+    zh: "何泉億"
+    en: "Chuan-Yi Ho"
+  role: alumni
+  graduated: 2005
+  title:
+    zh: "碩士 · 安泰人壽"
+    en: "M.S. · ING Life Taiwan"
+- id: juang-yu-wei
+  name:
+    zh: "魏壯宇"
+    en: "Juang-Yu Wei"
+  role: alumni
+  graduated: 2005
+  title:
+    zh: "碩士 · 宏達電"
+    en: "M.S. · HTC"
+- id: bo-yu-lin
+  name:
+    zh: "林伯諭"
+    en: "Bo-Yu Lin"
+  role: alumni
+  graduated: 2005
+  title:
+    zh: "碩士 · 和碩"
+    en: "M.S. · Pegatron"
+- id: wei-sung-huang
+  name:
+    zh: "黃偉菘"
+    en: "Wei-Sung Huang"
+  role: alumni
+  graduated: 2004
+  title:
+    zh: "碩士 · 凌華科技"
+    en: "M.S. · ADLINK"
+- id: kun-jhih-li
+  name:
+    zh: "李坤治"
+    en: "Kun-Jhih Li"
+  role: alumni
+  graduated: 2004
+  title:
+    zh: "碩士 · 久元電子"
+    en: "M.S. · YOUNGTEK"
+- id: syuan-liang-chen
+  name:
+    zh: "陳炫良"
+    en: "Syuan-Liang Chen"
+  role: alumni
+  graduated: 2004
+  title:
+    zh: "碩士 · 工研院資通所"
+    en: "M.S. · ITRI ICL"
+- id: zheng-long-huang
+  name:
+    zh: "黃正龍"
+    en: "Zheng-Long Huang"
+  role: alumni
+  graduated: 2004
+  title:
+    zh: "碩士 · 廣達"
+    en: "M.S. · Quanta"

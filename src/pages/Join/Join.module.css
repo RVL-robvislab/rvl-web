@@ -1,125 +1,51 @@
-.contact {
-  margin-bottom: var(--section-space);
-}
-
-.heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 50px;
-}
-
-.emailButton {
-  display: flex;
-  min-width: max-content;
-  align-items: center;
-  gap: 28px;
-  border-radius: 99px;
-  background: var(--ink);
-  color: var(--page);
-  font-size: 0.84rem;
-  padding: 17px 24px;
-}
-
-.infoGrid {
+.layout {
   display: grid;
-  margin-top: clamp(70px, 10vw, 140px);
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
 }
 
-.infoGrid article {
-  min-height: 300px;
-  border-top: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  padding: 24px clamp(24px, 4vw, 56px) 40px 0;
+.contact {
+  display: grid;
+  gap: 32px;
+  justify-items: start;
 }
 
-.infoGrid article:nth-child(even) {
-  border-right: 0;
-  padding-left: clamp(24px, 4vw, 56px);
-}
-
-.infoGrid article > span {
-  color: var(--faint);
-  font-size: 0.7rem;
-}
-
-.infoGrid h3 {
-  margin: auto 0 16px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 400;
-}
-
-.infoGrid article > a,
-.infoGrid article > p {
-  max-width: 520px;
+.list {
+  display: grid;
+  gap: 4px;
+  width: 100%;
   margin: 0;
-  font-size: clamp(1.15rem, 2.2vw, 2rem);
-  letter-spacing: -0.035em;
-  line-height: 1.3;
 }
 
-.infoGrid article > a:has(svg) {
-  display: inline-flex;
-  width: max-content;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid var(--line-strong);
-  margin-top: 24px;
-  font-size: 0.78rem;
-  letter-spacing: 0;
+.list dt {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-.mapArticle {
-  padding-right: 0;
-  padding-bottom: 0;
+.list dd {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
 }
 
-.mapFrame {
-  position: relative;
-  flex: 1;
-  min-height: 240px;
-  margin-top: 24px;
-  overflow: hidden;
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.map {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
-.mapFrame iframe {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  inset: 0;
-}
-
-@media (max-width: 800px) {
-  .heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 620px) {
-  .infoGrid {
+@media (max-width: 860px) {
+  .layout {
     grid-template-columns: 1fr;
-  }
-
-  .infoGrid article,
-  .infoGrid article:nth-child(even) {
-    min-height: 240px;
-    border-right: 0;
-    padding-right: 0;
-    padding-left: 0;
-  }
-
-  .infoGrid .mapArticle {
-    padding-bottom: 0;
-  }
-
-  .mapFrame {
-    min-height: 300px;
   }
 }

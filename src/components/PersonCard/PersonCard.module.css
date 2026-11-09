@@ -1,0 +1,46 @@
+/* Compact (home): photo above the name, so a row with and without photos
+   still lines up its names when the grid aligns items to the bottom. */
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.detailed {
+  flex-direction: row;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Portraits are often taller than wide with the face near the top: crop from the top. */
+  object-position: 50% 0;
+}
+
+.person h3 {
+  font-size: 1.2rem;
+}
+
+.title {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.bio {
+  max-width: 48ch;
+  margin-top: 8px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-weight: 500;
+}

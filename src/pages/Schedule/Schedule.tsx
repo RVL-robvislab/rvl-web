@@ -1,169 +1,92 @@
-import { Fragment, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { content, getPresenter } from "../../content/loadContent";
-import type { ScheduleEntry } from "../../content/schema";
-import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
 import PageHeading from "../../components/PageHeading/PageHeading";
+import { content, getPresenter } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
-import { getInitials } from "../../utils/text";
+import { groupByWeek, scheduleStatus, TRACKS } from "../../utils/week";
 import styles from "./Schedule.module.css";
 
-type WeekGroup = {
-  weekOf: string;
-  entries: ScheduleEntry[];
-};
+// Newest first: upcoming and current weeks on top.
+const weeks = groupByWeek(content.schedule).reverse();
 
+/* Weekly paper talks. The current / next week is marked on its own card, not repeated. */
 export default function Schedule() {
   const { t } = useTranslation();
   const language = useLanguage();
-  const locale = language === "zh" ? "zh-TW" : "en-US";
-
-  const weeks = useMemo(
-    () =>
-      content.schedule.reduce<WeekGroup[]>((groups, entry) => {
-        const current = groups.at(-1);
-        if (current?.weekOf === entry.weekOf) {
-          current.entries.push(entry);
-        } else {
-          groups.push({ weekOf: entry.weekOf, entries: [entry] });
-        }
-        return groups;
-      }, []),
-    [],
-  );
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const upNextIndex = (() => {
-    const index = weeks.findIndex(
-      (week) => new Date(`${week.weekOf}T00:00:00`) >= today,
-    );
-    return index === -1 ? weeks.length - 1 : index;
-  })();
-  const upNextWeek = weeks[upNextIndex] as WeekGroup | undefined;
-
-  const monthFormatter = useMemo(
-    () => new Intl.DateTimeFormat(locale, { year: "numeric", month: "long" }),
-    [locale],
-  );
-  const upNextDateFormatter = useMemo(
-    () =>
-      new Intl.DateTimeFormat(locale, {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        weekday: "short",
-      }),
-    [locale],
-  );
+  const status = scheduleStatus(content.schedule);
+  const format = new Intl.DateTimeFormat(language === "zh" ? "zh-TW" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  const tagFor = (weekOf: string) =>
+    status.kind === "scheduled" && status.weekOf === weekOf
+      ? t("schedule.thisWeek")
+      : status.kind === "unscheduled" && status.next?.weekOf === weekOf
+        ? t("schedule.upNext")
+        : null;
 
   return (
     <>
       <PageHeading pageId="schedule" />
-      <section className={`container ${styles.section}`}>
-        {upNextWeek && (
-          <div className={styles.upNext}>
-            <p className="label">{t("schedule.upNext")}</p>
-            <p className={styles.upNextDate}>
-              {upNextDateFormatter.format(new Date(`${upNextWeek.weekOf}T12:00:00`))}
-            </p>
-            <div className={styles.upNextGrid}>
-              {upNextWeek.entries.map((entry) => {
-                const presenter = getPresenter(entry);
-                return (
-                  <div
-                    key={entry.id}
-                    className={`${styles.upNextSlot} ${
-                      entry.track === "A" ? styles.a : styles.b
-                    }`}
-                  >
-                    <div className={styles.avatar} aria-hidden="true">
-                      {getInitials(presenter.name.en)}
-                    </div>
-                    <div>
-                      <h3>{presenter.name[language]}</h3>
-                      <p className={styles.paperLine}>
-                        {entry.paper.title}
-                        {entry.paper.venue && ` · ${entry.paper.venue}`}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+      <div className={`container ${styles.weeks}`}>
+        {status.kind !== "scheduled" && (
+          <p className={styles.note}>
+            {status.kind === "empty"
+              ? t("schedule.empty")
+              : `${t("schedule.unscheduled")}${status.next ? "" : ` · ${t("schedule.noUpcoming")}`}`}
+          </p>
         )}
-
-        <div className={styles.table}>
-          {weeks.map((week, index) => {
-            const date = new Date(`${week.weekOf}T12:00:00`);
-            const previousDate =
-              index > 0 ? new Date(`${weeks[index - 1].weekOf}T12:00:00`) : null;
-            const isNewMonth =
-              !previousDate ||
-              previousDate.getMonth() !== date.getMonth() ||
-              previousDate.getFullYear() !== date.getFullYear();
-            const shortDate = `${String(date.getMonth() + 1).padStart(2, "0")}.${String(
-              date.getDate(),
-            ).padStart(2, "0")}`;
-
-            return (
-              <Fragment key={week.weekOf}>
-                {isNewMonth && (
-                  <p className={`label ${styles.monthDivider}`}>
-                    {monthFormatter.format(date)}
-                  </p>
-                )}
-                {index === upNextIndex && (
-                  <div className={styles.todayMarker}>
-                    <span>{t("schedule.thisWeek")}</span>
-                  </div>
-                )}
-                <div
-                  className={`${styles.row} ${
-                    index === upNextIndex ? styles.active : ""
-                  }`}
-                >
-                  <div className={styles.rowDate}>{shortDate}</div>
-                  {week.entries.map((entry) => {
-                    const presenter = getPresenter(entry);
-                    return (
-                      <div
-                        key={entry.id}
-                        className={`${styles.slot} ${
-                          entry.track === "A" ? styles.a : styles.b
-                        }`}
-                      >
-                        <div className={styles.slotAvatar} aria-hidden="true">
-                          {getInitials(presenter.name.en)}
-                        </div>
-                        <div className={styles.slotBody}>
-                          <strong>{presenter.name[language]}</strong>
-                          <span>
-                            {entry.paper.title}
-                            {entry.paper.venue && ` · ${entry.paper.venue}`}
-                          </span>
-                        </div>
-                        {entry.paper.link && (
-                          <a
-                            href={entry.paper.link}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={entry.paper.title}
-                            className={styles.slotLink}
-                          >
-                            <ArrowIcon external />
-                          </a>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </Fragment>
-            );
-          })}
-        </div>
-      </section>
+        {weeks.map((week) => {
+          const tag = tagFor(week.weekOf);
+          return (
+            <section
+              key={week.weekOf}
+              className={`${styles.week} ${tag ? styles.current : ""}`}
+            >
+              <header className={styles.date}>
+                <h2>{format.format(new Date(`${week.weekOf}T00:00:00Z`))}</h2>
+                {tag && <span className={styles.tag}>{tag}</span>}
+              </header>
+              <div className={styles.tracks}>
+                {TRACKS.map((track) => {
+                  const entry = week.entries.find((item) => item.track === track);
+                  return (
+                    <div key={track} className={styles.track}>
+                      <p className={styles.trackLabel}>
+                        {t("schedule.track", { track })}
+                      </p>
+                      {entry ? (
+                        <>
+                          <h3>{getPresenter(entry).name[language]}</h3>
+                          <p>
+                            {entry.paper.link ? (
+                              <a
+                                href={entry.paper.link}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {entry.paper.title}
+                              </a>
+                            ) : (
+                              entry.paper.title
+                            )}
+                          </p>
+                          {entry.paper.venue && (
+                            <p className={styles.muted}>{entry.paper.venue}</p>
+                          )}
+                        </>
+                      ) : (
+                        <p className={styles.muted}>{t("schedule.trackUnscheduled")}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </>
   );
 }

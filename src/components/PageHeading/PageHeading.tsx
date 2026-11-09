@@ -2,42 +2,23 @@ import { content } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
 import styles from "./PageHeading.module.css";
 
+/** Large page title (nav label unless `title` is given) with an optional lead line. */
 export default function PageHeading({
   pageId,
-  subtitle,
-  artwork,
+  title,
+  lead,
 }: {
   pageId: string;
-  subtitle?: string;
-  artwork?: string;
+  title?: string;
+  lead?: string;
 }) {
   const language = useLanguage();
-  const page = content.site.nav.find((item) => item.id === pageId);
-  if (!page) return null;
-
-  const title =
-    pageId === "home" ? content.site.affiliation[language] : page.label[language];
+  const label = content.site.nav.find((item) => item.id === pageId)?.label[language];
 
   return (
-    <section className={styles.heading}>
-      <div
-        data-page={pageId}
-        className={`container ${styles.inner} ${artwork ? styles.withArtwork : ""}`}
-      >
-        <div className={styles.copy}>
-          <h1>{title}</h1>
-          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-        </div>
-        {artwork && (
-          <img
-            className={styles.artwork}
-            src={artwork}
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-          />
-        )}
-      </div>
-    </section>
+    <header className={`container ${styles.heading}`}>
+      <h1>{title ?? label}</h1>
+      {lead && <p className={styles.lead}>{lead}</p>}
+    </header>
   );
 }

@@ -53,8 +53,13 @@ export const personSchema = z.object({
   id: z.string().min(1),
   name: localizedTextSchema,
   role: z.enum(["pi", "postdoc", "phd", "master", "undergrad", "alumni"]),
-  title: localizedTextSchema,
+  /** Alumni only: graduation year (western). Groups the alumni list. */
+  graduated: z.number().int().min(1900).max(2200).optional(),
+  /** What `role` doesn't say: rank, focus, or where an alumnus is now. Don't repeat the role. */
+  title: localizedTextSchema.optional(),
   bio: localizedTextSchema.optional(),
+  /** Path under public/, e.g. /media/people/yu-chen.jpg. Without it no avatar is drawn. */
+  photo: nonEmptyStringSchema.optional(),
   links: z
     .object({
       email: nonEmptyStringSchema.optional(),
@@ -83,7 +88,12 @@ export const publicationSchema = z.object({
 
 export const scheduleEntrySchema = z.object({
   id: z.string().min(1),
-  weekOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date"),
+  weekOf: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date")
+    .refine((value) => new Date(`${value}T00:00:00Z`).getUTCDay() === 1, {
+      message: "weekOf must be a Monday",
+    }),
   track: z.enum(["A", "B"]),
   presenterId: z.string().min(1),
   paper: z.object({
@@ -119,10 +129,40 @@ export const datasetSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
+/*
+ * Optional project media (planning/v0.1.1 §3.6). "No media" is the default
+ * state. A video needs a poster (shown before play and if playback fails);
+ * any media needs bilingual alt text.
+ */
+export const mediaSchema = z
+  .object({
+    video: nonEmptyStringSchema.optional(),
+    poster: nonEmptyStringSchema.optional(),
+    image: nonEmptyStringSchema.optional(),
+    alt: localizedTextSchema,
+  })
+  .refine((media) => !media.video || media.poster, {
+    message: "media.video requires media.poster",
+  })
+  .refine((media) => media.video || media.image, {
+    message: "media needs a video or an image",
+  });
+
+export const projectSchema = z.object({
+  id: z.string().min(1),
+  /** researchAreas[].id — gives the project its accent colour. */
+  area: z.string().min(1),
+  title: localizedTextSchema,
+  summary: localizedTextSchema,
+  media: mediaSchema.optional(),
+  link: nonEmptyStringSchema.optional(),
+});
+
 export const peopleSchema = z.array(personSchema);
+export const projectsSchema = z.array(projectSchema);
 export const publicationsSchema = z.array(publicationSchema);
 export const scheduleSchema = z.array(scheduleEntrySchema);
-export const datasetsSchema = z.array(datasetSchema).min(1);
+export const datasetsSchema = z.array(datasetSchema);
 
 export type LocalizedText = z.infer<typeof localizedTextSchema>;
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
@@ -131,3 +171,4 @@ export type Person = z.infer<typeof personSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type ScheduleEntry = z.infer<typeof scheduleEntrySchema>;
 export type Dataset = z.infer<typeof datasetSchema>;
+export type Project = z.infer<typeof projectSchema>;

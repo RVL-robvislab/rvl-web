@@ -1,101 +1,59 @@
-import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { content } from "../../content/loadContent";
-import type { Publication } from "../../content/schema";
-import ArrowIcon from "../../components/ArrowIcon/ArrowIcon";
 import PageHeading from "../../components/PageHeading/PageHeading";
+import { content } from "../../content/loadContent";
 import styles from "./Publications.module.css";
 
-const linkLabelKeys = {
-  pdf: "publications.paper",
-  doi: "publications.doi",
-  code: "publications.code",
-} as const;
-
-function PublicationLinks({ publication }: { publication: Publication }) {
-  const { t } = useTranslation();
-  if (!publication.links) return null;
-
-  return (
-    <div className={styles.links}>
-      {Object.entries(publication.links).map(([key, url]) => (
-        <a key={key} href={url} target="_blank" rel="noreferrer">
-          {t(linkLabelKeys[key as keyof typeof linkLabelKeys])} <ArrowIcon external />
-        </a>
-      ))}
-    </div>
-  );
-}
+const years = [...new Set(content.publications.map((item) => item.year))];
+const linkLabels = { pdf: "PDF", doi: "DOI", code: "Code" } as const;
 
 export default function Publications() {
   const { t } = useTranslation();
-  const years = useMemo(
-    () => [...new Set(content.publications.map((item) => item.year))],
-    [],
-  );
-  const [selectedYear, setSelectedYear] = useState<number | "all">("all");
-  const publications = useMemo(
-    () =>
-      selectedYear === "all"
-        ? content.publications
-        : content.publications.filter((item) => item.year === selectedYear),
-    [selectedYear],
-  );
 
   return (
     <>
       <PageHeading pageId="publications" />
-      <section className={`section container ${styles.section}`}>
-        <div className={styles.filterHeader}>
-          <p className="label">{t("publications.filter")}</p>
-          <div className={styles.filters}>
-            <button
-              type="button"
-              className={selectedYear === "all" ? styles.active : undefined}
-              onClick={() => setSelectedYear("all")}
-            >
-              {t("publications.all")}
-            </button>
-            {years.map((year) => (
-              <button
-                key={year}
-                type="button"
-                className={selectedYear === year ? styles.active : undefined}
-                onClick={() => setSelectedYear(year)}
-              >
-                {year}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className={styles.list}>
-          {publications.map((publication, index) => (
-            <div key={publication.id}>
-              <article className={styles.publication}>
-                <div className={styles.index}>{String(index + 1).padStart(2, "0")}</div>
-                <div className={styles.main}>
-                  <div className={styles.tags}>
-                    <span>
-                      {publication.venue} · {publication.year}
-                    </span>
-                    {publication.featured && <em>{t("publications.featured")}</em>}
-                  </div>
-                  <h2>{publication.title}</h2>
-                  <p>{publication.authors.join(", ")}</p>
-                  <div className={styles.bottom}>
-                    <ul>
-                      {publication.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                    <PublicationLinks publication={publication} />
-                  </div>
-                </div>
-              </article>
+      <div className={`container ${styles.years}`}>
+        {years.length === 0 && (
+          <p className={styles.empty}>{t("publications.empty")}</p>
+        )}
+        {years.map((year) => (
+          <section key={year} className={styles.year}>
+            <h2>{year}</h2>
+            <div className={styles.list}>
+              {content.publications
+                .filter((item) => item.year === year)
+                .map((paper) => {
+                  const links = Object.entries(paper.links ?? {}) as [
+                    keyof typeof linkLabels,
+                    string,
+                  ][];
+                  return (
+                    <article key={paper.id} className={`reveal ${styles.paper}`}>
+                      <p className={styles.venue}>{paper.venue}</p>
+                      <h3>{paper.title}</h3>
+                      <p className={styles.authors}>{paper.authors.join(", ")}</p>
+                      {links.length > 0 && (
+                        <p className={styles.links}>
+                          {links.map(([key, url]) => (
+                            <a
+                              key={key}
+                              className={styles.link}
+                              href={url}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {linkLabels[key]}
+                            </a>
+                          ))}
+                        </p>
+                      )}
+                    </article>
+                  );
+                })}
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        ))}
+      </div>
     </>
   );
 }

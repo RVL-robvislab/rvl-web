@@ -1,32 +1,17 @@
 {
   "common": {
     "skip": "Skip to main content",
-    "join": "Join us",
     "back": "Back to datasets",
     "email": "Email",
     "menu": "Menu",
-    "close": "Close",
-    "opensNew": "Opens in a new tab"
-  },
-  "research": {
-    "focus": "Research areas",
-    "context": "Research context"
-  },
-  "pageNav": {
-    "label": "Page navigation",
-    "next": "Next page",
-    "previousPage": "Previous page: {{page}}",
-    "nextPage": "Next page: {{page}}"
+    "close": "Close"
   },
   "datasets": {
-    "collection": "Dataset collection",
     "visitWebsite": "Visit dataset website",
     "viewDownloads": "View downloads",
     "downloadsTitle": "Data downloads",
-    "file": "File",
-    "size": "Size",
     "download": "Download",
-    "availableFiles": "{{count}} files"
+    "empty": "No datasets yet"
   },
   "people": {
     "roles": {
@@ -36,30 +21,43 @@
       "master": "Master's Students",
       "undergrad": "Undergraduate Researchers",
       "alumni": "Alumni"
-    }
+    },
+    "empty": "No members yet",
+    "alumniOther": "Year unknown",
+    "earlierAlumni": "Earlier alumni"
   },
   "publications": {
-    "all": "All",
-    "filter": "Filter by year",
-    "featured": "Featured research",
-    "paper": "Paper",
-    "code": "Code",
-    "doi": "DOI"
+    "empty": "No publications yet"
   },
   "schedule": {
-    "upNext": "Up Next",
-    "thisWeek": "This week"
+    "thisWeek": "This week",
+    "upNext": "Up next",
+    "unscheduled": "Nothing scheduled this week",
+    "noUpcoming": "no upcoming sessions",
+    "trackUnscheduled": "Not scheduled",
+    "empty": "No sessions yet",
+    "track": "Track {{track}}"
   },
   "join": {
     "contact": "Contact",
     "location": "Lab location",
     "phone": "Phone",
     "social": "Links",
-    "visitMap": "Open map",
-    "emailUs": "Email the lab"
+    "emailUs": "Email us"
   },
   "notFound": {
     "title": "Page not found",
     "back": "Return home"
+  },
+  "home": {
+    "apply": "Apply to join",
+    "seeProjects": "See what we build",
+    "projects": "Projects",
+    "youWillWorkOn": "What you would work on",
+    "team": "Team",
+    "meetEveryone": "Meet everyone"
+  },
+  "projects": {
+    "open": "Project page"
   }
 }
