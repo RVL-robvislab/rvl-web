@@ -20,6 +20,11 @@ export default function Datasets() {
         )}
         {content.datasets.map((dataset) => (
           <article key={dataset.id} className={`reveal ${styles.card}`}>
+            <p className={styles.badge}>
+              {dataset.type === "download"
+                ? t("datasets.filesCount", { count: dataset.files.length })
+                : t("datasets.external")}
+            </p>
             <p className={styles.fullName}>{dataset.fullName}</p>
             <h2>{dataset.name}</h2>
             <p className={styles.description}>{dataset.description[language]}</p>

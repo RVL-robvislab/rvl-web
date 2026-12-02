@@ -7,6 +7,18 @@ export const localizedTextSchema = z.object({
 
 const nonEmptyStringSchema = z.string().min(1);
 
+/*
+ * The detail page of a research area or project. Every field is optional:
+ * whatever is missing is left off the page.
+ * - body: paragraphs of the full introduction, in order.
+ * - members / publications: ids from people.yaml / publications.yaml.
+ */
+const detailFields = {
+  body: z.array(localizedTextSchema).default([]),
+  members: z.array(nonEmptyStringSchema).default([]),
+  publications: z.array(nonEmptyStringSchema).default([]),
+};
+
 export const siteConfigSchema = z.object({
   name: z.string().min(1),
   shortName: z.string().min(1),
@@ -30,6 +42,7 @@ export const siteConfigSchema = z.object({
         summary: localizedTextSchema.optional(),
         topics: z.array(z.string().min(1)).min(1),
         accent: z.enum(["blue", "violet", "coral"]),
+        ...detailFields,
       }),
     )
     .min(1),
@@ -52,7 +65,7 @@ export const siteConfigSchema = z.object({
 export const personSchema = z.object({
   id: z.string().min(1),
   name: localizedTextSchema,
-  role: z.enum(["pi", "postdoc", "phd", "master", "undergrad", "alumni"]),
+  role: z.enum(["pi", "postdoc", "assistant", "phd", "master", "undergrad", "alumni"]),
   /** Alumni only: graduation year (western). Groups the alumni list. */
   graduated: z.number().int().min(1900).max(2200).optional(),
   /** What `role` doesn't say: rank, focus, or where an alumnus is now. Don't repeat the role. */
@@ -156,6 +169,7 @@ export const projectSchema = z.object({
   summary: localizedTextSchema,
   media: mediaSchema.optional(),
   link: nonEmptyStringSchema.optional(),
+  ...detailFields,
 });
 
 export const peopleSchema = z.array(personSchema);
@@ -167,6 +181,7 @@ export const datasetsSchema = z.array(datasetSchema);
 export type LocalizedText = z.infer<typeof localizedTextSchema>;
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
 export type NavItem = SiteConfig["nav"][number];
+export type ResearchArea = SiteConfig["researchAreas"][number];
 export type Person = z.infer<typeof personSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type ScheduleEntry = z.infer<typeof scheduleEntrySchema>;

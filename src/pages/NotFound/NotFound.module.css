@@ -1,10 +1,29 @@
+.band {
+  background:
+    radial-gradient(45% 90% at 100% 0%, rgb(52 103 244 / 0.12), transparent 70%),
+    var(--tint);
+}
+
 .page {
   display: grid;
-  gap: 28px;
-  justify-items: start;
-  padding-top: clamp(64px, 10vw, 128px);
+  gap: 20px;
+  justify-items: center;
+  padding-block: clamp(72px, 12vw, 144px);
+  text-align: center;
+}
+
+.code {
+  background: var(--gradient);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 16vw, 10rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
 .page h1 {
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 4vw, 3rem);
 }

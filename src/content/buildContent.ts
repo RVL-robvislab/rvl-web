@@ -68,6 +68,21 @@ export function buildContent(sources: ContentSources) {
     );
   }
 
+  const publicationIds = new Set(publications.map((paper) => paper.id));
+  for (const item of [...site.researchAreas, ...projects]) {
+    const where = `"${item.id}"`;
+    for (const id of item.members) {
+      if (!personIds.has(id))
+        throw new Error(`${where} lists unknown member "${id}" (see people.yaml)`);
+    }
+    for (const id of item.publications) {
+      if (!publicationIds.has(id))
+        throw new Error(
+          `${where} lists unknown publication "${id}" (see publications.yaml)`,
+        );
+    }
+  }
+
   validateNav(site.nav);
 
   return {

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Person } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { asset } from "../../utils/asset";
@@ -12,10 +13,14 @@ const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as c
 export default function PersonCard({
   person,
   detailed = false,
+  showRole = false,
 }: {
   person: Person;
   detailed?: boolean;
+  /** Show the role (e.g. 碩士生) as small text under the name. */
+  showRole?: boolean;
 }) {
+  const { t } = useTranslation();
   const language = useLanguage();
   const links = Object.entries(person.links ?? {}) as [
     keyof typeof linkLabels,
@@ -29,6 +34,7 @@ export default function PersonCard({
       )}
       <div>
         <h3>{person.name[language]}</h3>
+        {showRole && <p className={styles.role}>{t(`people.role.${person.role}`)}</p>}
         {person.title && <p className={styles.title}>{person.title[language]}</p>}
         {detailed && person.bio && <p className={styles.bio}>{person.bio[language]}</p>}
         {detailed && links.length > 0 && (

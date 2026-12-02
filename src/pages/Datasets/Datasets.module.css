@@ -10,8 +10,31 @@
   align-items: flex-start;
   gap: 12px;
   padding: clamp(28px, 4vw, 40px);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgb(52 103 244 / 0.08), transparent 70%),
+    var(--surface);
+  box-shadow: inset 0 5px 0 var(--blue);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
+}
+
+.card:hover {
+  box-shadow:
+    inset 0 5px 0 var(--blue),
+    var(--shadow-soft);
+  transform: translateY(-4px);
+}
+
+.badge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .fullName {

@@ -9,6 +9,7 @@ import styles from "./People.module.css";
 const roleOrder: Person["role"][] = [
   "pi",
   "postdoc",
+  "assistant",
   "phd",
   "master",
   "undergrad",
@@ -68,7 +69,7 @@ export default function People() {
       <div className={`container ${styles.groups}`}>
         {groups.length === 0 && <p className={styles.empty}>{t("people.empty")}</p>}
         {groups.map(([role, people]) => (
-          <section key={role} className={styles.group}>
+          <section key={role} className={styles.group} data-role={role}>
             <h2>{t(`people.roles.${role}`)}</h2>
             {role === "alumni" ? (
               <Alumni people={people} />

@@ -21,10 +21,19 @@
   object-fit: cover;
   /* Portraits are often taller than wide with the face near the top: crop from the top. */
   object-position: 50% 0;
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 4px var(--line);
 }
 
 .person h3 {
   font-size: 1.2rem;
+}
+
+.role {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .title {
@@ -40,7 +49,25 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 10px;
   font-weight: 500;
+}
+
+/* Doubled class beats the global underline rule for bare links in <main>. */
+.links.links a {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition:
+    background var(--dur-snap) var(--ease-snap),
+    color var(--dur-snap) var(--ease-snap);
+}
+
+.links.links a:hover {
+  background: var(--gradient);
+  color: #fff;
 }

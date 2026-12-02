@@ -1,86 +1,148 @@
+/* Deep-navy hero: a faint grid plus two static colour glows. */
 .hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--ink);
+  background-color: var(--navy);
   background-image:
+    radial-gradient(60% 70% at 85% 15%, rgb(52 103 244 / 0.35), transparent 70%),
+    radial-gradient(45% 60% at 10% 95%, rgb(122 76 255 / 0.25), transparent 70%),
     linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
   color: var(--on-dark);
 }
 
+/* Thin glowing line along the bottom edge of the hero. */
+.hero::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--blue) 30%,
+    var(--violet) 70%,
+    transparent
+  );
+  opacity: 0.8;
+  content: "";
+}
+
+/* Camera viewfinder on the right: four focus corners framing a target. */
+.viewfinder {
+  position: absolute;
+  top: 50%;
+  right: clamp(24px, 7vw, 120px);
+  width: clamp(240px, 30vw, 420px);
+  aspect-ratio: 1;
+  background:
+    linear-gradient(var(--corner), var(--corner)) top left / 44px 2px,
+    linear-gradient(var(--corner), var(--corner)) top left / 2px 44px,
+    linear-gradient(var(--corner), var(--corner)) top right / 44px 2px,
+    linear-gradient(var(--corner), var(--corner)) top right / 2px 44px,
+    linear-gradient(var(--corner), var(--corner)) bottom left / 44px 2px,
+    linear-gradient(var(--corner), var(--corner)) bottom left / 2px 44px,
+    linear-gradient(var(--corner), var(--corner)) bottom right / 44px 2px,
+    linear-gradient(var(--corner), var(--corner)) bottom right / 2px 44px;
+  background-repeat: no-repeat;
+  transform: translateY(-50%);
+  pointer-events: none;
+  --corner: rgb(143 176 255 / 0.55);
+}
+
+/* Crosshair lines through the centre. */
+.viewfinder::before {
+  position: absolute;
+  inset: 18%;
+  background:
+    linear-gradient(rgb(143 176 255 / 0.25), rgb(143 176 255 / 0.25)) center / 1px 100%,
+    linear-gradient(rgb(143 176 255 / 0.25), rgb(143 176 255 / 0.25)) center / 100% 1px;
+  background-repeat: no-repeat;
+  content: "";
+}
+
+/* Concentric rings with a bright centre dot. */
+.target {
+  position: absolute;
+  inset: 30%;
+  border: 1px solid rgb(143 176 255 / 0.45);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 14px rgb(52 103 244 / 0.08),
+    0 0 0 15px rgb(143 176 255 / 0.25),
+    0 0 60px rgb(52 103 244 / 0.35);
+}
+
+.target::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8fb0ff;
+  box-shadow: 0 0 16px #8fb0ff;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+@media (max-width: 900px) {
+  .viewfinder {
+    display: none;
+  }
+}
+
 .heroInner {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(24px, 3vw, 36px);
-  min-height: min(78vh, 760px);
+  gap: clamp(28px, 3.5vw, 44px);
+  min-height: min(74vh, 720px);
   padding-block: clamp(56px, 9vw, 120px);
 }
 
 .hero h1 {
-  max-width: 14ch;
+  max-width: 16ch;
   font-size: clamp(2.8rem, 8vw, 6rem);
   letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: 1.05;
 }
 
-.heroAreas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 999px;
-  font-weight: 500;
-  transition: border-color var(--dur-snap) var(--ease-snap);
-}
-
-.chip::before {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  content: "";
-}
-
-.chip:hover {
-  border-color: var(--accent);
+/* The lab's name in the other language, as a gradient second line. */
+.heroAlt {
+  display: block;
+  width: fit-content;
+  margin-top: 0.15em;
+  background: var(--gradient-text);
+  background-clip: text;
+  color: transparent;
+  font-size: 0.55em;
+  letter-spacing: -0.02em;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
+  gap: 14px 16px;
 }
 
-.actions .primary {
+.actions .secondary {
   background: var(--on-dark);
-  color: var(--ink);
+  box-shadow: none;
+  color: var(--navy);
 }
 
-.actions .primary:hover {
-  background: var(--blue);
-  color: var(--on-dark);
-}
-
-.secondary {
-  color: var(--on-dark-muted);
-  font-weight: 500;
-}
-
-.secondary:hover {
-  color: var(--on-dark);
+.actions .secondary:hover {
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
 }
 
 .section {
@@ -88,8 +150,18 @@
   scroll-margin-top: var(--header-height);
 }
 
+/* A full-width soft blue band (research areas). */
+.band {
+  margin-top: var(--section-space);
+  padding-block: var(--section-space);
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgb(122 76 255 / 0.07), transparent 70%),
+    var(--tint);
+  scroll-margin-top: var(--header-height);
+}
+
 .title {
-  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-size: clamp(2rem, 4.4vw, 3rem);
   letter-spacing: -0.03em;
 }
 
@@ -124,18 +196,66 @@
 }
 
 .area {
-  padding-top: 20px;
-  border-top: 4px solid var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
   scroll-margin-top: calc(var(--header-height) + 24px);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
 }
 
-.number {
+.area:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
+}
+
+/* The title link covers the whole area block, so the block opens its page. */
+.open::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.area:has(.open:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.area:hover h3 {
+  color: var(--accent);
+}
+
+.area .more {
+  margin-top: auto;
+  padding-top: 20px;
   color: var(--accent);
   font-weight: 700;
 }
 
+/* Number in a tinted circle, like an icon badge. */
+.number {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
 .area h3 {
-  margin-top: 6px;
+  margin-top: 18px;
   font-size: 1.5rem;
 }
 
@@ -166,4 +286,9 @@
   gap: 28px 24px;
   align-items: end;
   margin-top: clamp(28px, 4vw, 40px);
+}
+
+/* The PI gets a row of their own, wide enough for the full title. */
+.pis {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
 }

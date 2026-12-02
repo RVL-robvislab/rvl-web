@@ -1,6 +1,7 @@
 export const contentRoutes = [
   "/",
   "/research",
+  "/projects",
   "/people",
   "/publications",
   "/datasets",
@@ -8,8 +9,10 @@ export const contentRoutes = [
   "/join",
 ] as const;
 
+const detailParents = ["/datasets", "/research", "/projects"];
+
 export function isDetailPathOf(route: string, normalizedPath: string): boolean {
-  return route === "/datasets" && normalizedPath.startsWith("/datasets/");
+  return detailParents.includes(route) && normalizedPath.startsWith(`${route}/`);
 }
 
 export function isContentRoute(pathname: string): boolean {

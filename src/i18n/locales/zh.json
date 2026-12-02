@@ -7,6 +7,8 @@
     "close": "關閉"
   },
   "datasets": {
+    "external": "外部網站",
+    "filesCount": "{{count}} 個下載檔案",
     "visitWebsite": "前往資料集網站",
     "viewDownloads": "查看下載",
     "downloadsTitle": "下載資料",
@@ -14,10 +16,20 @@
     "empty": "尚無資料集"
   },
   "people": {
-    "roles": {
-      "pi": "實驗室主持人",
+    "role": {
+      "pi": "教授",
       "postdoc": "博士後研究員",
       "phd": "博士生",
+      "assistant": "實驗室助理",
+      "master": "碩士生",
+      "undergrad": "大學部研究生",
+      "alumni": "校友"
+    },
+    "roles": {
+      "pi": "教授",
+      "postdoc": "博士後研究員",
+      "phd": "博士生",
+      "assistant": "實驗室助理",
       "master": "碩士生",
       "undergrad": "大學部研究生",
       "alumni": "校友"
@@ -35,8 +47,7 @@
     "unscheduled": "本週未排定",
     "noUpcoming": "尚無後續場次",
     "trackUnscheduled": "未排定",
-    "empty": "尚無排程",
-    "track": "{{track}} 軌"
+    "empty": "尚無會議"
   },
   "join": {
     "contact": "聯絡方式",
@@ -45,17 +56,31 @@
     "social": "相關連結",
     "emailUs": "寫信給我們"
   },
+  "footer": {
+    "sitemap": "網站導覽"
+  },
   "notFound": {
     "title": "頁面不存在",
     "back": "回到首頁"
   },
   "home": {
-    "apply": "申請加入",
-    "seeProjects": "看看我們在做什麼",
-    "projects": "專案",
-    "youWillWorkOn": "你會在這裡研究",
-    "team": "團隊",
-    "meetEveryone": "認識所有成員"
+    "contact": "聯絡資訊",
+    "details": "詳細資訊",
+    "projects": "研究計畫",
+    "youWillWorkOn": "研究領域",
+    "team": "實驗室成員",
+    "meetEveryone": "認識所有成員",
+    "projectsEyebrow": "Projects",
+    "areasEyebrow": "Research",
+    "teamEyebrow": "People"
+  },
+  "detail": {
+    "back": "返回首頁",
+    "topics": "研究主題",
+    "projects": "相關研究計畫",
+    "members": "參與成員",
+    "publications": "相關論文",
+    "more": "了解更多"
   },
   "projects": {
     "open": "專案頁面"
