@@ -8,40 +8,51 @@ import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import styles from "./Home.module.css";
 
 const members = content.people.filter((person) => person.role !== "alumni");
+const pis = members.filter((person) => person.role === "pi");
+const assistants = members.filter((person) => person.role === "assistant");
+const students = members.filter(
+  (person) => person.role !== "pi" && person.role !== "assistant",
+);
 
 /*
  * Plan B home, for prospective students: what the lab is, what it has built,
  * what you would work on, who you would work with — and how to join, from the
- * first screen. Research lives here (no separate research page); full member
- * bios, papers, datasets and contact each live on their own page.
+ * first screen. Each project and research area opens its own detail page; full
+ * member bios, papers, datasets and contact each live on their own page.
  */
 export default function Home() {
   const { t } = useTranslation();
   const language = useLanguage();
   const localizedPath = useLocalizedPath();
   const { affiliation, researchAreas } = content.site;
+  const otherLanguage = language === "zh" ? "en" : "zh";
 
   return (
     <>
       <section className={styles.hero}>
+        {/* Decoration: a camera viewfinder — focus corners and a target. */}
+        <div className={styles.viewfinder} aria-hidden="true">
+          <span className={styles.target} />
+        </div>
         <div className={`container ${styles.heroInner}`}>
-          <h1>{affiliation[language]}</h1>
-          <ul className={styles.heroAreas}>
-            {researchAreas.map((area) => (
-              <li key={area.id} className={`accent-${area.accent}`}>
-                <a className={styles.chip} href={`#${area.id}`}>
-                  {area.title[language]}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h1>
+            {affiliation[language]}
+            {affiliation[otherLanguage] !== affiliation[language] && (
+              <span
+                className={styles.heroAlt}
+                lang={otherLanguage === "zh" ? "zh-Hant" : "en"}
+              >
+                {affiliation[otherLanguage]}
+              </span>
+            )}
+          </h1>
           <div className={styles.actions}>
             <Link className={`button ${styles.primary}`} to={localizedPath("/join")}>
-              {t("home.apply")} →
+              {t("home.contact")}
             </Link>
             {content.projects.length > 0 && (
-              <a className={styles.secondary} href="#projects">
-                {t("home.seeProjects")} ↓
+              <a className={`button ${styles.secondary}`} href="#projects">
+                {t("home.details")}
               </a>
             )}
           </div>
@@ -50,6 +61,7 @@ export default function Home() {
 
       {content.projects.length > 0 && (
         <section id="projects" className={`container ${styles.section}`}>
+          <p className="eyebrow">{t("home.projectsEyebrow")}</p>
           <h2 className={styles.title}>{t("home.projects")}</h2>
           <div className={styles.projects}>
             {content.projects.map((project) => (
@@ -59,43 +71,73 @@ export default function Home() {
         </section>
       )}
 
-      <section id="research" className={`container ${styles.section}`}>
-        <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
-        <div className={styles.areas}>
-          {researchAreas.map((area) => (
-            <article
-              key={area.id}
-              id={area.id}
-              className={`reveal accent-${area.accent} ${styles.area}`}
-            >
-              <p className={styles.number}>{area.number}</p>
-              <h3>{area.title[language]}</h3>
-              {area.summary && (
-                <p className={styles.summary}>{area.summary[language]}</p>
-              )}
-              <ul className={styles.topics}>
-                {area.topics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+      <section id="research" className={styles.band}>
+        <div className="container">
+          <p className="eyebrow">{t("home.areasEyebrow")}</p>
+          <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
+          <div className={styles.areas}>
+            {researchAreas.map((area) => (
+              <article
+                key={area.id}
+                id={area.id}
+                className={`reveal accent-${area.accent} ${styles.area}`}
+              >
+                <p className={styles.number} aria-hidden="true">
+                  {area.number}
+                </p>
+                <h3>
+                  <Link
+                    className={styles.open}
+                    to={localizedPath(`/research/${area.id}`)}
+                  >
+                    {area.title[language]}
+                  </Link>
+                </h3>
+                {area.summary && (
+                  <p className={styles.summary}>{area.summary[language]}</p>
+                )}
+                <ul className={styles.topics}>
+                  {area.topics.map((topic) => (
+                    <li key={topic}>{topic}</li>
+                  ))}
+                </ul>
+                <p className={styles.more}>{t("detail.more")} →</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       {members.length > 0 && (
         <section className={`container ${styles.section}`}>
+          <p className="eyebrow">{t("home.teamEyebrow")}</p>
           <div className={styles.titleRow}>
             <h2 className={styles.title}>{t("home.team")}</h2>
             <Link className={styles.more} to={localizedPath("/people")}>
               {t("home.meetEveryone")} →
             </Link>
           </div>
-          <div className={styles.members}>
-            {members.map((person) => (
-              <PersonCard key={person.id} person={person} />
-            ))}
-          </div>
+          {pis.length > 0 && (
+            <div className={`${styles.members} ${styles.pis}`}>
+              {pis.map((person) => (
+                <PersonCard key={person.id} person={person} />
+              ))}
+            </div>
+          )}
+          {assistants.length > 0 && (
+            <div className={styles.members}>
+              {assistants.map((person) => (
+                <PersonCard key={person.id} person={person} showRole />
+              ))}
+            </div>
+          )}
+          {students.length > 0 && (
+            <div className={styles.members}>
+              {students.map((person) => (
+                <PersonCard key={person.id} person={person} showRole />
+              ))}
+            </div>
+          )}
         </section>
       )}
     </>

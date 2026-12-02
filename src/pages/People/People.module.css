@@ -1,52 +1,138 @@
 .groups {
   display: grid;
-  gap: clamp(40px, 6vw, 64px);
+  gap: clamp(48px, 6vw, 72px);
 }
 
 .group h2 {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+
+/* Small count pill beside a group title. */
+.count {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 32px 40px;
-  margin-top: 24px;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* Every member sits on a white card. */
+.grid > * {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
+}
+
+.grid > *:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-3px);
+}
+
+/* The professor: one wide card with a large photo on a soft gradient. */
+.group[data-role="pi"] .grid {
+  grid-template-columns: 1fr;
+}
+
+.group[data-role="pi"] .grid > * {
+  padding: clamp(24px, 4vw, 40px);
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgb(52 103 244 / 0.1), transparent 70%),
+    var(--surface);
+}
+
+.group[data-role="pi"] .grid > *:hover {
+  transform: none;
+}
+
+.group[data-role="pi"] img {
+  width: clamp(88px, 12vw, 128px);
+  height: clamp(88px, 12vw, 128px);
+}
+
+.group[data-role="pi"] h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.group[data-role="pi"] p {
+  max-width: 72ch;
 }
 
 .empty {
   color: var(--muted);
 }
 
+/* Alumni: smaller cards, several per row. */
 .year {
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 .year h3 {
-  color: var(--muted);
-  font-size: 1rem;
+  width: fit-content;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
 }
 
 .year .grid {
-  margin-top: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  margin-top: 14px;
+}
+
+.year .grid > * {
+  padding: 16px;
+}
+
+.year .grid h3 {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.05rem;
 }
 
 .earlier {
   margin-top: 40px;
-  border-top: 1px solid var(--line);
 }
 
 .earlier summary {
-  padding-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
   cursor: pointer;
-  font-size: 1.1rem;
+  font-weight: 700;
+  transition: border-color var(--dur-snap) var(--ease-snap);
 }
 
-.count {
-  margin-left: 10px;
-  color: var(--muted);
-  font-size: 0.9rem;
+.earlier summary:hover {
+  border-color: var(--blue);
+}
+
+/* Narrow screens: the professor's photo sits above the text. */
+@media (max-width: 600px) {
+  .group[data-role="pi"] .grid > * {
+    flex-direction: column;
+  }
 }

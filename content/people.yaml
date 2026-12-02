@@ -11,6 +11,13 @@
   bio:
     zh: "美國紐約州立大學石溪分校電機工程博士（2002），2013 年起任國立中正大學電機工程學系教授，2022 年起任國立臺北科技大學資訊工程系教授。研究領域為機器人學、電腦視覺與機器學習。"
     en: "PhD in Electrical Engineering, State University of New York at Stony Brook (2002). Professor at National Chung Cheng University since 2013 and at National Taipei University of Technology since 2022. Research interests: robotics, computer vision, and machine learning."
+# 林文文同時列在校友（2026 碩士畢業）與實驗室助理，所以有兩筆，id 不能重複。
+- id: wen-wen-lin-assistant
+  name:
+    zh: "林文文"
+    en: "Wen-Wen Lin"
+  role: assistant
+  photo: /images/people/wen-wen-lin.webp
 - id: syahrul-munir
   name:
     zh: "Syahrul Munir"
@@ -249,8 +256,8 @@
   photo: /images/people/wen-wen-lin.webp
   graduated: 2026
   title:
-    zh: "碩士 · 實驗室助理"
-    en: "M.S. · Lab Assistant"
+    zh: "碩士 · 北科"
+    en: "M.S. · Taipei Tech"
 - id: ming-yiao-chen
   name:
     zh: "陳明躍"

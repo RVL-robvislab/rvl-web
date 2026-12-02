@@ -21,10 +21,12 @@ nav:
     label: { zh: 資料集, en: Datasets }
   - id: schedule
     route: /schedule
-    label: { zh: 排程, en: Schedule }
+    label: { zh: 會議, en: Meetings }
   - id: join
     route: /join
-    label: { zh: 加入我們, en: Join us }
+    label: { zh: 聯絡資訊, en: Contact }
+# 點研究領域會進到 /research/<id> 的詳細頁，同領域的研究計畫會自動列出。
+# 可另外加 body（詳細介紹，一段一個項目）、members、publications，寫法同 projects.yaml 開頭的說明。
 researchAreas:
   - id: perception
     number: "01"

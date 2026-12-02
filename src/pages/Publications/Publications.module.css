@@ -13,7 +13,10 @@
   position: sticky;
   top: calc(var(--header-height) + 24px);
   align-self: start;
-  color: var(--faint);
+  width: fit-content;
+  background: var(--gradient);
+  background-clip: text;
+  color: transparent;
   font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
@@ -24,18 +27,34 @@
 
 .paper {
   padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: inset 4px 0 0 var(--blue);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
+}
+
+.paper:hover {
+  box-shadow:
+    inset 4px 0 0 var(--blue),
+    var(--shadow-soft);
+  transform: translateY(-3px);
 }
 
 .venue {
-  color: var(--blue);
-  font-size: 0.85rem;
+  width: fit-content;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .paper h3 {
-  margin-top: 6px;
+  margin-top: 12px;
   font-size: 1.25rem;
 }
 
@@ -54,7 +73,8 @@
 .link {
   padding: 6px 14px;
   border-radius: 999px;
-  background: var(--page);
+  background: var(--tint);
+  color: var(--blue-deep);
   font-size: 0.9rem;
   font-weight: 700;
   transition:
@@ -63,8 +83,8 @@
 }
 
 .link:hover {
-  background: var(--ink);
-  color: var(--on-dark);
+  background: var(--gradient);
+  color: #fff;
 }
 
 .empty {

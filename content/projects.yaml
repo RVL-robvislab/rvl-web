@@ -7,6 +7,16 @@
 #     video: /media/projects/xxx.mp4      # needs poster
 #     poster: /media/projects/xxx.jpg
 #     alt: { zh: ..., en: ... }
+#
+# 點卡片會進到 /projects/<id> 的詳細頁。以下欄位都可省略，沒填的區塊不會顯示：
+#
+#   body:                         # 詳細介紹，一段一個項目，依序顯示
+#     - zh: 第一段……
+#       en: First paragraph...
+#     - zh: 第二段……
+#       en: Second paragraph...
+#   members: [syahrul-munir, kuei-ju-chang]       # people.yaml 的 id
+#   publications: [gaze-dilated-cnn]              # publications.yaml 的 id
 - id: open-world-detection
   area: perception
   title:

@@ -4,9 +4,11 @@
 }
 
 .note {
-  padding: 20px 24px;
-  border: 2px dashed var(--line);
-  border-radius: var(--radius);
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 18px;
+  background: var(--tint);
   color: var(--muted);
   font-size: 1.05rem;
 }
@@ -16,22 +18,41 @@
   grid-template-columns: 14rem minmax(0, 1fr);
   gap: 16px 32px;
   padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
 }
 
+.week:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-3px);
+}
+
+/* This (or the next) week stands out on navy, like the home hero. */
 .current {
-  background: var(--ink);
+  border-color: transparent;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgb(52 103 244 / 0.4), transparent 70%),
+    var(--navy);
   color: var(--on-dark);
 }
 
-.current .muted,
-.current .trackLabel {
+.current a {
+  color: #9db6ff;
+}
+
+.current .muted {
   color: var(--on-dark-muted);
 }
 
 .date h2 {
+  padding-left: 14px;
+  border-left: 3px solid var(--blue);
   font-size: 1.15rem;
+  line-height: 1.4;
 }
 
 .tag {
@@ -39,8 +60,9 @@
   margin-top: 8px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--blue);
-  color: var(--on-dark);
+  margin-left: 17px;
+  background: var(--gradient);
+  color: #fff;
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -56,16 +78,26 @@
   overflow-wrap: anywhere;
 }
 
-.trackLabel {
-  color: var(--faint);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.track + .track {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+
+.current .track + .track {
+  border-left-color: rgb(255 255 255 / 0.15);
+}
+
+.track a {
+  color: var(--blue-deep);
+  text-decoration: none;
+}
+
+.track a:hover {
+  text-decoration: underline;
 }
 
 .track h3 {
-  margin-block: 4px;
+  margin-block: 0 4px;
   font-size: 1.15rem;
 }
 
@@ -77,5 +109,16 @@
   .week,
   .tracks {
     grid-template-columns: 1fr;
+  }
+
+  .track + .track {
+    padding-top: 20px;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .current .track + .track {
+    border-top-color: rgb(255 255 255 / 0.15);
   }
 }

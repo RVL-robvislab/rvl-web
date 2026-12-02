@@ -18,13 +18,18 @@ export default function DatasetDetail() {
 
   return (
     <>
-      <div className={`container ${styles.back}`}>
-        <Link to={localizedPath("/datasets")}>← {t("common.back")}</Link>
-      </div>
-      <PageHeading pageId="datasets" title={dataset.name} lead={dataset.fullName} />
+      <PageHeading
+        pageId="datasets"
+        title={dataset.name}
+        lead={dataset.fullName}
+        back={<Link to={localizedPath("/datasets")}>← {t("common.back")}</Link>}
+      />
       <div className={`container ${styles.body}`}>
         <p className={styles.description}>{dataset.description[language]}</p>
-        <h2>{t("datasets.downloadsTitle")}</h2>
+        <h2>
+          {t("datasets.downloadsTitle")}
+          <span className={styles.count}>{dataset.files.length}</span>
+        </h2>
         <ul className={styles.files}>
           {dataset.files.map((file) => (
             <li key={file.url}>

@@ -7,7 +7,9 @@ import Join from "./pages/Join/Join";
 import NotFound from "./pages/NotFound/NotFound";
 import People from "./pages/People/People";
 import Publications from "./pages/Publications/Publications";
+import ProjectDetail from "./pages/ProjectDetail/ProjectDetail";
 import Research from "./pages/Research/Research";
+import ResearchDetail from "./pages/ResearchDetail/ResearchDetail";
 import Schedule from "./pages/Schedule/Schedule";
 import LanguageRoute, { LanguageRedirect } from "./i18n/LanguageRoute";
 
@@ -23,6 +25,9 @@ const router = createBrowserRouter(
           children: [
             { index: true, element: <Home /> },
             { path: "research", element: <Research /> },
+            { path: "research/:areaId", element: <ResearchDetail /> },
+            { path: "projects", element: <Research section="projects" /> },
+            { path: "projects/:projectId", element: <ProjectDetail /> },
             { path: "people", element: <People /> },
             { path: "publications", element: <Publications /> },
             { path: "datasets", element: <Datasets /> },

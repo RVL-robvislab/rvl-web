@@ -1,21 +1,17 @@
-.back {
-  padding-top: 28px;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.back a:hover {
-  color: var(--ink);
-}
-
 .body {
   display: grid;
   gap: 20px;
 }
 
 .description {
-  max-width: 60ch;
+  max-width: 68ch;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--surface);
   font-size: 1.1rem;
+  line-height: 1.8;
 }
 
 .body h2 {
@@ -23,10 +19,21 @@
   font-size: 1.6rem;
 }
 
+.count {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
 .files {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 12px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -38,8 +45,17 @@
   justify-content: space-between;
   gap: 16px;
   padding: 18px 20px;
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--surface);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
+}
+
+.files li:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
 }
 
 .name {
@@ -50,18 +66,22 @@
 .size {
   color: var(--muted);
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .download {
   flex: none;
   padding: 8px 16px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--on-dark);
+  background: var(--tint);
+  color: var(--blue-deep);
   font-weight: 700;
-  transition: background var(--dur-snap) var(--ease-snap);
+  transition:
+    background var(--dur-snap) var(--ease-snap),
+    color var(--dur-snap) var(--ease-snap);
 }
 
 .download:hover {
-  background: var(--blue);
+  background: var(--gradient);
+  color: #fff;
 }

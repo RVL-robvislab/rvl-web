@@ -7,6 +7,8 @@
     "close": "Close"
   },
   "datasets": {
+    "external": "External site",
+    "filesCount": "{{count}} files",
     "visitWebsite": "Visit dataset website",
     "viewDownloads": "View downloads",
     "downloadsTitle": "Data downloads",
@@ -14,10 +16,20 @@
     "empty": "No datasets yet"
   },
   "people": {
+    "role": {
+      "pi": "Professor",
+      "postdoc": "Postdoctoral Researcher",
+      "phd": "PhD Student",
+      "assistant": "Lab Assistant",
+      "master": "Master's Student",
+      "undergrad": "Undergraduate Researcher",
+      "alumni": "Alumnus"
+    },
     "roles": {
-      "pi": "Principal Investigator",
+      "pi": "Professor",
       "postdoc": "Postdoctoral Researchers",
       "phd": "PhD Students",
+      "assistant": "Lab Assistant",
       "master": "Master's Students",
       "undergrad": "Undergraduate Researchers",
       "alumni": "Alumni"
@@ -35,8 +47,7 @@
     "unscheduled": "Nothing scheduled this week",
     "noUpcoming": "no upcoming sessions",
     "trackUnscheduled": "Not scheduled",
-    "empty": "No sessions yet",
-    "track": "Track {{track}}"
+    "empty": "No sessions yet"
   },
   "join": {
     "contact": "Contact",
@@ -45,17 +56,31 @@
     "social": "Links",
     "emailUs": "Email us"
   },
+  "footer": {
+    "sitemap": "Explore"
+  },
   "notFound": {
     "title": "Page not found",
     "back": "Return home"
   },
   "home": {
-    "apply": "Apply to join",
-    "seeProjects": "See what we build",
-    "projects": "Projects",
-    "youWillWorkOn": "What you would work on",
-    "team": "Team",
-    "meetEveryone": "Meet everyone"
+    "contact": "Contact",
+    "details": "Learn more",
+    "projects": "Research Projects",
+    "youWillWorkOn": "Research Areas",
+    "team": "Lab Members",
+    "meetEveryone": "Meet everyone",
+    "projectsEyebrow": "Projects",
+    "areasEyebrow": "Research",
+    "teamEyebrow": "People"
+  },
+  "detail": {
+    "back": "Back to home",
+    "topics": "Topics",
+    "projects": "Related projects",
+    "members": "People",
+    "publications": "Related publications",
+    "more": "Learn more"
   },
   "projects": {
     "open": "Project page"

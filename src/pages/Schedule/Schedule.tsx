@@ -53,9 +53,6 @@ export default function Schedule() {
                   const entry = week.entries.find((item) => item.track === track);
                   return (
                     <div key={track} className={styles.track}>
-                      <p className={styles.trackLabel}>
-                        {t("schedule.track", { track })}
-                      </p>
                       {entry ? (
                         <>
                           <h3>{getPresenter(entry).name[language]}</h3>
