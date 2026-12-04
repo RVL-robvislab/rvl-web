@@ -53,6 +53,26 @@
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
 }
 
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 28px 0 0;
+}
+
+.facts dt {
+  color: var(--on-dark-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
 .content {
   display: grid;
   gap: clamp(40px, 5vw, 64px);
@@ -142,4 +162,60 @@
 
 .footer {
   justify-self: start;
+}
+
+/* Research results: picture beside text, alternating sides on wide screens. */
+.works {
+  display: grid;
+  gap: 20px;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+  padding: clamp(18px, 2.5vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.work:nth-child(even) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.work:nth-child(even) img {
+  order: 2;
+}
+
+.work img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--tint);
+}
+
+.work h3 {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.work p {
+  color: var(--muted);
+  line-height: 1.85;
+  text-align: justify;
+}
+
+@media (max-width: 760px) {
+  .work,
+  .work:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .work:nth-child(even) img {
+    order: 0;
+  }
 }

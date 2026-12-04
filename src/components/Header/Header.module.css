@@ -32,12 +32,13 @@
 }
 .navigation nav {
   display: flex;
-  gap: clamp(14px, 2vw, 28px);
+  gap: clamp(12px, 1.6vw, 26px);
 }
 .navigation nav a,
 .languages a {
   color: var(--muted);
   font-size: 0.9rem;
+  white-space: nowrap;
   padding: 6px 0;
   transition: color var(--dur-snap) var(--ease-snap);
 }
@@ -69,7 +70,7 @@
   font-size: 0.85rem;
   padding: 6px 14px;
 }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .inner {
     width: min(100% - 32px, var(--max-width));
   }

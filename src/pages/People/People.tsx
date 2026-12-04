@@ -76,7 +76,12 @@ export default function People() {
             ) : (
               <div className={styles.grid}>
                 {people.map((person) => (
-                  <PersonCard key={person.id} person={person} detailed />
+                  <PersonCard
+                    key={person.id}
+                    person={person}
+                    detailed
+                    linked={person.role === "pi"}
+                  />
                 ))}
               </div>
             )}

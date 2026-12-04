@@ -17,6 +17,7 @@ try {
     publications: read("publications.yaml"),
     schedule: read("schedule.yaml"),
     projects: read("projects.yaml"),
+    professor: read("professor.yaml"),
   });
   console.log(`Content validation passed (${content.site.nav.length} nav items)`);
 } catch (error) {

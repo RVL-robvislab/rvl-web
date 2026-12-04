@@ -1,0 +1,164 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(28px, 3.5vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      70% 50% at 100% 0%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+  box-shadow: inset 0 6px 0 var(--accent);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
+}
+
+.card:hover {
+  box-shadow:
+    inset 0 6px 0 var(--accent),
+    var(--shadow-soft);
+  transform: translateY(-4px);
+}
+
+/* First research result's picture across the top of the card. */
+.cover {
+  width: calc(100% + 2 * clamp(28px, 3.5vw, 44px));
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  margin: calc(-1 * clamp(28px, 3.5vw, 44px)) calc(-1 * clamp(28px, 3.5vw, 44px)) 24px;
+  border-radius: 28px 28px 0 0;
+  object-fit: cover;
+}
+
+.moreWorks {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Number in a tinted circle, like the home page, but larger. */
+.number {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.card h2 {
+  margin-top: 24px;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.card:hover h2 {
+  color: var(--accent);
+}
+
+/* The title link covers the whole card. */
+.open::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.card:has(.open:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.summary {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.card h3 {
+  margin-top: 28px;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topics li {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 0.9rem;
+}
+
+/* Project links sit above the card link so they open the project instead. */
+.projects {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-snap) var(--ease-snap),
+    color var(--dur-snap) var(--ease-snap);
+}
+
+.project:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.more {
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .card {
+    min-height: 0;
+  }
+}

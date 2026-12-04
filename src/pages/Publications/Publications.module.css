@@ -10,6 +10,7 @@
 }
 
 .year h2 {
+  font-variant-numeric: tabular-nums;
   position: sticky;
   top: calc(var(--header-height) + 24px);
   align-self: start;
@@ -25,12 +26,42 @@
   gap: 16px;
 }
 
+/* Category colours: journal blue, conference teal, book violet, patent amber. */
+.item_journal,
+.tag_journal,
+.tag_all {
+  --type: var(--blue);
+  --type-ink: var(--blue-deep);
+  --type-tint: var(--tint);
+}
+
+.item_conference,
+.tag_conference {
+  --type: #0f9d8f;
+  --type-ink: #0a6e64;
+  --type-tint: #dff5f1;
+}
+
+.item_book,
+.tag_book {
+  --type: var(--violet);
+  --type-ink: #5a30d6;
+  --type-tint: #efe9ff;
+}
+
+.item_patent,
+.tag_patent {
+  --type: #e8890c;
+  --type-ink: #a35c00;
+  --type-tint: #fff1dc;
+}
+
 .paper {
   padding: clamp(20px, 3vw, 28px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: inset 4px 0 0 var(--blue);
+  box-shadow: inset 4px 0 0 var(--type);
   transition:
     transform var(--dur-snap) var(--ease-snap),
     box-shadow var(--dur-snap) var(--ease-snap);
@@ -38,19 +69,93 @@
 
 .paper:hover {
   box-shadow:
-    inset 4px 0 0 var(--blue),
+    inset 4px 0 0 var(--type),
     var(--shadow-soft);
   transform: translateY(-3px);
 }
 
-.venue {
-  width: fit-content;
-  padding: 2px 12px;
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+/* Colour tag: 論文 / 專利. */
+.tag {
+  padding: 3px 12px;
   border-radius: 999px;
-  background: var(--tint);
-  color: var(--blue-deep);
-  font-size: 0.8rem;
+  background: var(--type);
+  color: #fff;
+  font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.venue {
+  margin-top: 4px;
+  color: var(--type-ink);
+  font-size: 0.9rem;
+}
+
+/* Filter row at the top: the same colour tags, as toggle buttons. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--type-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    background var(--dur-snap) var(--ease-snap),
+    color var(--dur-snap) var(--ease-snap),
+    border-color var(--dur-snap) var(--ease-snap);
+}
+
+.filter::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--type);
+  content: "";
+}
+
+.tag_all.filter::before {
+  background: conic-gradient(
+    var(--blue) 0 25%,
+    #0f9d8f 0 50%,
+    var(--violet) 0 75%,
+    #e8890c 0
+  );
+}
+
+.filter:hover {
+  border-color: var(--type);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--type);
+  background: var(--type-tint);
+}
+
+.count {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .paper h3 {

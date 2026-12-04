@@ -1,23 +1,1606 @@
-# 取自 https://ntut-rvl.github.io/web/hueiyung 的期刊論文（GitHub ntut-rvl/web src/assets/hueiyung/journal.json）。
-- id: gaze-dilated-cnn
-  title: Enhancing Gaze Estimation Using Dilated CNN Architectures with Transfer Learning
-  authors: [H. Y. Lin, Y. H. Huang, P. H. Kuo, A. Liu, C. C. Chang]
-  venue: Journal of the Chinese Institute of Engineers
+# 論文與專利。論文取自 https://vision.ee.ccu.edu.tw/hueiyung/（2026-12-04 存下的網頁）：
+# 期刊、研討會、專書章節，venue 保留原網頁「標題之後」的文字（出處、卷期、頁碼、日期）。
+# 專利取自同一頁與舊網站 GitHub ntut-rvl/web 的 patents.json。
+#
+# type: paper（預設）或 patent；論文另有 kind：journal（期刊）、conference（研討會）、book（專書章節），
+# 頁面以顏色標籤區分。year 原文沒寫可省略（排在最後）。
+- id: journal-2027-csformer-an-end-to-end-framework
+  kind: journal
+  title: "CSFormer: An End-to-End Framework for Traffic Sign Detection with Collage-Based Data Augmentation and Negative Sample Learning"
+  authors: ["H. Y. Lin", "C. L. Lin"]
+  venue: "Expert Systems with Applications, 134369, Vol. 334, Jan. 2027."
+  year: 2027
+- id: journal-2026-sgms-fusion-semantic-guided-multi-scale
+  kind: journal
+  title: "SGMS-Fusion: Semantic Guided Multi-Scale Fusion Towards Accurate Vehicle Localization via Ground-Aerial Cross-View Matching"
+  authors: ["H. Y. Lin", "H. L. Lu", "C. C. Huang"]
+  venue: "ISPRS Journal of Photogrammetry and Remote Sensing, pp. 689-697, Vol. 239, Sep. 2026."
   year: 2026
-  featured: true
+- id: journal-2026-memgeoseg-location-aware-semantic-segmentation-with
+  kind: journal
+  title: "MemGeoSeg: Location-Aware Semantic Segmentation with Spatially-Indexed Memory for Repetitive Driving Scenarios"
+  authors: ["H. Y. Lin", "J. A. Tsai"]
+  venue: "Smart Cities, 134, Vol. 9, No. 8, Aug. 2026."
+  year: 2026
+- id: gaze-dilated-cnn
+  kind: journal
+  title: "Enhancing Gaze Estimation Using Dilated CNN Architectures with Transfer Learning"
+  authors: ["H. Y. Lin", "Y. H. Huang", "P. H. Kuo", "A. Liu", "C. C. Chang"]
+  venue: "Journal of the Chinese Institute of Engineers, Aug. 2026."
+  year: 2026
+- id: journal-2026-stg-nav-incorporating-stg-with-llm
+  kind: journal
+  title: "STG-Nav: Incorporating STG with LLM-Based Semantic Reasoning for Zero-Shot Object Goal Navigation"
+  authors: ["H. Y. Lin", "T. T. You"]
+  venue: "Expert Systems with Applications, 132309, Vol. 322, Aug. 2026."
+  year: 2026
+- id: journal-2026-a-vl-incorporating-a-and-visual
+  kind: journal
+  title: "A*VL: Incorporating A* and Visual Perception for High-Precision Vehicle Localization"
+  authors: ["H. Y. Lin", "Y. X. Chen", "H. C. Hsu"]
+  venue: "IEEE Sensors Journal, June 2026."
+  year: 2026
+- id: journal-2026-multimodal-navigation-system-for-visually-impaired
+  kind: journal
+  title: "Multimodal Navigation System for Visually Impaired Users using Environmental Perception and Vision-Language Models"
+  authors: ["H. Y. Lin", "Y. H. Fan", "C. C. Chang"]
+  venue: "Sensors, May. 2026."
+  year: 2026
+- id: journal-2026-vision-based-uav-localization-by-aerial
+  kind: journal
+  title: "Vision-Based UAV Localization by Aerial and Satellite Image Matching"
+  authors: ["H. Y. Lin", "P. H. Chen", "C. W. Yeh"]
+  venue: "IEEE Access, pp. 61452-61461, Vol. 14, Apr. 2026."
+  year: 2026
+- id: journal-2026-tomato-maturity-classification-and-fruit-counting
+  kind: journal
+  title: "Tomato Maturity Classification and Fruit Counting Based on RGB and Multispectral Images"
+  authors: ["H. Y. Lin", "C. A. Pai", "C. C. Chang"]
+  venue: "Applied Sciences, 16(7), 3227, Mar. 2026."
+  year: 2026
+- id: journal-2026-uav-exploration-for-indoor-navigation-based
+  kind: journal
+  title: "UAV Exploration for Indoor Navigation Based on Deep Reinforcement Learning and Intrinsic Curiosity"
+  authors: ["H. Y. Lin", "X. S. Zhang", "S. Munir"]
+  venue: "Intelligent Systems with Applications, 200618, Vol. 29, Mar. 2026."
+  year: 2026
+- id: journal-2026-tff-net-multi-task-visual-perception
+  kind: journal
+  title: "TFF-Net: Multi-Task Visual Perception Incorporated with Temporal Feature Fusion for Driving Scene Understanding"
+  authors: ["H. Y. Lin", "S. H. Wei"]
+  venue: "IEEE Open Journal of Intelligent Transportation Systems, Feb, 2026."
+  year: 2026
+- id: journal-2026-hdrseg-uda-semantic-segmentation-for-hdr
+  kind: journal
+  title: "HDRSeg-UDA: Semantic Segmentation for HDR Images with Unsupervised Domain Adaptation"
+  authors: ["H. Y. Lin", "M. Y. Chen"]
+  venue: "Smart Cities, 10, Vol. 9, No. 1, Jan. 2026."
+  year: 2026
+- id: journal-2025-gnss-denied-uav-localization-with-satellite
+  kind: journal
+  title: "GNSS-denied UAV Localization with Satellite and Aerial Image Matching"
+  authors: ["H. Y. Lin", "L. Y. Chen"]
+  venue: "Results in Engineering, 108132, Vol. 28, Dec. 2025."
+  year: 2025
+- id: journal-2025-lnt-yolo-a-lightweight-nighttime-traffic
+  kind: journal
+  title: "LNT-YOLO: A Lightweight Nighttime Traffic Light Detection Network"
+  authors: ["S. Munir", "H. Y. Lin"]
+  venue: "Smart Cities, 95, Vol. 8, No. 3, Jun. 2025."
+  year: 2025
+- id: journal-2025-domain-adaptation-for-vehicle-detection-under
+  kind: journal
+  title: "Domain Adaptation for Vehicle Detection under Adverse Weather"
+  authors: ["H. Y. Lin", "Y. C. Huang", "J. X. Lai", "T. T. You"]
+  venue: "IEEE Open Journal of Intelligent Transportation Systems, pp. 568-578, Vol. 6, Apr, 2025."
+  year: 2025
+- id: journal-2025-incorporating-onboard-visual-sensing-and-geographic
+  kind: journal
+  title: "Incorporating Onboard Visual Sensing and Geographic Information for Lane-Level Vehicle Localization"
+  authors: ["H. Y. Lin", "J. Y. Li", "M. W. Su"]
+  venue: "IEEE Sensors Journal, pp. 21867-21877, Vol. 25, Issue 12, June 2025."
+  year: 2025
+- id: journal-2025-online-lidar-camera-extrinsic-calibration-using
+  kind: journal
+  title: "Online LiDAR-Camera Extrinsic Calibration Using Selected Semantic Features"
+  authors: ["P. T. Lin", "Y. S. Huang", "W. C. Lin", "C. C. Wang", "H. Y. Lin"]
+  venue: "IEEE Open Journal of Intelligent Transportation Systems, pp. 456-464, Vol. 6, March 2025."
+  year: 2025
+- id: journal-2025-traffic-light-detection-for-nighttime-driving
+  kind: journal
+  title: "Traffic Light Detection for Nighttime Driving with Log-Polar Transform Incorporated Learning"
+  authors: ["H. Y. Lin", "M. Y. Tsai"]
+  venue: "Results in Engineering, 103783, Vol. 25, March 2025."
+  year: 2025
 - id: traffic-light-boosting
-  title: Traffic Light Detection using Ensemble Learning by Boosting with Color-Based Data Augmentation
-  authors: [H. Y. Lin, Y. C. Chen]
-  venue: International Journal of Transportation Science and Technology
+  kind: journal
+  title: "Traffic Light Detection using Ensemble Learning by Boosting with Color-Based Data Augmentation"
+  authors: ["H. Y. Lin", "Y. C. Chen"]
+  venue: "International Journal of Transportation Science and Technology, Nov. 2024."
   year: 2024
-  featured: true
 - id: passenger-action-recognition
-  title: A Passenger Detection and Action Recognition System for Public Transport Vehicles
-  authors: [H. Y. Lin, S. F. Kao, C. C. Wang]
-  venue: Journal of Intelligent & Robotic Systems
+  kind: journal
+  title: "A Passenger Detection and Action Recognition System for Public Transport Vehicles"
+  authors: ["H. Y. Lin", "S. F. Kao", "C. C. Wang"]
+  venue: "Journal of Intelligent & Robotic Systems, Vol. 110, Oct. 2024."
   year: 2024
 - id: hdr-histogram-learning
-  title: Reconstructing High Dynamic Range Image from a Single Low Dynamic Range Image Using Histogram Learning
-  authors: [H. Y. Lin, Y. R. Lin, W. C. Lin, C. C. Chang]
-  venue: Applied Sciences
+  kind: journal
+  title: "Reconstructing High Dynamic Range Image from a Single Low Dynamic Range Image Using Histogram Learning"
+  authors: ["H. Y. Lin", "Y. R. Lin", "W. C. Lin", "C. C. Chang"]
+  venue: "Applied Sciences, 14(21), 9847, Oct. 2024."
   year: 2024
+- id: journal-2024-an-improved-ensemble-learning-based-approach
+  kind: journal
+  title: "An Improved Ensemble Learning-Based Approach for Retail Product Recognition"
+  authors: ["H. Y. Lin", "P. Y. Hsieh", "S. Y. Chou", "C. C. Chang"]
+  venue: "International Journal of Innovative Computing, Information and Control, pp. 1319-1330, Vol. 20, No. 5, Oct. 2024."
+  year: 2024
+- id: journal-2024-traffic-light-detection-and-recognition-using
+  kind: journal
+  title: "Traffic Light Detection and Recognition using a Two-Stage Framework from Individual Signal Bulb Identification"
+  authors: ["H. Y. Lin", "S. Y. Lin", "K. C. Tu"]
+  venue: "IEEE Access, pp. 132279-132289, Vol. 12, Aug. 2024."
+  year: 2024
+- id: journal-2024-lane-detection-networks-based-on-deep
+  kind: journal
+  title: "Lane Detection Networks Based on Deep Neural Networks and Temporal Information"
+  authors: ["H. Y. Lin", "C. K. Chang", "V. L. Tran"]
+  venue: "Alexandria Engineering Journal, Vol. 98, pp. 10-18, Jul., 2024."
+  year: 2024
+- id: journal-2024-development-of-unmanned-aerial-vehicle-navigation
+  kind: journal
+  title: "Development of Unmanned Aerial Vehicle Navigation and Warehouse Inventory System Based on Reinforcement Learning"
+  authors: ["H. Y. Lin", "K. L. Chang", "H. Y. Huang"]
+  venue: "Drones, 8(6), 220, May, 2024."
+  year: 2024
+- id: journal-2024-disparity-computation-with-low-intensity-quantization
+  kind: journal
+  title: "Disparity Computation with Low Intensity Quantization on Stereo Image Pairs"
+  authors: ["H. Y. Lin", "T. Y. Hsu"]
+  venue: "IEEE Transactions on Computational Imaging, Vol. 10, pp. 318-328, Feb., 2024"
+  year: 2024
+- id: journal-2024-abnormal-activity-detection-and-classification-of
+  kind: journal
+  title: "Abnormal Activity Detection and Classification of Bus Passengers with In-Vehicle Image Sensing"
+  authors: ["H. Y. Lin", "C. H. Tseng"]
+  venue: "IEEE Access, pp. 23057-23065, Vol. 12, Feb. 2024."
+  year: 2024
+- id: journal-2023-inertialnet-inertial-measurement-learning-for-simultaneous
+  kind: journal
+  title: "Inertialnet: Inertial Measurement Learning for Simultaneous Localization and Mapping"
+  authors: ["H. Y. Lin", "T. A. Liu", "W. Y. Lin"]
+  venue: "Sensors, Dec. 2023."
+  year: 2023
+- id: journal-2023-image-data-extraction-and-driving-behavior
+  kind: journal
+  title: "Image Data Extraction and Driving Behavior Analysis Based on Geographic Information and Driving Data"
+  authors: ["H. Y. Lin", "J. Z. Zhang", "C. C. Chang"]
+  venue: "Electronics, 12(13), 2989, Jul. 2023."
+  year: 2023
+- id: journal-2023-structured-cluster-detection-from-local-feature
+  kind: journal
+  title: "Structured Cluster Detection from Local Feature Learning for Text Region Extraction"
+  authors: ["H. Y. Lin", "C. Y. Hsu"]
+  venue: "Entropy, Apr. 2023."
+  year: 2023
+- id: journal-2023-gnss-denied-uav-indoor-navigation-with
+  kind: journal
+  title: "GNSS-denied UAV Indoor Navigation with UWB Incorporated Visual Inertial Odometry"
+  authors: ["H. Y. Lin", "J. R. Zhan"]
+  venue: "Measurement (Journal of the International Measurement Confederation), Vol. 206, Jan. 2023."
+  year: 2023
+- id: journal-2022-sur-net-a-deep-network-for
+  kind: journal
+  title: "SUR-Net: A Deep Network for Fish Detection and Segmentation with Limited Training Data"
+  authors: ["H. Y. Lin", "S. L. Tseng", "J. Y. Li"]
+  venue: "IEEE Sensors Journal, pp. 18035-18044, No. 18, Vol. 22, Sep. 2022."
+  year: 2022
+- id: journal-2022-drift-free-visual-slam-for-mobile
+  kind: journal
+  title: "Drift-Free Visual SLAM for Mobile Robot Localization by Integrating UWB Technology"
+  authors: ["H. Y. Lin", "M. C. Yeh"]
+  venue: "IEEE Access, Vol. 10, pp. 93636-93645, Sep. 2022."
+  year: 2022
+- id: journal-2022-driver-fatigue-and-distracted-driving-detection
+  kind: journal
+  title: "Driver Fatigue and Distracted Driving Detection Using Random Forest and Convolutional Neural Network"
+  authors: ["B. T. Dong", "H. Y. Lin", "C. C. Chang"]
+  venue: "Applied Sciences, Vol. 12, No. 17, Aug. 2022."
+  year: 2022
+- id: journal-2022-multitask-deep-learning-for-segmentation-and
+  kind: journal
+  title: "Multitask Deep Learning for Segmentation and Lumbosacral Spine Inspection"
+  authors: ["V. L. Tran", "H. Y. Lin", "H. W. Liu"]
+  venue: "IEEE Transactions on Instrumentation and Measurement, Vol. 71, Jul. 2022."
+  year: 2022
+- id: journal-2022-adaptive-speed-bump-with-vehicle-identification
+  kind: journal
+  title: "Adaptive Speed Bump with Vehicle Identification for Intelligent Traffic Flow Control"
+  authors: ["H. Y. Lin", "C. Y. Ho"]
+  venue: "IEEE Access, Jun. 2022."
+  year: 2022
+- id: journal-2021-development-of-automatic-gear-shifting-for
+  kind: journal
+  title: "Development of Automatic Gear Shifting for Bicycle Riding Based on Physiological Information and Environment Sensing"
+  authors: ["H. Y. Lin", "Z. Y. Wu"]
+  venue: "IEEE Sensors Journal, Vol. 21, No. 21, pp. 24591-24600, Nov. 2021."
+  year: 2021
+- id: journal-2021-hierarchical-bit-plane-slicing-for-high
+  kind: journal
+  title: "Hierarchical Bit-Plane Slicing for High Dynamic Range Image Stereo Matching"
+  authors: ["H. Y. Lin", "C. C. Kao"]
+  venue: "IEEE Transactions on Instrumentation and Measurement, Vol. 70, Sep. 2021."
+  year: 2021
+- id: journal-2021-traffic-light-and-arrow-signal-recognition
+  kind: journal
+  title: "Traffic Light and Arrow Signal Recognition Based on a Unified Network"
+  authors: ["T. W. Yeh", "H. Y. Lin", "C. C. Chang"]
+  venue: "Applied Sciences, Vol. 11, No. 17, Sep. 2021."
+  year: 2021
+- id: journal-2021-autonomous-quadrotor-navigation-with-vision-based
+  kind: journal
+  title: "Autonomous Quadrotor Navigation with Vision Based Obstacle Avoidance and Path Planning"
+  authors: ["H. Y. Lin", "X. Z. Peng"]
+  venue: "IEEE Access, Vol. 9, pp. 102450–102459, Jul. 2021."
+  year: 2021
+- id: journal-2021-object-detection-and-depth-estimation-approach
+  kind: journal
+  title: "Object Detection and Depth Estimation Approach Based on Deep Convolutional Neural Networks"
+  authors: ["H. M. Wang", "H. Y. Lin", "C. C. Chang"]
+  venue: "Sensors, Vol. 21, No. 14, Jul. 2021."
+  year: 2021
+- id: journal-2021-self-localization-of-mobile-robots-using
+  kind: journal
+  title: "Self-Localization of Mobile Robots Using a Single Catadioptric Camera with Line Feature Extraction"
+  authors: ["H. Y. Lin", "Y. C. Chung", "M. L. Wang"]
+  venue: "Sensors, Vol. 21, No. 14, Jul. 2021."
+  year: 2021
+- id: journal-2021-collaborative-complete-coverage-and-path-planning
+  kind: journal
+  title: "Collaborative Complete Coverage and Path Planning for Multi-Robot Exploration"
+  authors: ["H. Y. Lin", "Y. C. Huang"]
+  venue: "Sensors, Vol. 21, No. 11, May 2021."
+  year: 2021
+- id: journal-2021-a-sparse-visual-odometry-technique-based
+  kind: journal
+  title: "A Sparse Visual Odometry Technique Based on Pose Adjustment with Keyframe Matching"
+  authors: ["H. Y. Lin", "J. L. Hsu"]
+  venue: "IEEE Sensors Journal, pp. 11810-11821, Vol. 21, No. 10, May 2021."
+  year: 2021
+- id: journal-2021-robotic-grasping-with-multi-view-image
+  kind: journal
+  title: "Robotic Grasping with Multi-View Image Acquisition and Model-Based Pose Estimation"
+  authors: ["H. Y. Lin", "S. C. Liang", "Y. K. Chen"]
+  venue: "IEEE Sensors Journal, pp. 11870-11878, Vol. 21, No. 10, May 2021."
+  year: 2021
+- id: journal-2021-biluneticp-a-deep-neural-network-for
+  kind: journal
+  title: "BiLuNetICP: A Deep Neural Network for Object Semantic Segmentation and 6D Pose Recognition"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "IEEE Sensors Journal, pp. 11748-11757, Vol. 21, No. 10, May 2021."
+  year: 2021
+- id: journal-2021-depth-measurement-based-on-stereo-vision
+  kind: journal
+  title: "Depth Measurement Based on Stereo Vision with Integrated Camera Rotation"
+  authors: ["H. Y. Lin", "C. L. Tsai", "V. L. Tran"]
+  venue: "IEEE Transactions on Instrumentation and Measurement, pp.1-10, Vol. 70, Apr. 2021."
+  year: 2021
+- id: journal-2021-mobile-robot-self-localization-using-omnidirectional
+  kind: journal
+  title: "Mobile Robot Self-Localization Using Omnidirectional Vision with Feature Matching from Real and Virtual Spaces"
+  authors: ["H. Y. Lin", "C. H. He"]
+  venue: "Applied Sciences, Vol. 11, No. 8, Apr. 2021."
+  year: 2021
+- id: journal-2021-stereo-matching-approach-using-zooming-images
+  kind: journal
+  title: "Stereo Matching Approach Using Zooming Images"
+  authors: ["B. Y. Zhuo", "H. Y. Lin", "C. C. Chang"]
+  venue: "International Journal of Innovative Computing, Information and Control, pp. 473-482, Vol. 17, No. 2, Apr. 2021."
+  year: 2021
+- id: journal-2020-vaid-an-aerial-image-dataset-for
+  kind: journal
+  title: "VAID: An Aerial Image Dataset for Vehicle Detection and Classification"
+  authors: ["H. Y. Lin", "K. C. Tu", "C. Y. Li"]
+  venue: "IEEE Access, Nov. 2020."
+  year: 2020
+- id: journal-2020-a-vision-based-driver-assistance-system
+  kind: journal
+  title: "A Vision Based Driver Assistance System with Forward Collision and Overtaking Detection"
+  authors: ["H. Y. Lin", "J. M. Dai", "L. T. Wu", "L. Q. Chen"]
+  venue: "Sensors, Vol. 20, No. 18, Sep. 2020."
+  year: 2020
+- id: journal-2020-depth-based-rear-obstacle-detection-approach
+  kind: journal
+  title: "Depth-Based Rear-Obstacle Detection Approach for Driving in the Reverse Gear"
+  authors: ["P. Y. Huang", "H. Y. Lin", "C. C. Chang"]
+  venue: "International Journal of Innovative Computing, Information and Control, Aug. 2020."
+  year: 2020
+- id: journal-2020-extending-and-matching-a-high-dynamic
+  kind: journal
+  title: "Extending and Matching a High Dynamic Range Image from a Single Image"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "Sensors, Vol. 20, No. 14, July 2020."
+  year: 2020
+- id: journal-2020-design-and-implementation-of-a-cps
+  kind: journal
+  title: "Design and Implementation of A CPS-Based Predictive Maintenance and Automated Management Platform"
+  authors: ["H. Y. Lin", "F. N. Yang"]
+  venue: "IET Cyber-Physical Systems: Theory & Applications, Vol. 5, Issue 1, Mar. 2020."
+  year: 2020
+- id: journal-2020-improved-traffic-sign-recognition-for-in
+  kind: journal
+  title: "Improved Traffic Sign Recognition for In-car Cameras"
+  authors: ["H. Y. Lin", "C. C. Chang", "V. L. Tran", "J. H. Shi"]
+  venue: "Journal of the Chinese Institute of Engineers, Vol 43, Issue 3, pp. 300-307, Jan. 2020."
+  year: 2020
+- id: journal-2019-incorporating-neuro-fuzzy-with-extended-kalman
+  kind: journal
+  title: "Incorporating Neuro-Fuzzy with Extended Kalman Filter for Simultaneous Localization and Mapping"
+  authors: ["C. H. Do", "H. Y. Lin"]
+  venue: "International Journal of Advanced Robotic Systems, Sep. 2019."
+  year: 2019
+- id: journal-2019-improving-discrimination-in-color-vision-deficiency
+  kind: journal
+  title: "Improving Discrimination in Color Vision Deficiency by Image Re-coloring"
+  authors: ["H. Y. Lin", "L. Q. Chen", "M. L. Wang"]
+  venue: "Sensors, Vol. 19, No. 10, May 2019."
+  year: 2019
+- id: journal-2018-a-structured-light-rgb-d-camera
+  kind: journal
+  title: "A Structured Light RGB-D Camera System for Accurate Depth Measurement"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "International Journal of Optics, Nov. 2018."
+  year: 2018
+- id: journal-2018-traffic-sign-detection-and-recognition-for
+  kind: journal
+  title: "Traffic Sign Detection and Recognition for Driving Assistance System"
+  authors: ["H. Y. Lin", "C. C. Chang", "S. C. Huang"]
+  venue: "Advances in Image and Video Processing, Vol. 6, Issue 3, pp. 16-25, June 2018."
+  year: 2018
+- id: journal-2018-3d-pose-estimation-using-genetic-based
+  kind: journal
+  title: "3D Pose Estimation Using Genetic-Based Iterative Closest Point Algorithm"
+  authors: ["H. Y. Lin", "C. C. Chang", "S. C. Liang"]
+  venue: "International Journal of Innovative Computing, Information and Control, Vol. 14, No. 2, pp. 537-548, Apr. 2018."
+  year: 2018
+- id: journal-2018-topological-map-construction-and-scene-recognition
+  kind: journal
+  title: "Topological Map Construction and Scene Recognition for Vehicle Localization"
+  authors: ["H. Y. Lin", "C. W. Yao", "K. S. Cheng", "V. L. Tran"]
+  venue: "Autonomous Robots, 42(1), 65-81, Jan. 2018."
+  year: 2018
+- id: journal-2017-no-reference-objective-image-quality-assessment
+  kind: journal
+  title: "No-reference Objective Image Quality Assessment using Defocus Blur Estimation"
+  authors: ["H. Y. Lin", "C. C. Chang", "X. H. Chou"]
+  venue: "Journal of the Chinese Institute of Engineers, Vol. 40, Issue 4, pp. 341-346, Apr 2017."
+  year: 2017
+- id: journal-2015-a-model-deformation-approach-for-3d
+  kind: journal
+  title: "A Model Deformation Approach for 3D Reconstruction"
+  authors: ["Y. Y. Chiang", "M. L. Wang", "H. Y. Lin", "P. Y. Lee", "C. C. Chang"]
+  venue: "International Journal of Hybrid Information Technology, Vol. 8, No. 12, pp. 479-490, 2015."
+  year: 2015
+- id: journal-2015-face-and-gesture-based-human-computer
+  kind: journal
+  title: "Face and Gesture Based Human Computer Interaction"
+  authors: ["Y. J. Tu", "C. C. Kao", "H. Y. Lin", "C. C. Chang"]
+  venue: "International Journal of Signal Processing, Image Processing and Pattern Recognition, Vol. 8, No. 9, pp. 219-228, Sep. 2015."
+  year: 2015
+- id: journal-2015-enhanced-depth-features-of-human-bodies
+  kind: journal
+  title: "Enhanced Depth Features of Human Bodies for Image Retargeting"
+  authors: ["J. J. Cheng", "C. C. Chang", "H. Y. Lin"]
+  venue: "Journal of Image and Graphics, Vol. 3, No. 1, pp. 52-55, June 2015."
+  year: 2015
+- id: journal-2015-multilayered-nonuniform-sampling-for-three-dimensional
+  kind: journal
+  title: "Multilayered Nonuniform Sampling for Three-Dimensional Scene Representation"
+  authors: ["H. Y. Lin", "Y. H. Xiao", "B. R. Chen"]
+  venue: "Optical Engineering, Vol. 54, No. 9, Sep. 2015."
+  year: 2015
+- id: journal-2014-a-novel-3d-reconstruction-approach
+  kind: journal
+  title: "A Novel 3D Reconstruction Approach"
+  authors: ["H. Y. Lin", "C. C. Chang", "J. R. Wu"]
+  venue: "International Journal of Innovative Computing, Information and Control, Vol. 10, No. 5, pp. 1915-1921, Oct. 2014."
+  year: 2014
+- id: journal-2014-hopis-hybrid-omnidirectional-and-perspective-imaging
+  kind: journal
+  title: "HOPIS: Hybrid Omnidirectional and Perspective Imaging System for Mobile Robots"
+  authors: ["H. Y. Lin", "M. L. Wang"]
+  venue: "Sensors, Vol. 14, No. 9, pp. 16508-16531, Sep. 2014."
+  year: 2014
+- id: journal-2014-a-robot-vision-system-for-visual
+  kind: journal
+  title: "A Robot Vision System for Visual Surveillance"
+  authors: ["H. Y. Lin", "C. C. Chang", "M. S. Yu", "H. Wu"]
+  venue: "International Journal of Innovative Computing, Information and Control, Vol. 10, No. 4, pp. 1267-1274, Aug. 2014."
+  year: 2014
+- id: journal-2014-model-based-approach-for-3d-pose
+  kind: journal
+  title: "Model-Based Approach for 3D Pose Estimation with Application to Augmented Reality"
+  authors: ["H. Y. Lin", "C. C. Chang", "T. W. Chen"]
+  venue: "International Journal of Innovative Computing, Information and Control, Vol. 10, No. 2, pp. 495-503, April 2014."
+  year: 2014
+- id: journal-2014-image-retargeting-approach-for-ranging-cameras
+  kind: journal
+  title: "Image Retargeting Approach for Ranging Cameras"
+  authors: ["H. Y. Lin", "C. C. Chang", "J. Y. Huang"]
+  venue: "Imaging Science Journal, Vol. 62, No. 2, pp. 111-120, Feb. 2014."
+  year: 2014
+- id: journal-2013-novel-view-image-synthesis-based-on
+  kind: journal
+  title: "Novel View Image Synthesis Based on Photo-Consistent 3D Model Deformation"
+  authors: ["M. H. Chia", "C. H. He", "H. Y. Lin"]
+  venue: "International Journal of Computational Science and Engineering, Vol. 8, No. 4, Oct. 2013."
+  year: 2013
+- id: journal-2013-hierarchical-stereo-matching-with-image-bit
+  kind: journal
+  title: "Hierarchical Stereo Matching with Image Bit-Plane Slicing"
+  authors: ["H. Y. Lin", "P. Z. Lin"]
+  venue: "Machine Vision and Applications, Vol. 24, No. 5, pp. 883-898, July 2013."
+  year: 2013
+- id: journal-2013-novel-stereo-image-and-video-retargeting
+  kind: journal
+  title: "Novel Stereo Image and Video Retargeting Approach"
+  authors: ["C. C. Chang", "H. Y. Lin", "C. H. Hsieh"]
+  venue: "International Journal of Innovative Computing, Information and Control, Vol. 9, No. 4, pp. 1727-1736, April 2013."
+  year: 2013
+- id: journal-2012-photo-consistent-synthesis-of-motion-blur
+  kind: journal
+  title: "Photo-Consistent Synthesis of Motion Blur and Depth-of-Field Effects with a Real Camera Model"
+  authors: ["H. Y. Lin", "K. D. Gu", "C. H. Chang"]
+  venue: "Image and Vision Computing, Vol. 30, Issue 9, pp. 605-618, Sep. 2012."
+  year: 2012
+- id: journal-2012-defocus-blur-parameters-identification-by-histogram
+  kind: journal
+  title: "Defocus Blur Parameters Identification by Histogram Matching"
+  authors: ["H. Y. Lin", "X. H. Chou"]
+  venue: "Journal of the Optical Society of America A, Vol. 29, No. 8, pp. 1694-1706, Aug. 2012."
+  year: 2012
+- id: journal-2012-reconstruction-of-shredded-document-based-on
+  kind: journal
+  title: "Reconstruction of Shredded Document Based on Image Feature Matching"
+  authors: ["H. Y. Lin", "W. C. Fan-Chiang"]
+  venue: "Expert Systems with Applications, Vol. 39, Issue 3, pp. 3324-3332, Feb. 2012."
+  year: 2012
+- id: journal-2011-an-extended-hct-semantic-description-for
+  kind: journal
+  title: "An Extended-HCT Semantic Description for Visual Place Recognition"
+  authors: ["M. L. Wang", "H. Y. Lin"]
+  venue: "International Journal of Robotics Research, Vol. 30, Issue 11, pp. 1403-1420, Sep. 2011."
+  year: 2011
+- id: journal-2009-a-framework-of-view-dependent-planar
+  kind: journal
+  title: "A Framework of View-Dependent Planar Scene Active Camouflage"
+  authors: ["H. Y. Lin", "W. N. Lie", "M. L. Wang"]
+  venue: "International Journal of Imaging Systems and Technology, Vol. 19, pp. 167-174, Sep. 2009."
+  year: 2009
+- id: journal-2009-reverse-engineering-of-geometric-models-using
+  kind: journal
+  title: "Reverse Engineering of Geometric Models Using Images of Surface Level Curves"
+  authors: ["H. Y. Lin", "C. Y. Ho", "M. L. Wang"]
+  venue: "International Journal of Robotics and Automation, Vol. 24, No. 2, 2009."
+  year: 2009
+- id: journal-2008-a-street-scene-surveillance-system-for
+  kind: journal
+  title: "A Street Scene Surveillance System for Moving Object Detection, Tracking and Classification"
+  authors: ["H. Y. Lin", "J. Y. Wei"]
+  venue: "Journal of Computers, Vol. 19, No. 3, Oct. 2008."
+  year: 2008
+- id: journal-2008-a-robust-visual-surveillance-system-based
+  kind: journal
+  title: "A Robust Visual Surveillance System Based on an Omnidirectional Vision Sensor"
+  authors: ["H. Y. Lin", "M. L. Wang", "C. C. Huang"]
+  venue: "Journal of Computers, Vol. 19, No. 3, Oct. 2008."
+  year: 2008
+- id: journal-2008-vehicle-speed-detection-from-a-single
+  kind: journal
+  title: "Vehicle Speed Detection from a Single Motion Blurred Image"
+  authors: ["H. Y. Lin", "K. J. Li", "C. H. Chang"]
+  venue: "Image and Vision Computing, Vol. 26, pp. 1327-1337, Oct. 2008."
+  year: 2008
+- id: journal-2008-speed-measurement-of-spherical-objects-using
+  kind: journal
+  title: "Speed Measurement of Spherical Objects Using an Off-the-Shelf Digital Camera"
+  authors: ["H. Y. Lin", "C. H. Chang"]
+  venue: "Journal of Electronic Imaging, Vol. 17, No 3, 033015, Jul-Sep 2008."
+  year: 2008
+- id: journal-2007-architectural-scene-reconstruction-from-single-or
+  kind: journal
+  title: "Architectural Scene Reconstruction from Single or Multiple Uncalibrated Images"
+  authors: ["H. Y. Lin", "S. L. Chen", "J. H. Lin"]
+  venue: "Electronic Letters on Computer Vision and Image Analysis, Vol. 5, No. 4, pp. 75-82, Jan. 2007."
+  year: 2007
+- id: journal-2006-depth-from-motion-and-defocus-blur
+  kind: journal
+  title: "Depth from Motion and Defocus Blur"
+  authors: ["H. Y. Lin", "C. H. Chang"]
+  venue: "Optical Engineering, pp. 127201-127212, Vol. 45, No. 12, Dec. 2006."
+  year: 2006
+- id: journal-2006-a-visual-positioning-system-for-vehicle
+  kind: journal
+  title: "A Visual Positioning System for Vehicle or Mobile Robot Navigation"
+  authors: ["H. Y. Lin", "J. H. Lin"]
+  venue: "IEICE Transactions on Information and Systems, Vol. E89-D, No.7, pp.2109-2116, July 2006."
+  year: 2006
+- id: journal-2004-vision-system-for-fast-3-d
+  kind: journal
+  title: "Vision system for fast 3-D model reconstruction"
+  authors: ["H. Y. Lin", "M. Subbarao"]
+  venue: "Optical Engineering, pp. 1651-1664, July 2004."
+  year: 2004
+- id: conference-2026-spatial-aware-image-retrieval-for-uav
+  kind: conference
+  title: "Spatial-Aware Image Retrieval for UAV Visual Localization in GNSS-Denied Environments"
+  authors: ["S. Munir", "H. Y. Lin"]
+  venue: "Asian Control Conference (ASCC 2026), Bali, Indonesia, June 17-21, 2026."
+  year: 2026
+- id: conference-2026-multi-task-visual-perception-with-temporal
+  kind: conference
+  title: "Multi-Task Visual Perception with Temporal Feature Fusion for Autonomous Driving"
+  authors: ["S. H. Wei", "H. Y. Lin"]
+  venue: "IEEE International Conference on Robotics and Automation (ICRA 2026), Vienna, Austria, June 1-5, 2026."
+  year: 2026
+- id: conference-2026-a-multimodal-visually-impaired-navigation-interface
+  kind: conference
+  title: "A multimodal visually impaired navigation interface based on environmental perception and visual language model"
+  authors: ["Y. H. Fan", "H. Y. Lin"]
+  venue: "2026 IEEE International Conference on Consumer Electronics, (ICCE 2026), Dubai, UAE, Feb. 3-5, 2026."
+  year: 2026
+- id: conference-2025-incorporating-large-language-models-and-vision
+  kind: conference
+  title: "Incorporating Large Language Models and Vision-Language Models for Semantic Robotic Grasping"
+  authors: ["J. X. Lai", "H. Y. Lin"]
+  venue: "2025 International Automatic Control Conference (CACS 2025), Hsinchu, Taiwan, Nov. 5 - Nov. 8, 2025."
+  year: 2025
+- id: conference-2025-deep-reinforcement-learning-based-techniques-for
+  kind: conference
+  title: "Deep Reinforcement Learning-Based Techniques for UAV Indoor Exploration"
+  authors: ["X. S. Zhang", "H. Y. Lin"]
+  venue: "2025 International Symposium on Intelligent Signal Processing and Communication Systems, (ISPACS 2025), Bandung, Indonesia, Nov. 4-7, 2025."
+  year: 2025
+- id: conference-2025-a-vision-based-technique-for-unmanned
+  kind: conference
+  title: "A Vision-Based Technique for Unmanned Aerial Vehicles Localization"
+  authors: ["L. Y. Chen", "H. Y. Lin", "S. Munir"]
+  venue: "2025 International Symposium on Intelligent Signal Processing and Communication Systems, (ISPACS 2025), Bandung, Indonesia, Nov. 4-7, 2025."
+  year: 2025
+- id: conference-2025-image-stabilization-incorporated-visual-simultaneous-localization
+  kind: conference
+  title: "Image Stabilization Incorporated Visual Simultaneous Localization and Mapping for Humanoid Robot Navigation"
+  authors: ["K. C. Kang", "H. Y. Lin"]
+  venue: "the 51th Annual Conference of the IEEE Industrial Electronics Society (IECON 2025), Madrid, Spain, Oct. 14-17, 2025."
+  year: 2025
+- id: conference-2025-wl-cobot-collaborative-handover-of-objects
+  kind: conference
+  title: "WL-cobot: Collaborative Handover of Objects Using Preference-Based Grasp Postures with Human Hand Pose"
+  authors: ["Y. Y. Chen", "H. Y. Lin", "T. R. Lin", "C. J. Lin"]
+  venue: "2025 International Conference on Advanced Robotics and Intelligent Systems (ARIS 2025), Taichung, Taiwan, Aug. 17-19, 2025."
+  year: 2025
+- id: conference-2025-fuseroad-enhancing-lane-shape-prediction-through
+  kind: conference
+  title: "FuseRoad: Enhancing Lane Shape Prediction Through Semantic Knowledge Integration and Cross-Dataset Training"
+  authors:
+    ["H. C. Hsiao", "Y. C. Cai", "H. Y. Lin", "W. C. Chiu", "C. T. Chan", "C. C. Wang"]
+  venue: "IEEE Intelligent Vehicles Symposium (IV 2025), Cluj-Napoca, Romania, June 22-25, 2025."
+  year: 2025
+- id: conference-2025-rmseg-uda-unsupervised-domain-adaptation-for
+  kind: conference
+  title: "RMSeg-UDA: Unsupervised Domain Adaptation for Road Marking Segmentation under Adverse Conditions"
+  authors: ["Y. C. Cai", "H. C. Hsiao", "W. C. Chiu", "H. Y. Lin", "C. C. Tung"]
+  venue: "IEEE International Conference on Robotics and Automation (ICRA 2025), Atlanta, USA, May 19-23, 2025."
+  year: 2025
+- id: conference-2025-ts-detr-traffic-sign-detection-based
+  kind: conference
+  title: "TS-DETR: Traffic Sign Detection based on Positive and Negative Sample Augmentation"
+  authors: ["C. L. Lin", "H. Y. Lin", "C. C. Wang"]
+  venue: "IEEE International Conference on Robotics and Automation (ICRA 2025), Atlanta, USA, May 19-23, 2025."
+  year: 2025
+- id: conference-2024-all-weather-vehicle-detection-and-classification
+  kind: conference
+  title: "All-Weather Vehicle Detection and Classification with Adversarial and Semi-Supervised Learning"
+  authors: ["Y. C. Huang", "H. Y. Lin"]
+  venue: "International Conference on Pattern Recognition, (ICPR 2024), Kolkata, India, Dec. 1-5, 2024."
+  year: 2024
+- id: conference-2024-eye-gaze-direction-detection-system-by
+  kind: conference
+  title: "Eye Gaze Direction Detection System By Using Dilated Convolutional Neural Network and Transfer Learning"
+  authors: ["Y. H. Huang", "H. Y. Lin", "P. H. Kuo", "Y. H. Fan"]
+  venue: "2024 International Automatic Control Conference (CACS 2024), Taoyuan, Taiwan, Oct. 31 - Nov. 3, 2024."
+  year: 2024
+- id: conference-2024-a-benchmark-database-for-multi-license
+  kind: conference
+  title: "A Benchmark Database for Multi-License Plate Tracking"
+  authors: ["X. H. Wu", "G. S. Hsu", "H. Y. Lin"]
+  venue: "6th Mediterranean Conference on Pattern Recognition and Artificial Intelligence, (MedPRAI 2024), Istanbul, Turkey, Oct. 18-19, 2024."
+  year: 2024
+- id: conference-2024-high-precision-vehicle-positioning-technology-by
+  kind: conference
+  title: "High-Precision Vehicle Positioning Technology by Combining Vehicle Images and Satellite Maps"
+  authors: ["Y. X. Chen", "H. Y. Lin"]
+  venue: "2024 IEEE International Conference on Systems, Man and Cybernetics, (SMC 2024), Kuching, Malaysia, Oct. 6-10, 2024."
+  year: 2024
+- id: conference-2024-a-traffic-sign-detection-technique-using
+  kind: conference
+  title: "A Traffic Sign Detection Technique Using Road Scene Images and GPS/GIS Information"
+  authors: ["S. C. Yang", "H. Y. Lin", "Y. H. Fan", "S. H. Wei"]
+  venue: "2024 IEEE International Conference on Systems, Man and Cybernetics, (SMC 2024), Kuching, Malaysia, Oct. 6-10, 2024."
+  year: 2024
+- id: conference-2024-traffic-light-detection-and-recognition-using
+  kind: conference
+  title: "Traffic Light Detection and Recognition using Ensemble Learning with Color-Based Data Augmentation"
+  authors: ["Y. C. Chen", "H. Y. Lin"]
+  venue: "2024 IEEE Intelligent Vehicles Symposium, (IV 2024), Jeju Island, Korea, June 2-5, 2024."
+  year: 2024
+- id: conference-2024-illegal-parking-detection-based-on-multi
+  kind: conference
+  title: "Illegal Parking Detection Based on Multi-Task Driving Perception"
+  authors: ["L. C. Kuo", "H. Y. Lin"]
+  venue: "2024 IEEE Intelligent Vehicles Symposium, (IV 2024), Jeju Island, Korea, June 2-5, 2024."
+  year: 2024
+- id: conference-2024-maturity-and-yield-estimation-of-tomatoes
+  kind: conference
+  title: "Maturity and Yield Estimation of Tomatoes using RGB and Multispectral Images"
+  authors: ["C. A. Pai", "H. Y. Lin"]
+  venue: "2024 IEEE International Conference on Industrial Technology (ICIT 2024), Bristol, UK, March 25-27, 2024."
+  year: 2024
+- id: conference-2024-system-development-and-integration-of-unmanned
+  kind: conference
+  title: "System Development and Integration of Unmanned Aerial Vehicle Navigation Techniques for Indoor Environments"
+  authors: ["K. L. Chang", "H. Y. Lin"]
+  venue: "2024 IEEE International Conference on Industrial Technology (ICIT 2024), Bristol, UK, March 25-27, 2024."
+  year: 2024
+- id: conference-2023-single-image-hdr-synthesis-with-histogram
+  kind: conference
+  title: "Single Image HDR Synthesis with Histogram Learning"
+  authors: ["Y. R. Lin", "H. Y. Lin", "W. C. Lin"]
+  venue: "26th Iberoamerican Congress on Pattern Recognition, (CIARP 2023), Coimbra, Portugal, Nov. 27-30, 2023."
+  year: 2023
+- id: conference-2023-driver-distraction-detection-for-daytime-and
+  kind: conference
+  title: "Driver Distraction Detection for Daytime and Nighttime with Unpaired Visible and Infrared Image Translation"
+  authors: ["H. Z. Shen", "H. Y. Lin"]
+  venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2023), Detroit, USA, Oct. 1-5, 2023"
+  year: 2023
+- id: conference-2023-traffic-risk-assessment-from-driving-scene
+  kind: conference
+  title: "Traffic Risk Assessment from Driving Scene Images"
+  authors: ["W. J. Wu", "H. Y. Lin"]
+  venue: "2023 IEEE International Conference on Systems, Man and Cybernetics, (SMC 2023), Hawaii, USA, Oct. 1-4, 2023."
+  year: 2023
+- id: conference-2023-an-end-to-end-system-for
+  kind: conference
+  title: "An End-To-End System For Road Agent Behavior Classification"
+  authors: ["F. A. Hsieh", "H. Y. Lin", "C. C. Wang"]
+  venue: "IEEE International Conference on Intelligent Transportation Systems, (ITSC 2023), Bilbao, Spain, Sep. 24-28, 2023."
+  year: 2023
+- id: conference-2023-image-acquisition-by-image-retrieval-with
+  kind: conference
+  title: "Image Acquisition by Image Retrieval with Color Aesthetics"
+  authors: ["H. F. Lin", "H. Y. Lin"]
+  venue: "2023 International Conference on Advanced Concepts for Intelligent Vision Systems (ACIVS 2023), Kumamoto, Japan, Aug. 21-22, 2023."
+  year: 2023
+- id: conference-2023-rlmd-a-dataset-for-road-marking
+  kind: conference
+  title: "RLMD: A Dataset for Road Marking Segmentation"
+  authors: ["H. C. Hsiao", "Y. C. Cai", "H. Y. Lin", "W. C. Chiu", "C. T. Chan"]
+  venue: "IEEE International Conference on Consumer Electronics - Taiwan (ICCE-TW 2023), Pingtung, Taiwan, Jul. 17-19, 2023."
+  year: 2023
+- id: conference-2023-improving-vehicle-localization-with-lane-marking
+  kind: conference
+  title: "Improving Vehicle Localization with Lane Marking Detection Based on Visual Perception and Geographic Information"
+  authors: ["J. Y. Li", "H. Y. Lin"]
+  venue: "IEEE International Symposium on Industrial Electronics, (ISIE 2023), Helsinki-Espoo, Finland, Jun. 19-21, 2023."
+  year: 2023
+- id: conference-2023-development-of-uav-localization-and-navigation
+  kind: conference
+  title: "Development of UAV Localization and Navigation Techniques for Warehouse Inventory Inspection"
+  authors: ["Y. H. Li", "H. Y. Lin"]
+  venue: "2023 IEEE International Conference on Industrial Technology (ICIT 2023), Orlando, FL, USA, April 4-6, 2023."
+  year: 2023
+- id: conference-2023-night-fatigue-driving-detection-technology-using
+  kind: conference
+  title: "Night Fatigue Driving Detection Technology using Infrared Images and Convolutional Neural Networks"
+  authors: ["K. C. Tu", "H. Y. Lin"]
+  venue: "The 9th International Conference on Vehicle Technology and Intelligent Transport Systems, (VEHITS 2023), Prague, Czech, Apr. 26-28, 2023."
+  year: 2023
+- id: conference-2023-bicycle-gear-shifting-prediction-using-environmental
+  kind: conference
+  title: "Bicycle Gear Shifting Prediction using Environmental Information and Physiological Data"
+  authors: ["C. H. Ho", "H. Y. Lin"]
+  venue: "IEEE International Conference on Consumer Electronics, (ICCE 2023), Las Vegas, USA, Jan. 6-8, 2023."
+  year: 2023
+- id: conference-2022-ensemble-learning-for-retail-product-recognition
+  kind: conference
+  title: "Ensemble Learning for Retail Product Recognition with a Large Number of Classes"
+  authors: ["P. Y. Hsieh", "H. Y. Lin", "S. Y. Chou"]
+  venue: "2022 IEEE International Conference on Systems, Man and Cybernetics, (SMC 2022), Oct. 9-12, 2022."
+  year: 2022
+- id: conference-2022-a-vision-based-system-for-abnormal
+  kind: conference
+  title: "A Vision-Based System for Abnormal Behavior Detection and Recognition of Bus Passengers"
+  authors: ["C. H. Tseng", "H. Y. Lin"]
+  venue: "IEEE International Conference on Intelligent Transportation Systems, (ITSC 2022), Macau, China, Oct. 8-12, 2022."
+  year: 2022
+- id: conference-2022-improving-visual-inertial-odometry-with-uwb
+  kind: conference
+  title: "Improving Visual Inertial Odometry with UWB Positioning for UAV Indoor Navigation"
+  authors: ["J. R. Zhan", "H. Y. Lin"]
+  venue: "IEEE International Conference on Pattern Recognition, (ICPR 2022), Montreal Quebec, Canada, Aug. 21-25, 2022."
+  year: 2022
+- id: conference-2022-nighttime-traffic-light-detection-with-arrow
+  kind: conference
+  title: "Nighttime Traffic Light Detection with Arrow Signal Recognition using a Vision and Learning Based Approach"
+  authors: ["M. Y. Tsai", "H. Y. Lin"]
+  venue: "IEEE International Symposium on Industrial Electronics, (ISIE 2022), Anchorage, Alaska, USA, Jun. 1-3, 2022."
+  year: 2022
+- id: conference-2022-a-vision-based-lane-detection-technique
+  kind: conference
+  title: "A Vision-Based Lane Detection Technique using Deep Neural Networks and Temporal Information"
+  authors: ["C. K. Chang", "H. Y. Lin"]
+  venue: "The 8th International Conference on Vehicle Technology and Intelligent Transport Systems, (VEHITS 2022), Online Streaming, Apr. 27-29, 2022."
+  year: 2022
+- id: conference-2021-robust-slam-system-by-incorporating-uwb
+  kind: conference
+  title: "Robust SLAM System by Incorporating UWB Positioning and Landmark Localization"
+  authors: ["M. C. Yeh", "H. Y. Lin"]
+  venue: "5th Mediterranean Conference on Pattern Recognition and Artificial Intelligence, (MedPRAI 2021), Istanbul, Turkey, Dec. 17-18, 2021."
+  year: 2021
+- id: conference-2021-a-two-stage-framework-for-diverse
+  kind: conference
+  title: "A Two-Stage Framework for Diverse Traffic Light Recognition Based on Individual Signal Detection"
+  authors: ["S. Y. Lin", "H. Y. Lin"]
+  venue: "5th Mediterranean Conference on Pattern Recognition and Artificial Intelligence, (MedPRAI 2021), Istanbul, Turkey, Dec. 17-18, 2021."
+  year: 2021
+- id: conference-2021-image-restoration-from-low-bit-rate
+  kind: conference
+  title: "Image Restoration from Low Bit-Rate Quantization Based on Reinforcement Learning"
+  authors: ["Y. R. Lin", "H. Y. Lin"]
+  venue: "2021 International Symposium on Intelligent Signal Processing and Communication Systems, (ISPACS 2021), Hualien, Taiwan, Nov. 16-19, 2021."
+  year: 2021
+- id: conference-2021-ldr-to-hdr-conversion-based-on
+  kind: conference
+  title: "LDR to HDR Conversion Based on Histogram Extension"
+  authors: ["Y. F. Liu", "H. Y. Lin", "Y. R. Lin"]
+  venue: "IEEE International Conference on Consumer Electronics - Taiwan (ICCE-TW 2021), Penghu, Taiwan, Sep. 15-17, 2021."
+  year: 2021
+- id: conference-2021-visual-hull-refinement-with-hierarchical-clustering
+  kind: conference
+  title: "Visual Hull Refinement with Hierarchical Clustering Deformation for 3-D Reconstruction"
+  authors: ["Y. Y. Chiang", "H. Y. Lin", "M. L. Wang"]
+  venue: "2021 International Conference on System Science and Engineering, (ICSSE 2021), Ho Chi Minh City, Vietnam, Aug. 26-28, 2021."
+  year: 2021
+- id: conference-2021-passenger-detection-counting-and-action-recognition
+  kind: conference
+  title: "Passenger Detection, Counting, and Action Recognition for Self-Driving Public Transport Vehicles"
+  authors: ["S. F. Kao", "H. Y. Lin"]
+  venue: "2021 IEEE Intelligent Vehicles Symposium, (IV 2021), Nagoya, Japan, Jul. 11-17, 2021."
+  year: 2021
+- id: conference-2021-semantic-segmentation-and-6dof-pose-estimation
+  kind: conference
+  title: "Semantic Segmentation and 6DoF Pose Estimation using RGB-D Images and Deep Neural Networks"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "2021 IEEE International Symposium on Industrial Electronics (ISIE 2021), Kyoto, Japan, June 21-23, 2021."
+  year: 2021
+- id: conference-2021-driving-behavior-analysis-and-traffic-improvement
+  kind: conference
+  title: "Driving Behavior Analysis and Traffic Improvement Using Onboard Sensor Data and Geographic Information"
+  authors: ["J. Z. Zhang", "H. Y. Lin"]
+  venue: "The 7th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2021), Prague, Czech, Apr. 28-30, 2021."
+  year: 2021
+- id: conference-2021-a-two-stage-learning-approach-for
+  kind: conference
+  title: "A Two-Stage Learning Approach for Traffic Sign Detection and Recognition"
+  authors: ["Y. C. Chiu", "H. Y. Lin", "W. L. Tai"]
+  venue: "The 7th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2021), Prague, Czech, Apr. 28-30, 2021."
+  year: 2021
+- id: conference-2021-an-on-board-monitoring-system-for
+  kind: conference
+  title: "An On-board Monitoring System for Driving Fatigue and Distraction Detection"
+  authors: ["B. T. Dong", "H. Y. Lin"]
+  venue: "2021 IEEE International Conference on Industrial Technology (ICIT 2021), Valencia, Spain, March 10-12, 2021."
+  year: 2021
+- id: conference-2021-bilunet-a-multi-path-network-for
+  kind: conference
+  title: "BiLuNet: A Multi-path Network for Semantic Segmentation on X-ray Images"
+  authors: ["V. L. Tran", "H. Y. Lin", "H. W. Liu", "F. J. Jang", "C. H. Tseng"]
+  venue: "25th International Conference on Pattern Recognition (ICPR 2020), Milan, Italy, Jan. 10-15, 2021."
+  year: 2021
+- id: conference-2020-mbnet-a-multi-task-deep-neural
+  kind: conference
+  title: "MBNet: A Multi-Task Deep Neural Network for Semantic Segmentation and Lumbar Vertebra Inspection on X-ray Images"
+  authors: ["V. L. Tran", "H. Y. Lin", "H. W. Liu"]
+  venue: "15th Asian Conference on Computer Vision (ACCV 2020), Kyoto, Japan, Nov. 30-Dec. 4, 2020."
+  year: 2020
+- id: conference-2020-a-real-time-forward-collision-warning
+  kind: conference
+  title: "A Real-Time Forward Collision Warning Technique Incorporating Detection and Depth Estimation Networks"
+  authors: ["H. M. Wang", "H. Y. Lin"]
+  venue: "2020 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2020), Toronto, Canada, Oct. 11-14, 2020."
+  year: 2020
+- id: conference-2020-3d-object-detection-and-6d-pose
+  kind: conference
+  title: "3D Object Detection and 6D Pose Estimation Using RGB-D Images and Mask R-CNN"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "2020 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE 2020), Glasgow, UK, Jul. 19-24, 2020."
+  year: 2020
+- id: conference-2020-detection-and-recognition-of-arrow-traffic
+  kind: conference
+  title: "Detection and Recognition of Arrow Traffic Signals using a Two-Stage Neural Network Structure"
+  authors: ["T. W. Yeh", "H. Y. Lin"]
+  venue: "The 6th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2020), Prague, Czech, May. 2-4, 2020."
+  year: 2020
+- id: conference-2020-vehicle-detection-and-classification-in-aerial
+  kind: conference
+  title: "Vehicle Detection and Classification in Aerial Images Using Convolutional Neural Networks"
+  authors: ["C. Y. Li", "H. Y. Lin"]
+  venue: "15th International Conference on Computer Vision Theory and Applications (VISAPP 2020), Valletta, Malta, Feb. 27-29, 2020."
+  year: 2020
+- id: conference-2020-detection-counting-and-maturity-assessment-of
+  kind: conference
+  title: "Detection, Counting and Maturity Assessment of Cherry Tomatoes using Multi-spectral Images and Machine Learning Techniques"
+  authors: ["I. T. Chen", "H. Y. Lin"]
+  venue: "15th International Conference on Computer Vision Theory and Applications (VISAPP 2020), Valletta, Malta, Feb. 27-29, 2020."
+  year: 2020
+- id: conference-2020-cooperative-stereo-zoom-matching-for-disparity
+  kind: conference
+  title: "Cooperative Stereo-Zoom Matching for Disparity Computation"
+  authors: ["B. Y. Zhuo", "H. Y. Lin"]
+  venue: "15th International Conference on Computer Vision Theory and Applications (VISAPP 2020), Valletta, Malta, Feb. 27-29, 2020."
+  year: 2020
+- id: conference-2020-intellibike-an-intelligent-bicycle-with-automatic
+  kind: conference
+  title: "IntelliBike: An Intelligent Bicycle with Automatic Shifting Based on Sensing and Riding Analysis"
+  authors: ["Z. Y. Wu", "H. Y. Lin"]
+  venue: "2020 IEEE/SICE International Symposium on System Integration (SII 2020), Honolulu, Hawaii, USA, Jan. 12-15, 2020."
+  year: 2020
+- id: conference-2020-robotic-grasping-using-semantic-segmentation-and
+  kind: conference
+  title: "Robotic Grasping Using Semantic Segmentation and Primitive Geometric Model Based 3D Pose Estimation"
+  authors: ["G. J. Sun", "H. Y. Lin"]
+  venue: "2020 IEEE/SICE International Symposium on System Integration (SII 2020), Honolulu, Hawaii, USA, Jan. 12-15, 2020."
+  year: 2020
+- id: conference-2019-implementation-and-evaluation-of-cnn-based
+  kind: conference
+  title: "Implementation and Evaluation of CNN Based Traffic Sign Detection with Different Resolutions"
+  authors: ["Y. C. Chiu", "H. Y. Lin", "W. L. Tai"]
+  venue: "2019 IEEE International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS 2019), Taipei, Taiwan, Dec. 3-6, 2019."
+  year: 2019
+- id: conference-2019-traffic-light-detection-using-convolutional-neural
+  kind: conference
+  title: "Traffic Light Detection using Convolutional Neural Networks and Lidar Data"
+  authors:
+    ["T. W. Yeh", "S. Y. Lin", "H. Y. Lin", "S. W. Chan", "C. T. Lin", "Y. Y. Lin"]
+  venue: "2019 IEEE International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS 2019), Taipei, Taiwan, Dec. 3-6, 2019."
+  year: 2019
+- id: conference-2019-fish-detection-using-convolutional-neural-networks
+  kind: conference
+  title: "Fish Detection using Convolutional Neural Networks with Limited Training Data"
+  authors: ["S. L. Tseng", "H. Y. Lin"]
+  venue: "The 5th Asian Conference on Pattern Recognition (ACPR 2019), Auckland, New Zealand, Nov. 26-29, 2019."
+  year: 2019
+- id: conference-2019-incorporating-stereo-with-convolutional-neural-networks
+  kind: conference
+  title: "Incorporating Stereo with Convolutional Neural Networks for Real-Time Fish Detection and Classification"
+  authors: ["Z. Y. Wu", "S. L. Tseng", "H. Y. Lin", "H. Y. Chen"]
+  venue: "The 9th IEEE International Conference on Cybernetics and Intelligent Systems, and Robotics, Automation and Mechatronics (CIS-RAM 2019), Bangkok, Thailand, Nov. 18-20, 2019."
+  year: 2019
+- id: conference-2019-mobile-robot-localization-using-gps-imu
+  kind: conference
+  title: "Mobile Robot Localization using GPS, IMU and Visual Odometry"
+  authors: ["G. S. Cai", "H. Y. Lin", "S. F. Kao"]
+  venue: "2019 International Automatic Control Conference (CACS 2019), Keelung, Taiwan, Nov. 13-16, 2019."
+  year: 2019
+- id: conference-2019-inertialnet-toward-robust-slam-via-visual
+  kind: conference
+  title: "InertialNet: Toward Robust SLAM via Visual Inertial Measurement"
+  authors: ["T. A. Liu", "H. Y. Lin", "W. Y. Lin"]
+  venue: "IEEE Intelligent Transportation Systems Conference (ITSC 2019), Auckland, New Zealand, Oct. 27-30, 2019."
+  year: 2019
+- id: conference-2019-rear-obstacle-warning-for-reverse-driving
+  kind: conference
+  title: "Rear Obstacle Warning for Reverse Driving using Stereo Vision Techniques"
+  authors: ["P. Y. Huang", "H. Y. Lin"]
+  venue: "2019 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2019), Bari, Italy, Oct. 6-9, 2019."
+  year: 2019
+- id: conference-2019-development-of-a-3d-semantic-segmentation
+  kind: conference
+  title: "Development of a 3D Semantic Segmentation Camera based on Mask Regional Convolutional Neural Network"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "2019 IEEE International Conference on System Science and Engineering (ICSSE 2019), Dong Hoi, Vietnam, July 19-21, 2019."
+  year: 2019
+- id: conference-2019-development-of-a-predictive-maintenance-platform
+  kind: conference
+  title: "Development of a Predictive Maintenance Platform for Cyber-Physical Systems"
+  authors: ["F. N. Yang", "H. Y. Lin"]
+  venue: "2019 IEEE International Conference on Industrial Cyber-Physical Systems (ICPS 2019), Taipei, Taiwan, May 6-9, 2019."
+  year: 2019
+- id: conference-2019-vision-based-adas-for-forward-vehicle
+  kind: conference
+  title: "Vision Based ADAS for Forward Vehicle Detection using Convolutional Neural Networks and Motion Tracking"
+  authors: ["C. W. Lai", "H. Y. Lin", "W. L. Tai"]
+  venue: "The 4th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2019), Heraklion, Crete, Greece, May. 3-5, 2019."
+  year: 2019
+- id: conference-2019-autonomous-mobile-robot-exploration-in-unknown
+  kind: conference
+  title: "Autonomous Mobile Robot Exploration in Unknown Indoor Environments Based on Rapidly-exploring Random Tree"
+  authors: ["C. Y. Wu", "H. Y. Lin"]
+  venue: "2019 IEEE International Conference on Industrial Technology (ICIT 2019), Melbourne, Australia, February 13-15, 2019."
+  year: 2019
+- id: conference-2018-dynamic-range-extension-and-matching-from
+  kind: conference
+  title: "Dynamic Range Extension and Matching from a Single LDR Image"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "The 14th International Conference on Signal Image Technology & Internet Based Systems (SITIS 2018), pp. 130-136, Las Palmas de Gran Canaria, Spain, Nov. 26-29, 2018."
+  year: 2018
+- id: conference-2018-development-and-implementation-of-a-multi
+  kind: conference
+  title: "Development and Implementation of a Multi-Robot System for Collaborative Exploration and Complete Coverage"
+  authors: ["Y. C. Huang", "H. Y. Lin"]
+  venue: "The 14th International Conference on Signal Image Technology & Internet Based Systems (SITIS 2018), pp. 472-479, Las Palmas de Gran Canaria, Spain, Nov. 26-29, 2018."
+  year: 2018
+- id: conference-2018-random-bin-picking-with-multi-view
+  kind: conference
+  title: "Random Bin Picking with Multi-View Image Acquisition and CAD-Based Pose Estimation"
+  authors: ["Y. K. Chen", "H. Y. Lin", "S. L. Chen"]
+  venue: "2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2018), Miyazaki, Japan, Oct. 7-10, 2018."
+  year: 2018
+- id: conference-2018-stereo-with-zooming
+  kind: conference
+  title: "Stereo with Zooming"
+  authors: ["Y. T. Chen", "H. Y. Lin", "B. Y. Zhuo"]
+  venue: "2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2018), Miyazaki, Japan, Oct. 7-10, 2018."
+  year: 2018
+- id: conference-2018-design-and-implementation-of-cps-based
+  kind: conference
+  title: "Design and Implementation of CPS-Based Automated Management Platform"
+  authors: ["F. N. Yang", "C. Y. Wu", "H. Y. Lin"]
+  venue: "2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2018), Miyazaki, Japan, Oct. 7-10, 2018."
+  year: 2018
+- id: conference-2018-depth-measurement-for-a-mobile-robot
+  kind: conference
+  title: "Depth Measurement for a Mobile Robot using Camera Rotation"
+  authors: ["Y. Y. Tsou", "H. Y. Lin"]
+  venue: "The 14th IEEE International Conference on Control & Automation (ICCA 2018), Anchorage, Alaska, USA, June. 12-15, 2018."
+  year: 2018
+- id: conference-2018-3d-reconstruction-and-visual-slam-of
+  kind: conference
+  title: "3D Reconstruction and Visual SLAM of Indoor Scenes for Augmented Reality Application"
+  authors: ["Y. J. Yeh", "H. Y. Lin"]
+  venue: "The 14th IEEE International Conference on Control & Automation (ICCA 2018), Anchorage, Alaska, USA, June. 12-15, 2018."
+  year: 2018
+- id: conference-2018-overtaking-vehicle-detection-techniques-based-on
+  kind: conference
+  title: "Overtaking Vehicle Detection Techniques Based on Optical Flow and Convolutional Neural Network"
+  authors: ["L. T. Wu", "H. Y. Lin"]
+  venue: "The 4th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2018), Funchal, Madeira, Portugal, Mar. 16-18, 2018."
+  year: 2018
+- id: conference-2017-sparse-edge-visual-odometry-using-an
+  kind: conference
+  title: "Sparse Edge Visual Odometry using an RGB-D Camera"
+  authors: ["J. L. Syu", "H. Y. Lin"]
+  venue: "2017 Asian Control Conference (ASCC 2017), pp. 964-969, Gold Coast, Australia, Dec 17-20, 2017."
+  year: 2017
+- id: conference-2017-simultaneous-localization-and-mapping-with-neuro
+  kind: conference
+  title: "Simultaneous Localization and Mapping with Neuro-Fuzzy Assisted Extended Kalman Filtering"
+  authors: ["C. H. Do", "H. Y. Lin"]
+  venue: "2017 IEEE/SICE International Symposium on System Integration (SII 2017), Taipei, Taiwan, Dec 11-14, 2017."
+  year: 2017
+- id: conference-2017-differential-evolution-for-optimizing-motion-planning
+  kind: conference
+  title: "Differential Evolution for Optimizing Motion Planning of Mobile Robot"
+  authors: ["C. H. Do", "H. Y. Lin"]
+  venue: "2017 IEEE/SICE International Symposium on System Integration (SII 2017), Taipei, Taiwan, Dec 11-14, 2017."
+  year: 2017
+- id: conference-2017-traffic-sign-detection-and-recognition-using
+  kind: conference
+  title: "Traffic Sign Detection and Recognition using Image Features and Convolutional Neural Network"
+  authors: ["S. C. Huang", "C. Y. Li", "H. Y. Lin", "W. L. Tai"]
+  venue: "2017 CACS International Automatic Control Conference (CACS 2017), Kunting, Taiwan, Nov. 12-15, 2017."
+  year: 2017
+- id: conference-2017-stereo-with-coplanar-sensor-rotation
+  kind: conference
+  title: "Stereo with Coplanar Sensor Rotation"
+  authors: ["H. Y. Lin", "C. L. Tsai"]
+  venue: "2017 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2017), Banff, Canada, Oct 5-8, 2017."
+  year: 2017
+- id: conference-2017-accurate-rgb-d-camera-based-on
+  kind: conference
+  title: "Accurate RGB-D Camera Based on Structured Light Techniques"
+  authors: ["V. L. Tran", "H. Y. Lin"]
+  venue: "IEEE International Conference on Systems Science and Engineering (ICSSE 2017), Ho Chi Minh City, Vietnam, Jul 21-23, 2017."
+  year: 2017
+- id: conference-2017-an-in-car-camera-system-for
+  kind: conference
+  title: "An In-Car Camera System for Traffic Sign Detection and Recognition"
+  authors: ["S. C. Huang", "H. Y. Lin", "C. C. Chang"]
+  venue: "Joint 17th World Congress of International Fuzzy Systems Association and 9th International Conference on Soft Computing and Intelligent Systems (IFSA-SCIS 2017), Otsu, Japan, June 27-30, 2017."
+  year: 2017
+- id: conference-2017-a-vision-system-for-traffic-sign
+  kind: conference
+  title: "A Vision System for Traffic Sign Detection and Recognition"
+  authors: ["J. H. Shi", "H. Y. Lin"]
+  venue: "2017 IEEE International Symposium on Industrial Electronics (ISIE 2017), Edinburgh, Scotland, UK, June 19-21, 2017."
+  year: 2017
+- id: conference-2017-road-surface-detection-and-recognition-for
+  kind: conference
+  title: "Road Surface Detection and Recognition for Route Recommendation"
+  authors: ["J. M. Dai", "T. A. Liu", "H. Y. Lin"]
+  venue: "IEEE 2017 Intelligent Vehicles Symposium (IV 2017), Redondo Beach, USA, June 11-14, 2017."
+  year: 2017
+- id: conference-2017-model-based-3d-pose-estimation-for
+  kind: conference
+  title: "Model-Based 3D Pose Estimation for Pick-and-Place Application"
+  authors: ["S. C. Liang", "H. Y. Lin", "C. C. Chang"]
+  venue: "IAPR International Conference on Machine Vision Applications (MVA 2017), Nagoya, Japan, May 8-12, 2017."
+  year: 2017
+- id: conference-2016-a-driving-assistance-system-with-vision
+  kind: conference
+  title: "A Driving Assistance System with Vision Based Vehicle Detection Techniques"
+  authors: ["J. M. Dai", "L. T. Wu", "H. Y. Lin", "W. L. Tai"]
+  venue: "2016 APSIPA Annual Summit and Conference (APSIPA ASC 2016), Jeju, Korea, Dec 13-16, 2016."
+  year: 2016
+- id: conference-2016-a-3d-recognition-system-with-local
+  kind: conference
+  title: "A 3D Recognition System with Local-Global Collaboration"
+  authors: ["K. S. Cheng", "H. Y. Lin", "V. L. Tran"]
+  venue: "3D Modelling and Applications Workshop (3DWA 2016, in conjunction with ACCV 2016), Taipei, Taiwan, Nov. 20-24, 2016."
+  year: 2016
+- id: conference-2016-3-d-model-reconstruction-from-c
+  kind: conference
+  title: "3-D Model Reconstruction from C-arm Images"
+  authors: ["Y. R. Chen", "H. Y. Lin", "M. L. Wang"]
+  venue: "2016 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2016), Budapest, Hungary, Oct 9-12, 2016."
+  year: 2016
+- id: conference-2016-path-planning-and-obstacle-avoidance-for
+  kind: conference
+  title: "Path Planning and Obstacle Avoidance for Vision Guided Quadrotor UAV Navigation"
+  authors: ["X. Z. Peng", "H. Y. Lin", "J. M. Dai"]
+  venue: "The 12th IEEE International Conference on Control & Automation (ICCA 2016), pp. 984-989, Kathmandu, Nepal, June 1-3, 2016."
+  year: 2016
+- id: conference-2016-optical-character-recognition-with-fast-training
+  kind: conference
+  title: "Optical Character Recognition with Fast Training Neural Network"
+  authors: ["H. Y. Lin", "C. Y. Hsu"]
+  venue: "2016 IEEE International Conference on Industrial Technology (ICIT 2016), pp. 1458-1461, Taipei, Taiwan, March 14-17, 2016."
+  year: 2016
+- id: conference-2016-intelligent-speed-bump-system-with-dynamic
+  kind: conference
+  title: "Intelligent Speed Bump System With Dynamic License Plate Recognition"
+  authors: ["C. Y. Ho", "H. Y. Lin", "L. T. Wu"]
+  venue: "2016 IEEE International Conference on Industrial Technology (ICIT 2016), pp. 1669-1674, Taipei, Taiwan, March 14-17, 2016."
+  year: 2016
+- id: conference-2016-visual-navigation-with-street-view-image
+  kind: conference
+  title: "Visual Navigation with Street View Image Matching"
+  authors: ["C. H. Hsu", "H. Y. Lin"]
+  venue: "11th International Conference on Computer Vision Theory and Applications (VISAPP 2016), pp. 583-589, Rome, Italy, Feb. 27-29, 2016."
+  year: 2016
+- id: conference-2015-stereo-matching-techniques-for-high-dynamic
+  kind: conference
+  title: "Stereo Matching Techniques for High Dynamic Range Image Pairs"
+  authors: ["H. Y. Lin", "C. C. Kao"]
+  venue: "The 7th Pacific Rim Symposium on Image and Video Technology (PSIVT 2015), Auckland, New Zealand, Nov. 23-27, 2015."
+  year: 2015
+- id: conference-2015-color-reprint-for-hypochromatopsia-correction
+  kind: conference
+  title: "Color Reprint for Hypochromatopsia Correction"
+  authors: ["L. Q. Chen", "H. Y. Lin", "M. L. Wang"]
+  venue: "The 3rd IAPR Asian Conference on Pattern Recognition (ACPR 2015), Kuala Lumpur, Malaysia, Nov. 3-6, 2015."
+  year: 2015
+- id: conference-2015-stereo-matching-with-bit-plane-slicing
+  kind: conference
+  title: "Stereo Matching with Bit-Plane Slicing and Disparity Fusion"
+  authors: ["K. S. Cheng", "H. Y. Lin"]
+  venue: "2015 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2015), pp. 341-346, Hong Kong, Oct. 9-12, 2015."
+  year: 2015
+- id: conference-2015-a-technique-for-deriving-the-camera
+  kind: conference
+  title: "A Technique for Deriving the Camera Response Function Using Image Blur"
+  authors: ["J. W. Huang", "S. C. Liang", "H. Y. Lin"]
+  venue: "IEEE International Conference on Consumer Electronics - Taiwan (ICCE-TW 2015), pp. 338-339, Taipei, Taiwan, June 6-8, 2015."
+  year: 2015
+- id: conference-2015-automatic-target-recognition-by-infrared-and
+  kind: conference
+  title: "Automatic Target Recognition by Infrared and Visible Image Matching"
+  authors: ["K. S. Cheng", "H. Y. Lin"]
+  venue: "IAPR International Conference on Machine Vision Applications (MVA 2015), pp. 312-315, Tokyo, Japan, May 18-22, 2015."
+  year: 2015
+- id: conference-2015-intelligent-autofocus-with-adaptive-depth-of
+  kind: conference
+  title: "Intelligent Autofocus with Adaptive Depth of Field"
+  authors: ["P. C. Kang", "H. Y. Lin"]
+  venue: "IAPR International Conference on Machine Vision Applications (MVA 2015), pp. 463-466, Tokyo, Japan, May 18-22, 2015."
+  year: 2015
+- id: conference-2015-performance-evaluation-of-bit-plane-slicing
+  kind: conference
+  title: "Performance Evaluation of Bit-Plane Slicing Based Stereo Matching Techniques"
+  authors: ["C. C. Kao", "H. Y. Lin"]
+  venue: "10th International Conference on Computer Vision Theory and Applications (VISAPP 2015), pp. 365-370, Berlin, Germany, Mar. 11-14, 2015."
+  year: 2015
+- id: conference-2014-a-dimension-measurement-technique-based-on
+  kind: conference
+  title: "A Dimension Measurement Technique Based on Camera Forward Motion"
+  authors: ["Y. M. Liao", "Y. Y. Tsou", "H. Y. Lin"]
+  venue: "2014 CACS International Automatic Control Conference (CACS 2014), pp. 70-75, Kaohsiung, Taiwan, Nov. 26-28, 2014."
+  year: 2014
+- id: conference-2014-extended-dynamic-range-imaging-a-spatial
+  kind: conference
+  title: "Extended Dynamic Range Imaging: A Spatial Down-Sampling Approach"
+  authors: ["H. Y. Lin", "J. W. Huang"]
+  venue: "2014 IEEE International Conference on Systems, Man, and Cybernetics (SMC2014), pp. 1786-1791, San Diego, USA, Oct. 5-8, 2014."
+  year: 2014
+- id: conference-2014-a-vision-assisted-vehicle-navigation-technique
+  kind: conference
+  title: "A Vision Assisted Vehicle Navigation Technique Based on Topological Map Construction and Scene Recognition"
+  authors: ["C. W. Yao", "K. S. Cheng", "H. Y. Lin"]
+  venue: "2nd Workshop on Vehicle Retrieval in Surveillance (VRS 2014, in conjunction with AVSS 2014), pp. 399-404, Seoul, Korea, Aug. 26-29, 2014."
+  year: 2014
+- id: conference-2014-a-development-of-coded-infrared-led
+  kind: conference
+  title: "A Development of Coded Infrared LED Pattern Technology for Real-time Instrument Localization"
+  authors: ["P. Y. Lee", "S. F. Yang", "M. H. Hu", "H. Y. Lin", "M. L. Wang"]
+  venue: "14th Annual Meeting of Computer Assisted Orthopaedic Surgery (CAOS 2014), Milan, Italy, June 18-21, 2014."
+  year: 2014
+- id: conference-2014-localization-and-tracking-of-a-3
+  kind: conference
+  title: "Localization and Tracking of a 3-D Object Based on Multi-View Image Acquisition"
+  authors: ["Y. C. Chuang", "H. Y. Lin"]
+  venue: "2014 IEEE International Symposium on Industrial Electronics (ISIE 2014), pp. 1215-1220, Istanbul, Turkey, June 1-4, 2014."
+  year: 2014
+- id: conference-2014-3d-instrument-localization-and-tracking-with
+  kind: conference
+  title: "3D Instrument Localization and Tracking with the Integration of Image-Based and Electromagnetic Techniques"
+  authors: ["S. F. Yang", "H. Y. Lin", "M. L. Wang"]
+  venue: "2014 IEEE International Symposium on Industrial Electronics (ISIE 2014), pp. 1150-1155, Istanbul, Turkey, June 1-4, 2014."
+  year: 2014
+- id: conference-2013-human-computer-interaction-using-face-and
+  kind: conference
+  title: "Human Computer Interaction Using Face and Gesture Recognition"
+  authors: ["Y. J. Tu", "C. C. Kao", "H. Y. Lin"]
+  venue: "APSIPA Annual Summit and Conference 2013, Kaohsiung, Taiwan, Oct. 29-Nov. 1, 2013."
+  year: 2013
+- id: conference-2013-an-enhancement-technique-for-hypochromatopsia-assisted
+  kind: conference
+  title: "An Enhancement Technique for Hypochromatopsia Assisted Vision"
+  authors: ["H. Y. Lin", "L. Q. Chen", "M. L. Wang"]
+  venue: "2013 IEEE International Symposium on Consumer Electronics (ISCE 2013), pp. 225-226, Hsinchu, Taiwan, June 3-6, 2013."
+  year: 2013
+- id: conference-2013-hybrid-optical-and-electromagnetic-method-for
+  kind: conference
+  title: "Hybrid Optical and Electromagnetic Method for Medical Instrument Tracking Application"
+  authors: ["M. L. Wang", "A. Vemuri", "Y. Ho", "S. F. Yang", "H. Y. Lin"]
+  venue: "2013 IEEE International Symposium on Consumer Electronics (ISCE 2013), pp. 231-232, Hsinchu, Taiwan, June 3-6, 2013."
+  year: 2013
+- id: conference-2013-development-of-a-vision-system-and
+  kind: conference
+  title: "Development of a Vision System and a Strategy Simulation for Middle Size Soccer Robot"
+  authors: ["M. L. Wang", "J. R", "Wu", "L. W. Kao", "H. Y. Lin"]
+  venue: "2013 International Conference on Advanced Robotics and Intelligent Systems (ARIS 2013), pp. 54-58, Tainan, Taiwan, May 31-June 2, 2013."
+  year: 2013
+- id: conference-2013-detecting-structured-image-region-using-local
+  kind: conference
+  title: "Detecting Structured Image Region Using Local Features and Clustering Analysis"
+  authors: ["H. Y. Lin", "C. Y. Hsu", "Y. Y. Chiang"]
+  venue: "IAPR International Conference on Machine Vision Applications (MVA 2013), pp. 53-56, Kyoto, Japan, May 20-23, 2013."
+  year: 2013
+- id: conference-2013-scene-change-detection-and-topological-map
+  kind: conference
+  title: "Scene Change Detection and Topological Map Construction Using Omnidirectional Image Sequences"
+  authors: ["H. Y. Lin", "Y. H. Lin", "J. W. Yao"]
+  venue: "IAPR International Conference on Machine Vision Applications (MVA 2013), pp. 57-60, Kyoto, Japan, May 20-23, 2013."
+  year: 2013
+- id: conference-2013-an-image-quality-assessment-technique-using
+  kind: conference
+  title: "An Image Quality Assessment Technique Using Defocused Blur As Evaluation Metric"
+  authors: ["H. Y. Lin", "X. H. Chou"]
+  venue: "8th International Conference on Computer Vision Theory and Applications (VISAPP 2013), pp. 101-104, Barcelona, Spain, Feb. 21-24, 2013."
+  year: 2013
+- id: conference-2013-combining-depth-information-for-image-retargeting
+  kind: conference
+  title: "Combining Depth Information for Image Retargeting"
+  authors: ["H. Y. Lin", "C. C. Chang", "J. Y. Huang"]
+  venue: "8th International Conference on Computer Vision Theory and Applications (VISAPP 2013), pp. 172-179, Barcelona, Spain, Feb. 21-24, 2013."
+  year: 2013
+- id: conference-2012-hierarchical-stereo-matching-based-on-image
+  kind: conference
+  title: "Hierarchical Stereo Matching Based on Image Bit-Plane Slicing"
+  authors: ["H. Y. Lin", "P. Z. Lin"]
+  venue: "Workshop on Intelligent Mobile Vision, (in conjunction with ACCV 2012), Daejeon, Korea, Nov. 2012."
+  year: 2012
+- id: conference-2012-lane-departure-and-front-collision-warning
+  kind: conference
+  title: "Lane Departure and Front Collision Warning Using a Single Camera"
+  authors: ["H. Y. Lin", "L. Q. Chen", "Y. H. Lin", "M. S. Yu"]
+  venue: "2012 IEEE International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS 2012), Taipei, Taiwan, Nov. 2012."
+  year: 2012
+- id: conference-2012-3d-model-reconstruction-based-on-multiple
+  kind: conference
+  title: "3D Model Reconstruction Based on Multiple View Image Capture"
+  authors: ["P. H. Lee", "J. W. Huang", "H. Y. Lin"]
+  venue: "2012 IEEE International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS 2012), Taipei, Taiwan, Nov. 2012."
+  year: 2012
+- id: conference-2012-innovative-3d-augmented-reality-techniques-for
+  kind: conference
+  title: "Innovative 3D Augmented Reality Techniques for Spinal Surgery Applications"
+  authors:
+    ["M. L. Wang", "J. R. Wu", "K. C. Liu", "P. Y. Lee", "Y. Y. Chiang", "H. Y. Lin"]
+  venue: "2012 IEEE International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS 2012), Taipei, Taiwan, Nov. 2012."
+  year: 2012
+- id: conference-2012-stereo-matching-on-low-intensity-quantization
+  kind: conference
+  title: "Stereo Matching on Low Intensity Quantization Images"
+  authors: ["H. Y. Lin", "X. H. Chou"]
+  venue: "2012 International Conference on Pattern Recognition (ICPR 2012), Tsukuba, Japan, Nov. 2012."
+  year: 2012
+- id: conference-2012-geometric-constraints-for-robot-navigation-using
+  kind: conference
+  title: "Geometric Constraints for Robot Navigation using Omnidirectional Camera"
+  authors: ["M. L. Wang", "H. S. Wu", "C. H. He", "W. T. Huang", "H. Y. Lin"]
+  venue: "2012 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2012), Seoul, Korea, Oct. 2012."
+  year: 2012
+- id: conference-2012-photo-consistent-3d-model-deformation-for
+  kind: conference
+  title: "Photo-Consistent 3D Model Deformation for Novel View Image Synthesis"
+  authors: ["M. H. Chia", "C. H. He", "H. Y. Lin"]
+  venue: "2012 International Conference on Information Security and Intelligent Control (ISIC 2012), Yunlin, Taiwan, pp. 272-275, Aug. 2012."
+  year: 2012
+- id: conference-2012-mobile-robot-localization-using-ceiling-landmarks
+  kind: conference
+  title: "Mobile Robot Localization using Ceiling Landmarks and Images Captured from an RGB-D Camera"
+  authors: ["W. T. Huang", "C. L. Tsai", "H. Y. Lin"]
+  venue: "2012 IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM 2012), Kaohsiung, Taiwan, pp. 855-860, July 2012."
+  year: 2012
+- id: conference-2012-a-multi-stage-processing-technique-for
+  kind: conference
+  title: "A Multi-Stage Processing Technique for Character Recognition"
+  authors: ["N. C. Huang", "H. Y. Lin"]
+  venue: "2012 IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM 2012), Kaohsiung, Taiwan, pp. 1081-1085, July 2012."
+  year: 2012
+- id: conference-2012-cooperative-resizing-technique-for-stereo-image
+  kind: conference
+  title: "Cooperative Resizing Technique for Stereo Image Pairs"
+  authors: ["H. Y. Lin", "C. C. Chang", "C. H. Hsieh"]
+  venue: "Proceedings of 2012 International Conference on Software and Computer Applications (ICSCA 2012), pp. 96-100, Singapore, June 2012."
+  year: 2012
+- id: conference-2011-a-self-localization-and-path-planning
+  kind: conference
+  title: "A Self-Localization and Path Planning Technique for Mobile Robot Navigation"
+  authors: ["J. H. Zhou", "H. Y. Lin"]
+  venue: "2011 World Congress on Intelligent Control and Automation (WCICA 2011), Taipei, Taiwan, June 21-25, 2011."
+  year: 2011
+- id: conference-2010-augmented-reality-with-human-body-interaction
+  kind: conference
+  title: "Augmented Reality with Human Body Interaction Based on Monocular 3D Pose Estimation"
+  authors: ["H. Y. Lin", "T. W. Chen"]
+  venue: "12th International Conference on Advanced Concepts for Intelligent Vision Systems (ACIVS 2010), Sydney, Australia, December 13-16."
+  year: 2010
+- id: conference-2010-a-hull-census-transform-for-scene
+  kind: conference
+  title: "A Hull Census Transform for Scene Change Detection and Recognition Towards Topological Map Building"
+  authors: ["M. L. Wang", "H. Y. Lin"]
+  venue: "Proceedings of the 2010 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2010), pp. 548-553, Taipei, Taiwan, Oct. 18-22, 2010."
+  year: 2010
+- id: conference-2010-free-viewpoint-image-synthesis-based-on
+  kind: conference
+  title: "Free-Viewpoint Image Synthesis Based on Non-Uniformly Resampled 3D Representation"
+  authors: ["H. Y. Lin", "Y. H. Xiao"]
+  venue: "Proceedings of the IEEE International Conference on Image Processing (ICIP 2010), pp. 2745-2748, Hong Kong, Sep. 26-29, 2010."
+  year: 2010
+- id: conference-2010-a-visual-surveillance-system-for-mobile
+  kind: conference
+  title: "A Visual Surveillance System for Mobile Robot using Omnidirectional and PTZ Cameras"
+  authors: ["M. S. Yu", "H. Wu", "H. Y. Lin"]
+  venue: "The SICE Annual Conference 2010, (SICE 2010), pp. 37-42, Taipei, Taiwan, Aug. 18-21, 2010."
+  year: 2010
+- id: conference-2010-3-d-scene-representation-with-layered
+  kind: conference
+  title: "3-D Scene Representation with Layered Non-Uniform Global Sampling"
+  authors: ["H. Y. Lin", "Y. H. Xiao"]
+  venue: "Proceedings of the First International Workshop on Three Dimensional Information Extraction for Video Analysis and Mining, (in conjunction with CVPR 2010), San Francisco, USA, June 13-18, 2010."
+  year: 2010
+- id: conference-2009-high-dynamic-range-imaging-for-stereoscopic
+  kind: conference
+  title: "High Dynamic Range Imaging for Stereoscopic Scene Representation"
+  authors: ["H. Y. Lin", "W. Z. Chang"]
+  venue: "2009 IEEE International Conference on Image Processing (ICIP 2009), pp. 4305-4308, Cairo, Egypt, Nov. 2009."
+  year: 2009
+- id: conference-2009-object-recognition-from-omnidirectional-visual-sensing
+  kind: conference
+  title: "Object Recognition from Omnidirectional Visual Sensing for Mobile Robot Applications"
+  authors: ["M. L. Wang", "H. Y. Lin"]
+  venue: "2009 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2009), pp. 2010-2015, San Antonio, Texas, USA, Oct. 2009."
+  year: 2009
+- id: conference-2009-mobile-robot-localization-and-path-planning
+  kind: conference
+  title: "Mobile Robot Localization and Path Planning Using an Omnidirectional Camera and Infrared Sensors"
+  authors: ["C. H. Hsieh", "M. L. Wang", "L. W. Kao", "H. Y. Lin"]
+  venue: "2009 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2009), pp. 2016-2021, San Antonio, Texas, USA, Oct. 2009."
+  year: 2009
+- id: conference-2009-generalized-stereo-for-hybrid-omnidirectional-and
+  kind: conference
+  title: "Generalized Stereo for Hybrid Omnidirectional and Perspective Imaging"
+  authors: ["H. Y. Lin", "M. L. Wang"]
+  venue: "Workshop on Omnidirectional Vision, Camera Networks and Non-Classical Cameras (OMNIVIS 2009, in conjunction with ICCV 2009), pp. 2220-2227, Kyoto, Japan, Sep. 2009."
+  year: 2009
+- id: conference-2009-human-pose-estimation-from-monocular-image
+  kind: conference
+  title: "Human Pose Estimation from Monocular Image Captures"
+  authors: ["H. Y. Lin", "T. W. Chen", "C. C. Chen", "C. H. Hsieh", "W. N. Lie"]
+  venue: "Proceedings of the 2009 IEEE International Conference on Multimedia & Expo (ICME 2009), pp. 994-997, New York City, New York, USA, June, 2009."
+  year: 2009
+- id: conference-2009-image-based-techniques-for-shredded-document
+  kind: conference
+  title: "Image-Based Techniques for Shredded Document Reconstruction"
+  authors: ["H. Y. Lin", "W. C. Fan-Chiang"]
+  venue: "Third Pacific Rim Symposium on Image and Video Technology (PSIVT 2009), Tokyo, Japan, January 13-16, 2009."
+  year: 2009
+- id: conference-2008-3d-reconstruction-by-combining-shape-from
+  kind: conference
+  title: "3D Reconstruction by Combining Shape from Silhouette with Stereo"
+  authors: ["H. Y. Lin", "J. R. Wu"]
+  venue: "Proceedings of the 19th International Conference on Pattern Recognition (ICPR 2008), Tampa, Florida, USA, Dec. 2008."
+  year: 2008
+- id: conference-2008-depth-recovery-using-defocus-blur-at
+  kind: conference
+  title: "Depth Recovery Using Defocus Blur at Infinity"
+  authors: ["H. Y. Lin", "K. D. Gu"]
+  venue: "Proceedings of the 19th International Conference on Pattern Recognition (ICPR 2008), Tampa, Florida, USA, Dec. 2008."
+  year: 2008
+- id: conference-2008-a-framework-of-view-dependent-planar
+  kind: conference
+  title: "A Framework of View-Dependent Planar Scene Active Camouflage"
+  authors: ["H. Y. Lin", "W. N. Lie", "M. L. Wang"]
+  venue: "Proceedings of the Fifth Canadian Conference on Computer and Robot Vision (CRV 2008), pp. 319-325, Windsor, Ontario, Canada, May 2008."
+  year: 2008
+- id: conference-2007-photo-realistic-depth-of-field-effects
+  kind: conference
+  title: "Photo-Realistic Depth-of-Field Effects Synthesis Based on Real Camera Parameters"
+  authors: ["H. Y. Lin", "K. D. Gu"]
+  venue: "Third International Symposium on Visual Computing (ISVC 2007), Lake Tahoe, NV, USA, November 26-28, 2007."
+  year: 2007
+- id: conference-2007-3d-surface-reconstruction-with-an-image
+  kind: conference
+  title: "3D Surface Reconstruction with an Image-Based Slicing Technique"
+  authors: ["M. L. Wang", "S. C. Liang", "H. Y. Lin"]
+  venue: "Proceedings of the 33rd Annual Conference of the IEEE Industrial Electronics Society (IECON 2007), pp. 2465-2469, Taipei, Taiwan, Nov. 2007."
+  year: 2007
+- id: conference-2007-3d-shape-recovery-with-registration-assisted
+  kind: conference
+  title: "3D Shape Recovery with Registration Assisted Stereo Matching"
+  authors: ["H. Y. Lin", "S. C. Liang", "J. R. Wu"]
+  venue: "Third Iberian Conference on Pattern Recognition and Image Analysis (IbPRIA 2007), Girona, Spain, June 6-8, 2007."
+  year: 2007
+- id: conference-2007-a-street-scene-surveillance-system-for
+  kind: conference
+  title: "A Street Scene Surveillance System for Moving Object Detection, Tracking and Classification"
+  authors: ["H. Y. Lin", "J. Y. Wei"]
+  venue: "Proceedings of the IEEE 2007 Intelligent Vehicles Symposium (IV 2007), pp. 1077-1082, Istanbul, Turkey, June 2007."
+  year: 2007
+- id: conference-2006-photo-consistent-motion-blur-modeling-for
+  kind: conference
+  title: "Photo-Consistent Motion Blur Modeling for Realistic Image Synthesis"
+  authors: ["H. Y. Lin", "C. H. Chang"]
+  venue: "First Pacific-Rim Symposium on Image and Video Technology (PSIVT 2006), Hsinchu, Taiwan, December 10-13, 2006."
+  year: 2006
+- id: conference-2006-a-3d-model-acquisition-system-based
+  kind: conference
+  title: "A 3D Model Acquisition System Based on a Sequence of Projected Level Curves"
+  authors: ["H. Y. Lin", "M. L. Wang", "P. H. Yu"]
+  venue: "8th International Conference on Advanced Concepts for Intelligent Vision Systems (ACIVS 2006), Antwerp, Belgium, September 18-21, 2006."
+  year: 2006
+- id: conference-2006-depth-recovery-from-motion-and-defocus
+  kind: conference
+  title: "Depth Recovery from Motion and Defocus Blur"
+  authors: ["H. Y. Lin", "C. H. Chang"]
+  venue: "Third International Conference on Image Analysis and Recognition (ICIAR 2006), Póvoa de Varzim, Portugal, September 18-20, 2006."
+  year: 2006
+- id: conference-2006-depth-recovery-from-motion-blurred-images
+  kind: conference
+  title: "Depth Recovery from Motion Blurred Images"
+  authors: ["H. Y. Lin", "C. H. Chang"]
+  venue: "Proceedings of the 18th International Conference on Pattern Recognition (ICPR 2006), pp. 135-138, Hong Kong, Aug. 2006."
+  year: 2006
+- id: conference-2006-3d-model-acquisition-based-on-projections
+  kind: conference
+  title: "3D Model Acquisition Based on Projections of Level Curves"
+  authors: ["H. Y. Lin", "C. Y. Ho"]
+  venue: "Proceedings of the 18th International Conference on Pattern Recognition (ICPR 2006), pp. 853-856, Hong Kong, Aug. 2006."
+  year: 2006
+- id: conference-2006-an-intelligent-surveillance-system-based-on
+  kind: conference
+  title: "An Intelligent Surveillance System Based on an Omnidirectional Vision Sensor"
+  authors: ["M. L. Wang", "C. C. Huang", "H. Y. Lin"]
+  venue: "Proceedings of the IEEE International Conference on Cybernetics & Intelligent Systems (CIS-RAM 2006), pp. 245-250, Bangkok, Thailand, June 2006."
+  year: 2006
+- id: conference-2005-a-visual-positioning-system-for-vehicle
+  kind: conference
+  title: "A Visual Positioning System for Vehicle Navigation"
+  authors: ["H. Y. Lin", "J. H. Lin", "M. L. Wang"]
+  venue: "Proceedings of the 8th International IEEE Conference on Intelligent Transportation Systems (ITSC 2005), pp. 73-78, Vienna, Austria, Sep. 2005."
+  year: 2005
+- id: conference-2005-automatic-speed-measurements-of-spherical-objects
+  kind: conference
+  title: "Automatic Speed Measurements of Spherical Objects Using an Off-the-Shelf Digital Camera"
+  authors: ["H. Y. Lin", "C. H. Chang"]
+  venue: "Proceedings of the IEEE International Conference on Mechatronics (ICM 2005), pp. 66-71, Taipei, Taiwan, July 2005."
+  year: 2005
+- id: conference-2005-vehicle-speed-estimation-from-single-still
+  kind: conference
+  title: "Vehicle Speed Estimation from Single Still Images Based on Motion Blur Analysis"
+  authors: ["H. Y. Lin", "K. J. Li"]
+  venue: "Proceedings of the Ninth IAPR Conference on Machine Vision Applications (MVA 2005), pp. 128-131, Tokyo, Japan, May 2005."
+  year: 2005
+- id: conference-2005-architectural-reconstruction-from-single-or-multiple
+  kind: conference
+  title: "Architectural Reconstruction from Single or Multiple Uncalibrated Images"
+  authors: ["H. Y. Lin", "S. L. Chen", "J. H. Lin"]
+  venue: "Proceedings of the Ninth IAPR Conference on Machine Vision Applications (MVA 2005), pp. 241-244, Tokyo, Japan, May 2005."
+  year: 2005
+- id: conference-2005-vehicle-speed-detection-and-identification-from
+  kind: conference
+  title: "Vehicle Speed Detection and Identification from a Single Motion Blurred Image"
+  authors: ["H. Y. Lin"]
+  venue: "Proceedings of the Seventh IEEE Workshop on Applications of Computer Vision (WACV 2005), pp. 461-467, Breckenridge, Colorado, USA, Jan. 2005."
+  year: 2005
+- id: conference-2004-motion-blur-removal-and-its-application
+  kind: conference
+  title: "Motion Blur Removal and its Application to Vehicle Speed Detection"
+  authors: ["H. Y. Lin", "K. J. Li"]
+  venue: "Proceedings of the IEEE International Conference on Image Processing (ICIP 2004), pp. 3407-3410, Singapore, Oct. 2004."
+  year: 2004
+- id: conference-2003-multiple-base-angle-rotational-stereo-for
+  kind: conference
+  title: "Multiple base-angle rotational stereo for accurate 3D model reconstruction"
+  authors: ["H. Y. Lin", "M. Subbarao"]
+  venue: "Proceedings of the 3rd International Symposium on Image and Signal Processing and Analysis (ISPA 2003), Vol. 2, pp. 931-935, Rome, Italy, Sep. 2003."
+  year: 2003
+- id: conference-2002-complete-3d-model-reconstruction-from-multiple
+  kind: conference
+  title: "Complete 3D Model Reconstruction from Multiple Views"
+  authors: ["H. Y. Lin", "M. Subbarao"]
+  venue: "Machine Vision and Three-Dimensional Imaging Systems for Inspection and Metrology II, Proceedings of SPIE, Vol. 4567, Boston, MA, USA, Feb. 2002."
+  year: 2002
+- id: conference-2001-a-vision-system-for-fast-3d
+  kind: conference
+  title: "A Vision System for Fast 3D Model Reconstruction"
+  authors: ["H. Y. Lin", "M. Subbarao"]
+  venue: "Proceedings of the IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR 2001), Vol. 2, pp. 663-668, Kauai, Hawaii, USA, Dec. 2001."
+  year: 2001
+- id: conference-2001-three-dimensional-model-acquisition-using-rotational
+  kind: conference
+  title: "Three-Dimensional Model Acquisition using Rotational Stereo and Image Focus Analysis"
+  authors: ["H. Y. Lin", "M. Subbarao"]
+  venue: "Machine Vision and Three-Dimensional Imaging Systems for Inspection and Metrology, Proceedings of SPIE, Vol. 4189, pp. 201-210, Boston, MA, USA, Feb. 2001."
+  year: 2001
+- id: conference-2000-a-digital-vision-system-for-three
+  kind: conference
+  title: "A Digital Vision System for Three-dimensional Model Acquisition"
+  authors: ["T. Yuan", "H. Y. Lin", "X. Qin", "M. Subbarao"]
+  venue: "Vision Geometry IX, Proceedings of SPIE, Vol. 4117, pp. 70-80, San Diego, CA, USA, July 2000."
+  year: 2000
+- id: book-nd-a-benchmark-database-for-multi-license
+  kind: book
+  title: "A Benchmark Database For Multi-license Plate Tracking"
+  authors: ["X. H. Wu", "G. S. Hsu", "H. Y. Lin"]
+  venue: "In: García Márquez, F.P., Hameed, A.A., Jamil, A. (eds) Pattern Recognition and Artificial Intelligence. Lecture Notes in Networks and Systems, vol 1393. Springer, Cham."
+- id: book-2024-depth-measurement-with-a-rotating-camera
+  kind: book
+  title: "Depth measurement with a rotating camera system for robotic applications"
+  authors: ["H. Y. Lin", "Y. Y. Tsou"]
+  venue: "in Scanning Technologies for Autonomous Systems, J. C. Rodrıguez-Quinonez, W.Flores-Fuentes, M. J. Castro-Toscano, and O. Sergiyenko, Eds. Cham: Springer Nature Switzerland, 2024, pp. 197–217"
+  year: 2024
+- id: book-2024-a-technique-for-authentic-fatigue-driving
+  kind: book
+  title: "A Technique for Authentic Fatigue Driving Detection Using Nighttime Infrared Images"
+  authors: ["H. Y. Lin", "K. C. Tu"]
+  venue: "Smart Cities, Green Technologies, and Intelligent Transport Systems. SMARTGREENS VEHITS, Klein, C., Jarke, M., Ploeg, J., Berns, K., Vinel, A., Gusikhin, O. (eds), Communications in Computer and Information Science, Vol. 1989. pp. 123-145, Springer, 2024."
+  year: 2024
+- id: book-2022-a-new-traffic-sign-detection-technique
+  kind: book
+  title: "A New Traffic Sign Detection Technique Using Two-Stage Convolutional Neural Networks"
+  authors: ["H. Y. Lin", "Y. C. Chiu"]
+  venue: "Smart Cities, Green Technologies, and Intelligent Transport Systems, Klein, C., Jarke, M., Helfert, M., Berns, K., Gusikhin, O. (Eds.) Berlin, Germany: Springer, 2022, pp. 216–231."
+  year: 2022
+- id: book-2022-zooming-assisted-stereo-matching
+  kind: book
+  title: "Zooming assisted stereo matching"
+  authors: ["H. Y. Lin", "Y. T. Chen"]
+  venue: "in Optoelectronic Devices in Robotic Systems, O. Sergiyenko (Eds.) Berlin, Germany: Springer, 2022."
+  year: 2022
+- id: book-2021-a-two-stage-approach-for-traffic
+  kind: book
+  title: "A Two-Stage Approach for Traffic Light Detection with Arrow Signal Recognition using Convolutional Neural Networks"
+  authors: ["T. W. Yeh", "H. Y. Lin", "M. Y. Tsai"]
+  venue: "Smart Cities, Green Technologies, and Intelligent Transport Systems, C. Klein, M. Helfert, K. Berns, O. Gusikhin (Eds.) Berlin, Germany: Springer, 2021, pp. 149–164."
+  year: 2021
+- id: book-2019-real-time-overtaking-vehicle-detection-based
+  kind: book
+  title: "Real-Time Overtaking Vehicle Detection Based on Optical Flow and Convolutional Neural Network"
+  authors: ["L. T. Wu", "V. L. Tran", "H. Y. Lin"]
+  venue: "Smart Cities, Green Technologies and Intelligent Transport Systems, Donnellan, B., Klein, C., Helfert, M., Gusikhin, O. (Eds.), Springer, pp. 227-243, 2019."
+  year: 2019
+- id: book-2014-a-video-retargeting-technique-for-rgb
+  kind: book
+  title: "A Video Retargeting Technique for RGB-D Camera"
+  authors: ["H. Y. Lin", "C. C. Chang", "J. Y. Huang"]
+  venue: "Chapter 8, Computer Vision, Imaging and Computer Graphics -- Theory and Applications, Battiato, S., Coquillart, S., Laramee, R.S., Kerren, A., Braz, J. (Eds.), Springer, 2014."
+  year: 2014
+- id: book-2010-architectural-scene-reconstruction-from-single-or
+  kind: book
+  title: "Architectural Scene Reconstruction from Single or Multiple Uncalibrated Images"
+  authors: ["H. Y. Lin", "S. L. Chen", "J. H. Lin"]
+  venue: "Chapter 25, Progress in Computer Vision and Image Analysis, H. Bunke, J. J. Villanueva, G. Sanchez, X Otazu (Eds.), pp. 471-482, World Scientific Publishing, 2010."
+  year: 2010
+
+# 專利
+- id: patent-10529092
+  type: patent
+  title: "Method for reducing matching error in disparity image by information in zoom image"
+  authors: ["H. Y. Lin", "Y. T. Chen"]
+  venue: "US Patent 10,529,092"
+  year: 2020
+- id: patent-9197879
+  type: patent
+  title: "Method for measuring environment depth using image extraction device rotation and image extraction device thereof"
+  authors: ["H. Y. Lin", "C. L. Tsai"]
+  venue: "US Patent 9,197,879"
+  year: 2015
+- id: patent-9100569
+  type: patent
+  title: "Method for adaptive focusing"
+  authors: ["H. Y. Lin", "P. C. Kang"]
+  venue: "US Patent 9,100,569"
+  year: 2015
+- id: patent-8977051
+  type: patent
+  title: "Image enhancement method for improving color perception of colorblind viewers"
+  authors: ["M. L. Wang", "H. Y. Lin", "L. Q. Chen", "S. C. Chao", "L. C. Lai"]
+  venue: "US Patent 8,977,051"
+  year: 2015
+- id: patent-8917938
+  type: patent
+  title: "Method for estimating blur degree of image and method for evaluating image quality"
+  authors: ["H. Y. Lin", "X. H. Chou"]
+  venue: "US Patent 8,917,938"
+  year: 2014
+- id: patent-8406512
+  type: patent
+  title: "Stereo matching method based on image intensity quantization"
+  authors: ["H. Y. Lin", "P. Z. Lin"]
+  venue: "US Patent 8,406,512"
+  year: 2013
+- id: patent-8260074
+  type: patent
+  title: "Apparatus and method for measuring depth and method for computing image defocus and blur status"
+  authors: ["H. Y. Lin", "K. D. Gu", "H. C. Wang"]
+  venue: "US Patent 8,260,074"
+  year: 2012
+- id: patent-8260037
+  type: patent
+  title: "3D model reconstruction acquisition based on images of incremental or decremental liquid level"
+  authors: ["H. Y. Lin", "M. L. Wang", "S. C. Liang"]
+  venue: "US Patent 8,260,037"
+  year: 2012
+- id: patent-8208048
+  type: patent
+  title: "Method for high dynamic range imaging"
+  authors: ["H. Y. Lin", "W. Z. Chang"]
+  venue: "US Patent 8,208,048"
+  year: 2012
+- id: patent-8073264
+  type: patent
+  title: "Image-based techniques for shredded document reconstruction"
+  authors: ["H. Y. Lin", "W. C. Fan-Chiang"]
+  venue: "US Patent 8,073,264"
+  year: 2011
+- id: patent-7330569
+  type: patent
+  title: "Measurement method using blurred images"
+  authors: ["H. Y. Lin"]
+  venue: "US Patent 7,330,569"
+  year: 2008
