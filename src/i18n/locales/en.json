@@ -39,7 +39,16 @@
     "earlierAlumni": "Earlier alumni"
   },
   "publications": {
-    "empty": "No publications yet"
+    "empty": "No publications or patents yet",
+    "type": {
+      "all": "All",
+      "journal": "Journal",
+      "conference": "Conference",
+      "book": "Book chapter",
+      "patent": "Patent"
+    },
+    "filter": "Filter by type",
+    "undated": "Undated"
   },
   "schedule": {
     "thisWeek": "This week",
@@ -72,10 +81,11 @@
     "meetEveryone": "Meet everyone",
     "projectsEyebrow": "Projects",
     "areasEyebrow": "Research",
-    "teamEyebrow": "People"
+    "teamEyebrow": "People",
+    "allProjects": "All projects",
+    "allAreas": "All research areas"
   },
   "detail": {
-    "back": "Back to home",
     "topics": "Topics",
     "projects": "Related projects",
     "members": "People",
@@ -83,6 +93,48 @@
     "more": "Learn more"
   },
   "projects": {
-    "open": "Project page"
+    "open": "Project page",
+    "ongoing": "Ongoing"
+  },
+  "researchPage": {
+    "lead": "Our research directions and the projects under each",
+    "colTopics": "Topics",
+    "colProjects": "Projects",
+    "works": "Research results",
+    "worksCount": "{{count}} research results"
+  },
+  "projectsPage": {
+    "lead": "Research projects carried out by the lab",
+    "colProject": "Project",
+    "empty": "No projects yet",
+    "colPeriod": "Period",
+    "colFunder": "Funded by",
+    "colRole": "Role",
+    "ongoing": "present"
+  },
+  "profile": {
+    "view": "Profile",
+    "contact": "Contact the lab",
+    "about": "About",
+    "experience": "Experience",
+    "education": "Education",
+    "interests": "Research interests",
+    "areas": "Lab research areas",
+    "students": "Students",
+    "current": "Current members",
+    "alumni": "Alumni",
+    "teaching": "Teaching",
+    "undergraduate": "Undergraduate",
+    "graduate": "Graduate",
+    "service": "Service",
+    "organizing": "Conference organizing committee",
+    "programCommittee": "Conference program committee",
+    "editorialBoard": "Editorial board",
+    "works": "Publications",
+    "journals": "Journal papers",
+    "conferences": "Conference papers",
+    "bookChapters": "Book chapters",
+    "onThisPage": "On this page",
+    "background": "Background"
   }
 }

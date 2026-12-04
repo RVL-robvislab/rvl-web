@@ -4,8 +4,8 @@ affiliation:
   zh: 機器人視覺實驗室
   en: Robot Vision Lab
 joinIntro:
-  zh: 招募機器人視覺研究夥伴
-  en: Seeking robot vision research students
+  zh: 招募研究夥伴
+  en: Seeking research partners
 nav:
   - id: home
     route: /
@@ -13,9 +13,15 @@ nav:
   - id: people
     route: /people
     label: { zh: 成員, en: People }
+  - id: research
+    route: /research
+    label: { zh: 研究領域, en: Research }
+  - id: projects
+    route: /projects
+    label: { zh: 研究計畫, en: Projects }
   - id: publications
     route: /publications
-    label: { zh: 論文, en: Publications }
+    label: { zh: 論文＆專利, en: Publications & Patents }
   - id: datasets
     route: /datasets
     label: { zh: 資料集, en: Datasets }
@@ -25,48 +31,179 @@ nav:
   - id: join
     route: /join
     label: { zh: 聯絡資訊, en: Contact }
-# 點研究領域會進到 /research/<id> 的詳細頁，同領域的研究計畫會自動列出。
-# 可另外加 body（詳細介紹，一段一個項目）、members、publications，寫法同 projects.yaml 開頭的說明。
+# 研究領域：取自舊網站 https://ntut-rvl.github.io/web/ 的六個研究領域（GitHub ntut-rvl/web
+# src/components/Research.tsx 與 src/views/Research*Page.tsx）。中文名稱、英文簡介為轉入時補譯。
+# 點研究領域會進到 /research/<id>；works 是該領域的研究成果（標題、說明、圖片，原資料只有中文）。
+# 同領域的研究計畫（projects.yaml 的 area）會自動列出。可另加 body、members、publications、topics。
 researchAreas:
-  - id: perception
+  - id: rvs
     number: "01"
     title:
-      zh: 機器人感知
-      en: Robot Perception
+      zh: "機器人視覺系統"
+      en: "Robot Vision System"
     summary:
-      zh: 融合視覺、深度與多模態感測，讓機器理解動態、開放的真實場景。
-      en: Fusing vision, depth, and multimodal sensing so robots can understand dynamic, open-world scenes.
-    topics:
-      - Object detection
-      - Semantic understanding
-      - Sensor fusion
+      zh: "電腦視覺（CV）及機器人視覺（RV）相關演算法的開發及實現"
+      en: "Developing and implementing algorithms for computer vision and robot vision"
     accent: blue
-  - id: spatial
+    works:
+      - title: "小型足球機器人之視覺系統"
+        description: "本研究的目的在於開發小型足球機器人所需的視覺系統，其基本需求包括了高品質的影像來源，穩定而且迅速的處理程序，以及記憶體的有效管理。整個辨識和追蹤目標的過程皆採用 HSV 彩色座標，實際的測試結果驗證了我們所開發的視覺系統能夠穩定且準確地辨識出機器足球員，並且達到每秒處理 30 張影像的效率。"
+        image: /images/research/rvs-01.webp
+      - title: "中型足球機器人之視覺系統"
+        description: "本系統主要是利用中型足球機器人比賽場地及區分顏色，計算機器人所需的資料，包含即時敵人位置、即時足球位置、即時球門位置，以及機器人在足球場地座標，最後將資料傳送至 2440 嵌入式系統，並藉以控制機器人馬達，我們所開發的足球機器人視覺系統，再比賽中能夠穩定的執行，並且可以將橘色足球踢進指定的球門。"
+        image: /images/research/rvs-02.webp
+      - title: "以視覺為基礎之移動自主定位系統"
+        description: "本研究提出一套以影像視覺為基礎的移動平台自主定位系統。在對於環境沒有任何假設的前提下，藉由處理 連續未經過影像校正的影像對，擷取出特徵點並計算系統 的位置和方向資訊。此外，我們發展強健的特徵點追蹤演算法，從同一架相機在不同時間裡去追蹤其相同的特徵點，並在同時間裡去找尋不同相機彼此的特徵對應點，透過整合移動估測演算法來獲得自主定位資訊。"
+        image: /images/research/rvs-03.webp
+      - title: "利用移動與固定全景影像之視覺定位"
+        description: "由於全方位攝影機具有極大的視野，近年來在電腦視覺的研究及應用上已逐漸受到重視。本研究使用兩架全方位攝影機和標的物來進行機器人的自我定位，不同於一 般使用標的物的自我定位方式，我們所使用的標的物不必經過特殊的事先設定，也不需事先計算其所在的位置，僅需知道他們在空間中的絕對長度。而在自主行動機器人的定位過程中，我們亦可以得到標的物兩端點的座標。"
+        image: /images/research/rvs-04.webp
+      - title: "混合針孔相機與全方位反射鏡之視覺式定位系統"
+        description: "本研究利用兩種不同結構的攝影機作為機器人移動估測之感測器，全方位反射鏡與針孔模型相機各一架，分別對兩相機校正後取得相機參數。然後藉由SIFT特徵點的對應找出兩相機中的匹配特徵點，利用兩時間上對特徵點的對應，估計機器人本身的移動。 在這兩種不同相機的結合下，可以同時擁有兩相機的優點，針孔相機的清晰度與全方位反射鏡的廣角性。"
+        image: /images/research/rvs-05.webp
+      - title: "基於人臉及手勢之人機介面"
+        description: "本研究提出利用單一攝影機進行人臉偵測與手勢辨識的人機介面系統，有別於一般的人機溝通方式，我們同時結合頭部傾斜角度與手勢的資訊來對所針對的硬體下指 令。在臉部的偵測上首先定位出雙眼與嘴唇位置，並利用五官重心與頭部區域重心之間的關係推測出頭部角度。在手勢辨識方面則自動分割出手勢區域與正規手勢旋 轉角度。使用者不需特意將手勢放在固定的位置或擺出正向的手勢，系統可自動抓取並正規化成可供辨識的手勢。"
+        image: /images/research/rvs-06.webp
+      - title: "以全向鏡及垂直線特徵進行定位"
+        description: "本研究是採用單一架全方位視覺系統，利用中央反射折射鏡的幾何投影特性，提出一個全新的特徵點，協助機器人自主導航定位。透過全方位視覺系統的校正，取得 投影座標模型，可找到空間垂直且交於地面的特徵點，並求得此特徵點與全向鏡中心的實際距離。發展適合此特徵點的匹配演算法，因為這些特徵點大多屬於不變的，是屬於這空間結構中的的一部份。 藉由移動估測演算法，來獲得前後影像中所移動的相對方向與距離，建構出行走路徑與空間特徵點的地圖。"
+        image: /images/research/rvs-07.webp
+      - title: "機器人自主定位及路徑規劃"
+        description: "本研究本提出一個智慧型機器人自我定位與路徑規劃結合的方法，我們使用了全方位視覺系統、紅外線感測器及進行感測環境標的物之特徵，實現機器人自主定位與 探勘的研究。運用全方位視覺的廣大環場視野，智慧型機器人可藉此獲得周遭環境的特徵資訊，偵測與擷取出環境標的物特徵資訊，且機器人能結合紅外線感測器避 開障礙物與自動探勘環境定位資訊，並運用所學習之定位資訊，設計與規劃出最短安全路徑來到達使用者事先指定的地點。"
+        image: /images/research/rvs-08.webp
+      - title: "基於影像及深度資訊之自主定位技術"
+        description: "本研究提出三種技術來進行機器人定位。第一，我們辨識相機擷取到的影像中特殊的標示物，然後計算偵測到的標示物之相對位置來進行機器人定位；第二，我們使用全方位視覺系統的幾何特性，搜尋影像在空間中的垂直線與地面的交點，計算兩個不同位置下這些交點的位移進行自主定位；第三，我們結合深度及彩色影像，然後擷取彩色影像的特徵對應到深度影像上的資訊，計算出相鄰兩個時間點之下的點雲的位移，進而得知機器人的位移。"
+        image: /images/research/rvs-09.webp
+      - title: "機器人自主導航及辨識系統"
+        description: "在研究中，我們提出一個適用於自主式移動機器人的導航系統，其目的在於使機器人具有在真實環境中進行路徑規劃及定位的能力，並能夠在過程中辨識出特定物件，以標示於已知的地圖上。在路徑規劃上，首先以基於疊代鄰近點演算法，將已知地圖與雷射測距儀套合來取得機器人的定位資訊，接著在機器人移動過程中我們以位能場的觀念避開障礙物。為了規劃路徑，我們就機器人的所在位置建出可視圖，再利用戴克斯特拉演算法求出最短路徑。而在物件辨識方面，我們使用基於外表的物件特徵，整合形狀、顏色與特徵空間來辨識物件。於實驗結果中，我們分別展示機器人如何在虛擬與實際環境導航，並辨識出我們有興趣的物件，標示於地圖上。"
+        image: /images/research/rvs-10.webp
+      - title: "結合全景與PTZ攝影機之機器人視覺監控系統"
+        description: "本論文提出結合全景與PTZ攝影機之視覺監控系統，並且適用於移動式機器人平台上，全景攝影機的視野廣闊可達360度，能夠觀察機器人周遭的環境，而PTZ攝影機能夠自由轉動，依使用者需求觀察感興趣部分，這樣的視覺系統不但視野廣闊又能夠觀察物體特徵，除此之外，視覺系統是建構在移動機器人上，當物體在環境中移動，機器人能夠偵測出移動物體並且跟蹤物體移動，還能掌握環境中每一個角落。"
+        image: /images/research/rvs-11.webp
+  - id: dia
     number: "02"
     title:
-      zh: 3D 視覺與空間智慧
-      en: 3D Vision & Spatial Intelligence
+      zh: "文件影像分析"
+      en: "Document Image Analysis"
     summary:
-      zh: 從影像與點雲重建三維世界，研究定位、建圖與可泛化的空間表徵。
-      en: Reconstructing 3D worlds from images and point clouds through localization, mapping, and generalizable spatial representations.
-    topics:
-      - SLAM
-      - Scene reconstruction
-      - Neural representations
+      zh: "文件影像處理與分析"
+      en: "Processing and analysing document images"
     accent: violet
-  - id: embodied
+    works:
+      - title: "碎紙重建"
+        description: "本研究的目的是製作一個可將經過碎紙機處理後的碎紙條進行重建的系統。有別於拼圖碎塊重建，碎紙條在重建上缺乏可利用的邊緣形狀資訊，且文件內容以文字為主，白紙黑字，缺乏足夠的顏色資訊。 目前對於碎紙條的重建研究還很少，但其應用卻越來越重要，例如法庭證物的還原。本論文呈現一個碎紙重建的系統，以影像為輸入資料，截取文件特徵，利用特徵資訊進行重建演算法，最後使用圖論具結構性的程序，排序出一組系統認定的最佳解。 紙條與紙條間相關度計算演算法有兩個，第一個是利用編碼簡化表示紙條文字列的分佈資訊，以編碼的差異性，計算紙條間的相關度；第二個是將紙條內容視為一種紋理，正確的排列順序所合成的紋理應該是分佈均勻的，以此現象為依據，計算紙條間的相關度。"
+        image: /images/research/dia-01.webp
+      - title: "具快速學習之文字辨識技術"
+        description: "在影像中的文字資訊是解讀影像內容之重要線索，此應用有助於人類面對爆炸成長的多媒體內容能夠迅速地擷取重要資訊而加以進行檢索、整理、編排。本研究目的在於開發一套對多類型非正常標準環境下的字元快速訓練和辨識的系統，利用一個有效的字元分類方法將所有訓練樣本分散成多個數量平均且高分辨性的子集合做為使訓練時間成指數趨勢縮短的策略，並針對多種特殊情形個別提出相應的處理演算法以符合多種特殊的實際應用目的。"
+        image: /images/research/dia-02.webp
+  - id: reconstruct
     number: "03"
     title:
-      zh: 具身學習與控制
-      en: Embodied Learning & Control
+      zh: "三維模型重建與深度估測"
+      en: "3D Reconstruction & Depth Estimation"
     summary:
-      zh: 結合感知、推理與動作，讓機器人能從互動中持續學習並完成複雜任務。
-      en: Connecting perception, reasoning, and action so robots can learn through interaction and complete complex tasks.
-    topics:
-      - Robot learning
-      - Reinforcement learning
-      - Vision-language-action
+      zh: "影像與三維資訊於混合實境（MR）與擴增實境（AR）之應用"
+      en: "Images and 3D information for mixed and augmented reality"
     accent: coral
+    works:
+      - title: "建築物之三維電腦模型重建"
+        description: "本研究建立一套由單張或多張未校正影像進行建築物之三維模型重建系統，我們利用一般建築物所具有的平行及正交線條等人造結構等特性，搭配使用者互動式的影 像徵選取方式，進行建築物各個角落相對深度的計算，並藉由多重視角三維資訊的套合、物體幾何限制的平面趨近以及紋路貼圖等方式，重建出完整的建築物三維電腦模型。"
+        image: /images/research/reconstruct-01.webp
+      - title: "利用多視角三維資訊套合輔助之立體視覺系統"
+        description: "本研究提出以多視域三維資訊套合的方式，輔助立體視覺演算法之匹配點搜尋，進而達到物體三維模型重建時運算量的減少以及精確度的提升。我們並利用即時的影像序列擷取與套合結果的回授，大幅增加三維點資訊的數量及密度，再藉由計算幾何中資料 減量的方式來達成三維模型簡化的目的。"
+        image: /images/research/reconstruct-02.webp
+      - title: "利用等高線進行物體三維重建"
+        description: "本研究提出一個基於等高線投影的重建方式，藉由物體橫切面輪廓的影像曲線以及相機內外部參數的估測，進行相對三維資訊的計算。我們設計一套簡易且具有自我校正功能的視覺系統，可 使物體於影像擷取的過程中產生如快速成型模型中數層共面曲線的特徵資訊，並用於單一及多視域之三維模型重建。"
+        image: /images/research/reconstruct-03.webp
+      - title: "實體三維模型重建於機器人輔助手術之應用"
+        description: "本研究提出以多視域三維資訊套合的方式，輔助立體視覺演算法之匹配點搜尋，進而達到物體三維模型重建時運算量的減少以及精確度的提升。我們並利用即時的影像序列擷取與套合結果的回授，大幅增加三維點資訊的數量及密度，再藉由計算幾何中資料 減量的方式來達成三維模型簡化的目的。"
+        image: /images/research/reconstruct-04.webp
+      - title: "利用單一模糊影像進行景物深度之量測"
+        description: "本研究提出一種利用影像的失焦模糊與動態模糊，進行景物深度量測的新技術。我們提出了在此一情況下影像的幾何成像數學模型，並用於推導影像模糊參數與景物 距離的實際關係。相較於早期運用多張影像進行景物深度量測的技術，我們所提出的方式僅需利用單張模糊影像，其究實用價值在於移動目標物的自動對焦以及移動物體的環境三維量測。"
+        image: /images/research/reconstruct-05.webp
+      - title: "以剪影資訊進行絞接式物體三維重建"
+        description: "目前在三維電視的領域中，大都把研究的方向放在重建表演者的動作上，由於人的身體是由骨架所構成，所以有許多的研究將人體的動作簡化成絞接式物體的移動，用來簡化呈現的方式。本研究整合剪影 以及物體的移動資訊，在相機數量不足的情況下，整合時間軸上的剪影資訊，來改善絞接式物體的三維模型。"
+        image: /images/research/reconstruct-06.webp
+      - title: "基於多視角影像之三維模型重建"
+        description: "本研究目的在於建構一套三維模型重建系統。其發展概念主要是在沒有校正相機的情況下，用一台相機對物體拍攝數十張多視角影像。採用影像的特徵點資訊，先從運動求得結構(Structure from Motion, SfM)的方法取得影像與影像間特徵點對應，進而自我校正得到相機參數及三維場景的稀疏點雲。再利用多視角立體視覺拍攝同一物體，取得其三維點雲和顏色資訊，將其姿態套合並建立網格，呈現出完整的三維模型。"
+        image: /images/research/reconstruct-07.webp
+  - id: sur
+    number: "04"
+    title:
+      zh: "環境監控與物體追蹤"
+      en: "Surveillance & Object Tracking"
+    summary:
+      zh: "運用於環境監控、人機互動與行動機器人之視覺系統的建構"
+      en: "Vision systems for surveillance, human–robot interaction and mobile robots"
+    accent: teal
+    works:
+      - title: "全方位智慧型監控系統"
+        description: "本研究使用全方位影像系統以改善傳統上利用多架相機監控的缺點，發展基於運動歷史影像、彩色機率分布以及光流等移動物體之偵測及追蹤等演算法。我們成功地 結合了不同的影像分析及追蹤方法以達到全自動的偵測及追蹤等目的，並增加其追蹤結果的強健性，進而整合視覺系統的校正資訊進行跌落偵測等異常行為的分析。"
+        image: /images/research/sur-01.webp
+      - title: "移動物體追蹤與速度量測"
+        description: "一般現有的追蹤方式大多利用視訊畫面進行二維的物體偵測及追蹤，本研究運用 CAM Shift 追蹤演算法，結合立體視覺的方式以達到物體三維追蹤的目的，並利用影像序列的時間資訊進行移動速度的估測。針對較快速的物體我們則採用歷史運動影像以及運 動區塊切割來找出待追蹤物體。"
+        image: /images/research/sur-02.webp
+      - title: "基於影像之條碼掃描系統"
+        description: "本研究提出以視覺為基礎的條碼掃描方式，在不需要其他輔助光源的條件下來進行條碼辨識，此系統包含一架攝影機和處理控制及運算用的電腦。在對於在傳輸帶上 或是手持條碼物體，我們透過條碼掃描系統來追蹤並擷取可能的條碼影像區域，以進行後續的影像分析與條碼辨識。"
+        image: /images/research/sur-03.webp
+      - title: "單攝影機三維動作擷取與擴增實境應用"
+        description: "本研究中提出僅以單一攝影機擷取的環境作為輸入，且在使用者不需穿戴任何感測裝置的前提下，藉由比對實際剪影與虛擬人體的方式達成人體動作擷取的方法，過程中運用反覆疊代演算法來得到最好的結果，並加入人體在運動學上的限制及膚色偵測的資訊來預測及改善影像中發生自身遮蔽時易造成的誤判。最後將此系統融合到擴增實境(Augmented Reality)的應用上，以頭戴式顯示器(Head Mounted Display)作為媒介將虛擬物件融入到眼前景物中，並此系統讓使用者能與之互動。"
+        image: /images/research/sur-04.webp
+  - id: its
+    number: "05"
+    title:
+      zh: "智慧型運輸系統"
+      en: "Intelligent Transportation Systems"
+    summary:
+      zh: "智慧型運輸系統（ITS）及智慧型車輛（IV）之視覺系統建置"
+      en: "Vision systems for intelligent transportation and intelligent vehicles"
+    accent: amber
+    works:
+      - title: "基於影像動態模糊進行車輛速度之偵測"
+        description: "此研究主要發展一視覺為基礎之速度偵測系統，利用動態模糊影像來進行車輛速度偵測的新技術，並與執行交通上超速違規所常見的雷達、雷射測速裝置相比較。影像 所包含的動態模糊參數是由單一張影像所估算得知，然後利用它們來計算在影像中車輛行駛的速度。此一方式具有相當之精確性並具備產品商業化的潛力。"
+        image: /images/research/its-01.webp
+      - title: "動態車輛之車牌辨識"
+        description: "本系統主要是利用攝影機擷取一連串連續的影像，從這些影像中可以得到車輛在行進間不同位置與不同角度變化的畫面， 所以動態系統得到比較多的影像資訊，可以 利用時間上前後影像的關係，對同一台車做一次以上的辨識來增加成功機率，此類動態系統的處理環境，盡可能不被人為所限制。因此，更適合應用在真實環境中。"
+        image: /images/research/its-02.webp
+      - title: "巷道監控之移動物體辨識與追蹤"
+        description: "本研究利用影像處理的技巧，提出一套偵測、追蹤、分類巷道中的行人與車輛，並記錄分類的結果之交通監控系統。透過此系統可得知某時間內巷道中的物體流量及種類，進 而達到監控與流量分析的目的。我們所建構的系統利用多種影像處理的技術，將影像中移動物體的形狀取出，接著再以樣板對應的方式來追蹤物體，最後分別以物體的長寬比及走路節奏來達成物體辨識的目的。"
+        image: /images/research/its-03.webp
+      - title: "行車記錄器媒體播放與網路定位系統"
+        description: "近年來行車記錄器已成為車用電子一個熱門之商品，市場上相關產品多為單純錄製影像記錄器。本計畫開發整合型多媒體播放器，輔以播放行車記錄器所錄製資訊(影像、GPS、G-Sensor)。此外，該播放器亦可透過GPRS網路擷取GPS定位資訊完成遠端定位與監控功能，並提供完善的圖形介面便於使用者操作。"
+        image: /images/research/its-04.webp
+      - title: "車道偏移及前車碰撞警示系統"
+        description: "在日常生活中有很多種的代步工具，其中車輛是很方便且舉足輕重的交通工具之一，車用安全在學術領域上進行許多相關研究，例如：智慧型車輛等；而近年來行車的安全受到強烈的關注，如何能避免駕駛者發生意外，在各個方面也有許多的研究被提出。本研究目的在於提出準確，並且即時偵測出行駛的車道和前車的距離，並實做出車道偏移偵測，與前車過近危險警告的系統，以升駕駛者行車安全。"
+        image: /images/research/its-05.webp
+  - id: cgv
+    number: "06"
+    title:
+      zh: "電腦圖學與視覺化"
+      en: "Computer Graphics & Visualization"
+    summary:
+      zh: "電腦視覺於三維檢測、智慧製造及工業 4.0 之應用"
+      en: "Computer vision for 3D inspection, smart manufacturing and Industry 4.0"
+    accent: pink
+    works:
+      - title: "基於實際成像模型之動態模糊合成"
+        description: "一般電腦圖學或是虛擬實境中的影像呈現，多採用簡單的幾何成像模型進行影像的合成。本研究提出一種基於真實相機的成像模型，並考慮感測元件之非線性強度響 應的影像合成技術。對於由物體與相機快速相對移動所產生的動態模糊，本研究所提出的方法可應用於空間不變或可變性的情況，並合成出較一般所採用的線性模型更為真實的影像。"
+        image: /images/research/cgv-01.webp
+      - title: "基於實際相機模型之影像景深模擬"
+        description: "本研究以分層的深度資訊為基礎，利用高斯濾波器的平滑特性原理，使影像呈現模糊的感覺以產生景深效果。有別於其他產生景深效果的 研究方法，我們提出了以實際相機參數為基礎的方式，讓景深的效果更逼近於實際擷取之影像。本研究運用簡潔的校正方式，求取「從相機鏡頭到物體間的距離」與 「影像的模糊程度」這兩者之間的關係，並藉由上述的關係進行適當的模糊模擬，讓模擬產生的景深影像更具真實性。"
+        image: /images/research/cgv-02.webp
+      - title: "立體顯影之高動態範圍影像合成"
+        description: "本研究以兩架攝影機同時拍攝的方式，擷取並合成具立體顯影之高動態範圍影像。我們利用兩張影像的特徵點對應來推算相機反應函數，透過對應點搜 尋演算法進行兩張影像之套合，並以合成之高動態範圍影像對進行景物深度的重建，達成具立體顯影且易於合成新視角影像之目的。"
+        image: /images/research/cgv-03.webp
+      - title: "非均值取樣之三維模型表示法"
+        description: "本篇論文提出三維景物的三維座標資訊與其所相對應的彩色紋理取樣資訊皆是用極座標系統加以取樣並表示。並且提出以距離為依據的非均值取樣策略，針對複雜的三維景物做取樣並以分層式資料圖表示法加以儲存。上述方法亦能夠局部性地增加三維模型結構上的精細程度。另外，這些經過重新取樣而獲得的三維點雲模型接著會用來進行自由視角的影像合成，其結果將可以因為上述以非均值取樣策略所取得地不同精細程度的三維點雲資訊，在合成影像上得以呈現出適合於畫面解析度之影像。"
+        image: /images/research/cgv-04.webp
+      - title: "基於立體視覺影像之高寬比調整"
+        description: "本研究主要在展示立體視覺如何有效地改善接縫切削的結果，我們使用兩架攝影機來擷取影片，藉由分析影像的視差、深度、視覺顯著、梯度資訊、時域上的連續性等資訊，建立影像上視覺注重程度的能量圖，以此資訊作為接縫切削的輸入，在不影響主體下，以達到調整影像及影片大小的效果。"
+        image: /images/research/cgv-05.webp
+      - title: "以顯著主體偵測之影片高寬比調整技術"
+        description: "本實驗主要展示在顯著主體不可形變的情況下如何有效地改善背景上接縫切削的結果，我們利用一架深度攝影機幫助取得場景的相對深度。使用此深度攝影機來擷取影片，藉由分析影像的深度、視覺顯著、梯度資訊、顯著體主，建立影像上視覺注重程度的能量圖，以此資訊作為接縫切削的輸入，以達到調整影像及影片大小的效果。"
+        image: /images/research/cgv-06.webp
+      - title: "三維模型之新視角影像合成"
+        description: "本研究在於建構一套以提升影像合成品質為目的的系統。首先利用以多視角剪影重建技術建構出可見外殼作為初始三維模型。以新視角相機所擷取到的三維點分為兩類：外輪廓點與非輪廓點。兩者皆以最小化能量方程式的概念反覆移動，直到能量達到平衡收斂為止。再運用影像一致性的能量，並以表面平滑度的能量與影像輪廓的能量作為輔助，防止落入局部最小值。最後利用相鄰於新視角相機的來源相機進行像素混合，輸出較為精確之新視角影像。"
+        image: /images/research/cgv-07.webp
 contact:
   email: robvislab2002@gmail.com
   phone: "02-27712171 #4265"

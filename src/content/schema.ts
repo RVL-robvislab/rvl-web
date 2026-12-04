@@ -40,8 +40,19 @@ export const siteConfigSchema = z.object({
         number: z.string().min(1),
         title: localizedTextSchema,
         summary: localizedTextSchema.optional(),
-        topics: z.array(z.string().min(1)).min(1),
-        accent: z.enum(["blue", "violet", "coral"]),
+        topics: z.array(z.string().min(1)).default([]),
+        accent: z.enum(["blue", "violet", "coral", "teal", "amber", "pink"]),
+        /** Past research results shown on the area's page (Chinese text). */
+        works: z
+          .array(
+            z.object({
+              title: z.string().min(1),
+              description: z.string().min(1).optional(),
+              /** Path under public/, e.g. /images/research/rvs-01.webp. */
+              image: nonEmptyStringSchema.optional(),
+            }),
+          )
+          .default([]),
         ...detailFields,
       }),
     )
@@ -80,14 +91,35 @@ export const personSchema = z.object({
       scholar: nonEmptyStringSchema.optional(),
     })
     .optional(),
+  /*
+   * Professor's own page (/people/<id>, role "pi" only). All optional:
+   * - interests: research interests, shown as tags.
+   * - education / experience: timeline entries, newest first.
+   * - authorName: how the name appears in publications.yaml authors
+   *   (default: initials, e.g. "Huei-Yung Lin" → "H. Y. Lin").
+   */
+  interests: z.array(localizedTextSchema).default([]),
+  education: z
+    .array(z.object({ period: z.string().min(1), text: localizedTextSchema }))
+    .default([]),
+  experience: z
+    .array(z.object({ period: z.string().min(1), text: localizedTextSchema }))
+    .default([]),
+  authorName: nonEmptyStringSchema.optional(),
 });
 
 export const publicationSchema = z.object({
   id: z.string().min(1),
+  /** "paper" (default) or "patent"; patents use venue for the patent number. */
+  type: z.enum(["paper", "patent"]).default("paper"),
+  /** Papers only: journal (default), conference or book chapter. */
+  kind: z.enum(["journal", "conference", "book"]).default("journal"),
   title: z.string().min(1),
   authors: z.array(z.string().min(1)).min(1),
+  /** Where it appeared: everything after the title in the citation. */
   venue: z.string().min(1),
-  year: z.number().int().min(1900).max(2200),
+  /** Leave out when the source gives no year; such items sort last. */
+  year: z.number().int().min(1900).max(2200).optional(),
   tags: z.array(z.string().min(1)).default([]),
   featured: z.boolean().default(false),
   links: z
@@ -161,15 +193,58 @@ export const mediaSchema = z
     message: "media needs a video or an image",
   });
 
+/* Chinese required, English optional: falls back to the Chinese text. */
+const zhFirstTextSchema = z
+  .object({ zh: z.string().min(1), en: z.string().min(1).optional() })
+  .transform((text) => ({ zh: text.zh, en: text.en ?? text.zh }));
+
 export const projectSchema = z.object({
   id: z.string().min(1),
-  /** researchAreas[].id — gives the project its accent colour. */
-  area: z.string().min(1),
-  title: localizedTextSchema,
-  summary: localizedTextSchema,
+  /** researchAreas[].id — gives the project its accent colour. Optional. */
+  area: z.string().min(1).optional(),
+  /** Official project name; English falls back to Chinese. */
+  title: zhFirstTextSchema,
+  summary: zhFirstTextSchema.optional(),
   media: mediaSchema.optional(),
   link: nonEmptyStringSchema.optional(),
+  /** Project period as "YYYY-MM"; leave `end` out while the project is ongoing. */
+  start: z
+    .string()
+    .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "start must be YYYY-MM")
+    .optional(),
+  end: z
+    .string()
+    .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "end must be YYYY-MM")
+    .optional(),
+  /** Funding agency, e.g. 國家科學及技術委員會. */
+  funder: zhFirstTextSchema.optional(),
+  /** The lab's role, e.g. 計畫主持人. */
+  role: zhFirstTextSchema.optional(),
   ...detailFields,
+});
+
+const yearsEntrySchema = z.object({
+  event: z.string().min(1),
+  years: z.array(z.number().int()).min(1),
+});
+
+/* content/professor.yaml — teaching and academic service. */
+export const professorSchema = z.object({
+  teaching: z
+    .object({
+      undergraduate: z.array(localizedTextSchema).default([]),
+      graduate: z.array(localizedTextSchema).default([]),
+    })
+    .default({ undergraduate: [], graduate: [] }),
+  service: z
+    .object({
+      organizing: z
+        .array(z.object({ event: z.string().min(1), role: localizedTextSchema }))
+        .default([]),
+      programCommittee: z.array(yearsEntrySchema).default([]),
+      editorialBoard: z.array(yearsEntrySchema).default([]),
+    })
+    .default({ organizing: [], programCommittee: [], editorialBoard: [] }),
 });
 
 export const peopleSchema = z.array(personSchema);
@@ -183,6 +258,7 @@ export type SiteConfig = z.infer<typeof siteConfigSchema>;
 export type NavItem = SiteConfig["nav"][number];
 export type ResearchArea = SiteConfig["researchAreas"][number];
 export type Person = z.infer<typeof personSchema>;
+export type Professor = z.infer<typeof professorSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type ScheduleEntry = z.infer<typeof scheduleEntrySchema>;
 export type Dataset = z.infer<typeof datasetSchema>;

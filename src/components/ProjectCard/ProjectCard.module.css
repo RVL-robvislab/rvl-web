@@ -76,8 +76,10 @@
   font-weight: 700;
 }
 
+/* Official project names run long, so the title stays moderate. */
 .body h3 {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.4;
 }
 
 .summary {
@@ -90,4 +92,59 @@
   padding-top: 8px;
   color: var(--accent);
   font-weight: 700;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* "Ongoing" badge: green pill with a dot. */
+.ongoing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e3f6ec;
+  color: #137a46;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ongoing::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1fa463;
+  box-shadow: 0 0 0 3px rgb(31 164 99 / 0.2);
+  content: "";
+}
+
+/* Period / funder / role, shown when a project has no summary. */
+.facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  gap: 12px;
+}
+
+.facts dt {
+  flex: none;
+  width: 5.5em;
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
 }

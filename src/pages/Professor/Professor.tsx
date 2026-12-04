@@ -1,0 +1,364 @@
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { content } from "../../content/loadContent";
+import type { Person, Publication } from "../../content/schema";
+import { useLanguage } from "../../i18n/useLanguage";
+import { useLocalizedPath } from "../../i18n/useLocalizedPath";
+import { asset } from "../../utils/asset";
+import NotFound from "../NotFound/NotFound";
+import styles from "./Professor.module.css";
+
+/* "Huei-Yung Lin" → "H. Y. Lin", the form used in author lists. */
+function initialsName(person: Person): string {
+  const parts = person.name.en.trim().split(/\s+/);
+  const family = parts.pop() ?? "";
+  const initials = parts
+    .flatMap((part) => part.split("-"))
+    .map((given) => `${given[0]}.`)
+    .join(" ");
+  return `${initials} ${family}`.trim();
+}
+
+/*
+ * /people/:personId — the professor's own page (role "pi" only): profile,
+ * teaching, academic service and the full publication list. Teaching,
+ * service and publications come from content/professor.yaml; every section
+ * appears only when it has content.
+ */
+export default function Professor() {
+  const { personId } = useParams();
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const localizedPath = useLocalizedPath();
+  const person = content.people.find(({ id }) => id === personId);
+
+  if (!person || person.role !== "pi") return <NotFound />;
+
+  const { teaching, service } = content.professor;
+  const papers = content.publications.filter((item) => item.type === "paper");
+  const patents = content.publications.filter((item) => item.type === "patent");
+  const otherLanguage = language === "zh" ? "en" : "zh";
+  const authorName = person.authorName ?? initialsName(person);
+  const students = content.people.filter(
+    (member) => member.role !== "pi" && member.role !== "alumni",
+  ).length;
+  const alumni = content.people.filter((member) => member.role === "alumni").length;
+
+  const hasTeaching = teaching.undergraduate.length + teaching.graduate.length > 0;
+  const hasService =
+    service.organizing.length +
+      service.programCommittee.length +
+      service.editorialBoard.length >
+    0;
+  const works = [
+    { id: "journals", items: papers.filter((item) => item.kind === "journal") },
+    { id: "conferences", items: papers.filter((item) => item.kind === "conference") },
+    { id: "bookChapters", items: papers.filter((item) => item.kind === "book") },
+  ].filter(({ items }) => items.length > 0);
+  const hasWorks = works.length > 0 || patents.length > 0;
+
+  const toc = [
+    { id: "about", show: Boolean(person.bio) },
+    { id: "background", show: person.experience.length + person.education.length > 0 },
+    { id: "teaching", show: hasTeaching },
+    { id: "service", show: hasService },
+    { id: "works", show: hasWorks },
+  ].filter(({ show }) => show);
+
+  return (
+    <>
+      <section className={styles.hero}>
+        <div className={`container ${styles.back}`}>
+          <Link to={localizedPath("/people")}>
+            ← {content.site.nav.find((item) => item.id === "people")?.label[language]}
+          </Link>
+        </div>
+        <div className={`container ${styles.heroInner}`}>
+          {person.photo && (
+            <img className={styles.photo} src={asset(person.photo)} alt="" />
+          )}
+          <div>
+            <p className="eyebrow">{t("people.role.pi")}</p>
+            <h1>
+              {person.name[language]}
+              {person.name[otherLanguage] !== person.name[language] && (
+                <span className={styles.alt}>{person.name[otherLanguage]}</span>
+              )}
+            </h1>
+            {person.title && <p className={styles.title}>{person.title[language]}</p>}
+            <div className={styles.actions}>
+              <Link className="button" to={localizedPath("/join")}>
+                {t("profile.contact")}
+              </Link>
+              {person.links?.scholar && (
+                <a
+                  className={`button ${styles.ghost}`}
+                  href={person.links.scholar}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Google Scholar ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className={`container ${styles.layout}`}>
+        <div className={styles.main}>
+          {person.bio && (
+            <section id="about" className={styles.section}>
+              <h2>{t("profile.about")}</h2>
+              <p className={styles.bio}>{person.bio[language]}</p>
+            </section>
+          )}
+
+          {person.experience.length + person.education.length > 0 && (
+            <section id="background" className={`${styles.section} ${styles.twoCols}`}>
+              {person.experience.length > 0 && (
+                <div>
+                  <h2>{t("profile.experience")}</h2>
+                  <Timeline items={person.experience} />
+                </div>
+              )}
+              {person.education.length > 0 && (
+                <div>
+                  <h2>{t("profile.education")}</h2>
+                  <Timeline items={person.education} />
+                </div>
+              )}
+            </section>
+          )}
+
+          {hasTeaching && (
+            <section id="teaching" className={styles.section}>
+              <h2>{t("profile.teaching")}</h2>
+              <div className={styles.twoCols}>
+                {(["undergraduate", "graduate"] as const).map(
+                  (level) =>
+                    teaching[level].length > 0 && (
+                      <div key={level} className={styles.card}>
+                        <h3>{t(`profile.${level}`)}</h3>
+                        <ul className={styles.courses}>
+                          {teaching[level].map((course) => (
+                            <li key={course.en}>
+                              {course[language]}
+                              {language === "zh" && (
+                                <span className={styles.courseEn}>{course.en}</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ),
+                )}
+              </div>
+            </section>
+          )}
+
+          {hasService && (
+            <section id="service" className={styles.section}>
+              <h2>{t("profile.service")}</h2>
+              <div className={styles.serviceGroups}>
+                {service.organizing.length > 0 && (
+                  <div className={styles.card}>
+                    <h3>{t("profile.organizing")}</h3>
+                    <ul className={styles.roles}>
+                      {service.organizing.map((item) => (
+                        <li key={`${item.event}-${item.role.en}`}>
+                          <span className={styles.event}>{item.event}</span>
+                          <span className={styles.role}>{item.role[language]}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {service.editorialBoard.length > 0 && (
+                  <div className={styles.card}>
+                    <h3>{t("profile.editorialBoard")}</h3>
+                    <YearsList items={service.editorialBoard} />
+                  </div>
+                )}
+                {service.programCommittee.length > 0 && (
+                  <div className={styles.card}>
+                    <h3>{t("profile.programCommittee")}</h3>
+                    <YearsList items={service.programCommittee} />
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {hasWorks && (
+            <section id="works" className={styles.section}>
+              <h2>{t("profile.works")}</h2>
+              <dl className={styles.tiles}>
+                {works.map(({ id, items }) => (
+                  <div key={id}>
+                    <dt>{t(`profile.${id}`)}</dt>
+                    <dd>{items.length}</dd>
+                  </div>
+                ))}
+                {patents.length > 0 && (
+                  <div>
+                    <dt>{t("publications.type.patent")}</dt>
+                    <dd>{patents.length}</dd>
+                  </div>
+                )}
+              </dl>
+
+              {works.map(({ id, items }) => (
+                <details key={id} className={styles.works}>
+                  <summary>
+                    {t(`profile.${id}`)}
+                    <span className={styles.count}>{items.length}</span>
+                  </summary>
+                  <ol className={styles.workList}>
+                    {items.map((item) => (
+                      <WorkItem key={item.id} item={item} highlight={authorName} />
+                    ))}
+                  </ol>
+                </details>
+              ))}
+
+              {patents.length > 0 && (
+                <details className={styles.works}>
+                  <summary>
+                    {t("publications.type.patent")}
+                    <span className={styles.count}>{patents.length}</span>
+                  </summary>
+                  <ol className={styles.workList}>
+                    {patents.map((patent) => (
+                      <WorkItem key={patent.id} item={patent} highlight={authorName} />
+                    ))}
+                  </ol>
+                </details>
+              )}
+            </section>
+          )}
+        </div>
+
+        <aside className={styles.side}>
+          {toc.length > 1 && (
+            <nav className={styles.card} aria-label={t("profile.onThisPage")}>
+              <h2>{t("profile.onThisPage")}</h2>
+              <ul className={styles.toc}>
+                {toc.map(({ id }) => (
+                  <li key={id}>
+                    <a className={styles.tocLink} href={`#${id}`}>
+                      {t(`profile.${id}`)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {person.interests.length > 0 && (
+            <section className={styles.card}>
+              <h2>{t("profile.interests")}</h2>
+              <ul className={styles.tags}>
+                {person.interests.map((interest) => (
+                  <li key={interest.en}>{interest[language]}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className={styles.card}>
+            <h2>{t("profile.areas")}</h2>
+            <ul className={styles.areas}>
+              {content.site.researchAreas.map((area) => (
+                <li key={area.id} className={`accent-${area.accent}`}>
+                  <Link
+                    className={styles.areaLink}
+                    to={localizedPath(`/research/${area.id}`)}
+                  >
+                    <span className={styles.number}>{area.number}</span>
+                    {area.title[language]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.card}>
+            <h2>{t("profile.students")}</h2>
+            <dl className={styles.counts}>
+              <div>
+                <dt>{t("profile.current")}</dt>
+                <dd>{students}</dd>
+              </div>
+              <div>
+                <dt>{t("profile.alumni")}</dt>
+                <dd>{alumni}</dd>
+              </div>
+            </dl>
+            <Link className={styles.more} to={localizedPath("/people")}>
+              {t("home.meetEveryone")} →
+            </Link>
+          </section>
+        </aside>
+      </div>
+    </>
+  );
+}
+
+/* Experience / education. A period ending in "–" is still running. */
+function Timeline({ items }: { items: Person["experience"] }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  return (
+    <ol className={styles.timeline}>
+      {items.map((item) => (
+        <li key={`${item.period}-${item.text.en}`}>
+          <p className={styles.period}>
+            {item.period.trim().endsWith("–")
+              ? `${item.period.trim()} ${t("projectsPage.ongoing")}`
+              : item.period}
+          </p>
+          <p>{item.text[language]}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function YearsList({ items }: { items: { event: string; years: number[] }[] }) {
+  return (
+    <ul className={styles.yearsList}>
+      {items.map((item) => (
+        <li key={item.event}>
+          <span className={styles.event}>{item.event}</span>
+          <span className={styles.years}>
+            {item.years.map((year) => (
+              <span key={year}>{year}</span>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* One publication; the professor's own name is set in bold. */
+function WorkItem({ item, highlight }: { item: Publication; highlight: string }) {
+  return (
+    <li>
+      <p className={styles.workTitle}>{item.title}</p>
+      <p className={styles.workAuthors}>
+        {item.authors.map((author, index) => (
+          <span key={`${author}-${index}`}>
+            {index > 0 && ", "}
+            {author === highlight ? <strong>{author}</strong> : author}
+          </span>
+        ))}
+      </p>
+      <p className={styles.workSource}>
+        {item.venue}
+        {item.type === "patent" && item.year && `, ${item.year}`}
+      </p>
+    </li>
+  );
+}

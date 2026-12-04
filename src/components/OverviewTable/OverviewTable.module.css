@@ -1,0 +1,238 @@
+/*
+ * Overview tables (research areas, projects). A real <table> on wide screens;
+ * on narrow screens each row becomes a card, with column names shown from
+ * each cell's data-label.
+ */
+.wrap {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  min-width: 8em;
+  padding: 22px 20px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.table tbody tr {
+  position: relative;
+  transition: background var(--dur-snap) var(--ease-snap);
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+/* Coloured bar on the left of each row, in the row's area colour. */
+.table tbody td:first-child {
+  min-width: 0;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.number {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.nameLink:hover {
+  color: var(--accent);
+}
+
+.summary {
+  max-width: 52ch;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.links {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projectLink {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.projectLink:hover {
+  text-decoration: underline;
+}
+
+.area {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.areaLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* "Ongoing" badge, same as on the home project cards. */
+.ongoing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e3f6ec;
+  color: #137a46;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ongoing::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1fa463;
+  content: "";
+}
+
+.nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--faint);
+}
+
+.more {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table tbody {
+    display: grid;
+    gap: 14px;
+  }
+
+  .table tbody tr {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: inset 0 4px 0 var(--accent);
+  }
+
+  .table td,
+  .table tbody tr:first-child td {
+    padding: 8px 0;
+    border: 0;
+  }
+
+  .table tbody td:first-child {
+    box-shadow: none;
+  }
+
+  /* Column name above each value. */
+  .table td[data-label]::before {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--blue-deep);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    content: attr(data-label);
+  }
+}

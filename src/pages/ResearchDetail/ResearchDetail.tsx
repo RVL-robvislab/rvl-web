@@ -21,6 +21,7 @@ export default function ResearchDetail() {
       lead={area.summary?.[language]}
       body={area.body}
       topics={area.topics}
+      works={area.works}
       projects={content.projects.filter((project) => project.area === area.id)}
       members={area.members}
       publications={area.publications}

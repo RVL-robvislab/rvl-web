@@ -181,9 +181,10 @@
   color: var(--blue);
 }
 
+/* Three per row on wide screens, so six projects make a 3 × 2 grid. */
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: clamp(16px, 2vw, 24px);
   margin-top: clamp(28px, 4vw, 48px);
 }
@@ -291,4 +292,10 @@
 /* The PI gets a row of their own, wide enough for the full title. */
 .pis {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+
+.workCount {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
