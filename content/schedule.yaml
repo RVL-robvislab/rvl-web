@@ -1,48 +1,51 @@
-- id: 2026-08-03-a
-  weekOf: "2026-08-03"
+# 每週 Meeting 報告。取自舊網站 https://ntut-rvl.github.io/web/bulletin
+# （GitHub ntut-rvl/web 的 src/assets/meeting_records.json）；同一天兩位報告者依原順序排為 A、B 軌。
+# venue / link 原資料沒有，可自行補上。
+- id: 2026-11-23-a
+  weekOf: "2026-11-23"
   track: A
   presenterId: chi-wei-yeh
   paper:
-    title: Generative World Models for Robot Learning
-    venue: RSS 2026
-    link: https://example.com/papers/world-models
-- id: 2026-08-03-b
-  weekOf: "2026-08-03"
+    title: "Arena-Bench 2.0: A Comprehensive Benchmark of Social Navigation Approaches in Collaborative Environments"
+- id: 2026-11-23-b
+  weekOf: "2026-11-23"
   track: B
-  presenterId: kuei-ju-chang
-  paper:
-    title: Open-Vocabulary Mobile Manipulation
-    venue: ICRA 2026
-    link: https://example.com/papers/mobile-manipulation
-- id: 2026-08-10-a
-  weekOf: "2026-08-10"
-  track: A
   presenterId: le-yeh-chang
   paper:
-    title: Neural Fields in Dynamic Environments
-    venue: CVPR 2026
-    link: https://example.com/papers/neural-fields
-- id: 2026-08-10-b
-  weekOf: "2026-08-10"
-  track: B
-  presenterId: wen-hsuan-tsai
-  paper:
-    title: Vision-Language-Action Models at Scale
-    venue: CoRL 2025
-    link: https://example.com/papers/vla
-- id: 2026-08-17-a
-  weekOf: "2026-08-17"
+    title: "WMNav: Integrating Vision-Language Models into World Models for Object Goal Navigation"
+- id: 2026-11-30-a
+  weekOf: "2026-11-30"
   track: A
-  presenterId: teresa-tamba
+  presenterId: yu-huan-xiao
   paper:
-    title: Learning Dexterity from Human Videos
-    venue: NeurIPS 2025
-    link: https://example.com/papers/dexterity
-- id: 2026-08-17-b
-  weekOf: "2026-08-17"
+    title: "UAV-MaLO: Mamba-Augmented YOLO Hybrid Architecture for UAV Micro-Object Detection in Autonomous Robotics"
+- id: 2026-11-30-b
+  weekOf: "2026-11-30"
   track: B
-  presenterId: syahrul-munir
+  presenterId: wei-lun-chang
   paper:
-    title: Universal Feature Fields for 3D Scenes
-    venue: ECCV 2026
-    link: https://example.com/papers/feature-fields
+    title: "Refer and Grasp: Vision-Language Guided Continuous Dexterous Grasping"
+- id: 2026-12-07-a
+  weekOf: "2026-12-07"
+  track: A
+  presenterId: doan-pham-thao-nhu
+  paper:
+    title: "A robust MLTD3 path planning algorithm in unknown environments"
+- id: 2026-12-07-b
+  weekOf: "2026-12-07"
+  track: B
+  presenterId: jeslin-konthoujam
+  paper:
+    title: "Autonomous Hiking Trail Navigation via Semantic Segmentation and Geometric Analysis"
+- id: 2026-12-14-a
+  weekOf: "2026-12-14"
+  track: A
+  presenterId: kuei-ju-chang
+  paper:
+    title: "HeightAware-BEV: Height-Aware Feature Mapping for Efficient Bird’s-Eye-View Perception"
+- id: 2026-12-14-b
+  weekOf: "2026-12-14"
+  track: B
+  presenterId: hsin-che-huang
+  paper:
+    title: "LaneMind: Seeing Lanes Like Human Drivers"

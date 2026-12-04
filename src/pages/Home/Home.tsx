@@ -5,10 +5,19 @@ import ProjectCard from "../../components/ProjectCard/ProjectCard";
 import { content } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
+import { isOngoing } from "../../utils/period";
 import styles from "./Home.module.css";
 
 const members = content.people.filter((person) => person.role !== "alumni");
 const pis = members.filter((person) => person.role === "pi");
+/* Up to six projects on the home page: ongoing first, then newest. */
+const homeProjects = [...content.projects]
+  .sort(
+    (a, b) =>
+      Number(isOngoing(b.end)) - Number(isOngoing(a.end)) ||
+      (b.start ?? "").localeCompare(a.start ?? ""),
+  )
+  .slice(0, 6);
 const assistants = members.filter((person) => person.role === "assistant");
 const students = members.filter(
   (person) => person.role !== "pi" && person.role !== "assistant",
@@ -62,9 +71,14 @@ export default function Home() {
       {content.projects.length > 0 && (
         <section id="projects" className={`container ${styles.section}`}>
           <p className="eyebrow">{t("home.projectsEyebrow")}</p>
-          <h2 className={styles.title}>{t("home.projects")}</h2>
+          <div className={styles.titleRow}>
+            <h2 className={styles.title}>{t("home.projects")}</h2>
+            <Link className={styles.more} to={localizedPath("/projects")}>
+              {t("home.allProjects")} →
+            </Link>
+          </div>
           <div className={styles.projects}>
-            {content.projects.map((project) => (
+            {homeProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
@@ -74,7 +88,12 @@ export default function Home() {
       <section id="research" className={styles.band}>
         <div className="container">
           <p className="eyebrow">{t("home.areasEyebrow")}</p>
-          <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
+          <div className={styles.titleRow}>
+            <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
+            <Link className={styles.more} to={localizedPath("/research")}>
+              {t("home.allAreas")} →
+            </Link>
+          </div>
           <div className={styles.areas}>
             {researchAreas.map((area) => (
               <article
@@ -96,11 +115,18 @@ export default function Home() {
                 {area.summary && (
                   <p className={styles.summary}>{area.summary[language]}</p>
                 )}
-                <ul className={styles.topics}>
-                  {area.topics.map((topic) => (
-                    <li key={topic}>{topic}</li>
-                  ))}
-                </ul>
+                {area.topics.length > 0 && (
+                  <ul className={styles.topics}>
+                    {area.topics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
+                )}
+                {area.works.length > 0 && (
+                  <p className={styles.workCount}>
+                    {t("researchPage.worksCount", { count: area.works.length })}
+                  </p>
+                )}
                 <p className={styles.more}>{t("detail.more")} →</p>
               </article>
             ))}
@@ -120,7 +146,7 @@ export default function Home() {
           {pis.length > 0 && (
             <div className={`${styles.members} ${styles.pis}`}>
               {pis.map((person) => (
-                <PersonCard key={person.id} person={person} />
+                <PersonCard key={person.id} person={person} linked />
               ))}
             </div>
           )}

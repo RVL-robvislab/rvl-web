@@ -71,3 +71,40 @@
   background: var(--gradient);
   color: #fff;
 }
+
+/* Linked card (the professor): the name link covers the whole card. */
+.linked {
+  position: relative;
+}
+
+.open::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.linked:has(.open:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.linked:hover h3 {
+  color: var(--blue);
+}
+
+/* Links inside a linked card stay clickable above the card link. */
+.linked .links {
+  position: relative;
+  z-index: 1;
+}
+
+.profile {
+  margin-top: 10px;
+  color: var(--blue);
+  font-weight: 700;
+}

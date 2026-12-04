@@ -39,7 +39,16 @@
     "earlierAlumni": "更早的校友"
   },
   "publications": {
-    "empty": "尚無論文"
+    "empty": "尚無論文或專利",
+    "type": {
+      "all": "全部",
+      "journal": "期刊論文",
+      "conference": "研討會論文",
+      "book": "專書章節",
+      "patent": "專利"
+    },
+    "filter": "依類型篩選",
+    "undated": "未註明年份"
   },
   "schedule": {
     "thisWeek": "本週",
@@ -72,10 +81,11 @@
     "meetEveryone": "認識所有成員",
     "projectsEyebrow": "Projects",
     "areasEyebrow": "Research",
-    "teamEyebrow": "People"
+    "teamEyebrow": "People",
+    "allProjects": "查看全部研究計畫",
+    "allAreas": "查看全部研究領域"
   },
   "detail": {
-    "back": "返回首頁",
     "topics": "研究主題",
     "projects": "相關研究計畫",
     "members": "參與成員",
@@ -83,6 +93,48 @@
     "more": "了解更多"
   },
   "projects": {
-    "open": "專案頁面"
+    "open": "專案頁面",
+    "ongoing": "進行中"
+  },
+  "researchPage": {
+    "lead": "實驗室的研究方向與各自的研究計畫",
+    "colTopics": "研究主題",
+    "colProjects": "研究計畫",
+    "works": "研究成果",
+    "worksCount": "{{count}} 項研究成果"
+  },
+  "projectsPage": {
+    "lead": "實驗室歷年執行的研究計畫",
+    "colProject": "計畫名稱",
+    "empty": "目前沒有研究計畫",
+    "colPeriod": "起訖年月",
+    "colFunder": "補助單位",
+    "colRole": "擔任工作",
+    "ongoing": "至今"
+  },
+  "profile": {
+    "view": "個人頁面",
+    "contact": "聯絡實驗室",
+    "about": "簡介",
+    "experience": "經歷",
+    "education": "學歷",
+    "interests": "研究興趣",
+    "areas": "實驗室研究領域",
+    "students": "指導學生",
+    "current": "現任成員",
+    "alumni": "歷屆校友",
+    "teaching": "授課課程",
+    "undergraduate": "大學部",
+    "graduate": "研究所",
+    "service": "學術服務",
+    "organizing": "研討會籌備委員",
+    "programCommittee": "研討會議程委員",
+    "editorialBoard": "編輯委員",
+    "works": "著作",
+    "journals": "期刊論文",
+    "conferences": "研討會論文",
+    "bookChapters": "專書章節",
+    "onThisPage": "本頁內容",
+    "background": "經歷與學歷"
   }
 }

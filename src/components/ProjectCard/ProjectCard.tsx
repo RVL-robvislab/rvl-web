@@ -5,6 +5,7 @@ import type { Project } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
+import { formatPeriod, isOngoing } from "../../utils/period";
 import styles from "./ProjectCard.module.css";
 
 /*
@@ -44,13 +45,39 @@ export default function ProjectCard({ project }: { project: Project }) {
         />
       ) : null}
       <div className={styles.body}>
-        {area && <p className={styles.area}>{area.title[language]}</p>}
+        <div className={styles.tags}>
+          {area && <p className={styles.area}>{area.title[language]}</p>}
+          {isOngoing(project.end) && (
+            <p className={styles.ongoing}>{t("projects.ongoing")}</p>
+          )}
+        </div>
         <h3>
           <Link className={styles.open} to={localizedPath(`/projects/${project.id}`)}>
             {project.title[language]}
           </Link>
         </h3>
-        <p className={styles.summary}>{project.summary[language]}</p>
+        {project.summary ? (
+          <p className={styles.summary}>{project.summary[language]}</p>
+        ) : (
+          <dl className={styles.facts}>
+            {[
+              [
+                t("projectsPage.colPeriod"),
+                formatPeriod(project.start, project.end, t("projectsPage.ongoing")),
+              ],
+              [t("projectsPage.colFunder"), project.funder?.[language]],
+              [t("projectsPage.colRole"), project.role?.[language]],
+            ].map(
+              ([label, value]) =>
+                value && (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ),
+            )}
+          </dl>
+        )}
         <p className={styles.more}>{t("detail.more")} →</p>
         {project.link && (
           <a

@@ -1,5 +1,6 @@
 import datasetsRaw from "../../content/datasets.yaml?raw";
 import peopleRaw from "../../content/people.yaml?raw";
+import professorRaw from "../../content/professor.yaml?raw";
 import projectsRaw from "../../content/projects.yaml?raw";
 import publicationsRaw from "../../content/publications.yaml?raw";
 import scheduleRaw from "../../content/schedule.yaml?raw";
@@ -14,6 +15,7 @@ export const content = buildContent({
   publications: publicationsRaw,
   schedule: scheduleRaw,
   projects: projectsRaw,
+  professor: professorRaw,
 });
 
 const peopleById = new Map<string, Person>(

@@ -24,6 +24,9 @@
   --gradient-text: linear-gradient(90deg, #6f95ff 0%, #a98bff 100%);
   --violet: #7a4cff;
   --coral: #ff6a45;
+  --teal: #0f9d8f;
+  --amber: #d9822b;
+  --pink: #d9468a;
   --max-width: 1240px;
   --header-height: 72px;
   --section-space: clamp(72px, 10vw, 128px);
@@ -129,6 +132,28 @@ video {
 
 .accent-coral {
   --accent: var(--coral);
+}
+
+.accent-teal {
+  --accent: var(--teal);
+}
+
+.accent-amber {
+  --accent: var(--amber);
+}
+
+.accent-pink {
+  --accent: var(--pink);
+}
+
+/* Hidden visually, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Small uppercase label above a section title. */

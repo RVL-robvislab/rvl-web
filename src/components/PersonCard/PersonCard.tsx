@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { Person } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
+import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
 import styles from "./PersonCard.module.css";
 
@@ -14,29 +16,44 @@ export default function PersonCard({
   person,
   detailed = false,
   showRole = false,
+  linked = false,
 }: {
   person: Person;
   detailed?: boolean;
   /** Show the role (e.g. 碩士生) as small text under the name. */
   showRole?: boolean;
+  /** Make the whole card open the person's own page (/people/<id>). */
+  linked?: boolean;
 }) {
   const { t } = useTranslation();
   const language = useLanguage();
+  const localizedPath = useLocalizedPath();
   const links = Object.entries(person.links ?? {}) as [
     keyof typeof linkLabels,
     string,
   ][];
 
   return (
-    <article className={`reveal ${styles.person} ${detailed ? styles.detailed : ""}`}>
+    <article
+      className={`reveal ${styles.person} ${detailed ? styles.detailed : ""} ${linked ? styles.linked : ""}`}
+    >
       {person.photo && (
         <img className={styles.photo} src={asset(person.photo)} alt="" loading="lazy" />
       )}
       <div>
-        <h3>{person.name[language]}</h3>
+        <h3>
+          {linked ? (
+            <Link className={styles.open} to={localizedPath(`/people/${person.id}`)}>
+              {person.name[language]}
+            </Link>
+          ) : (
+            person.name[language]
+          )}
+        </h3>
         {showRole && <p className={styles.role}>{t(`people.role.${person.role}`)}</p>}
         {person.title && <p className={styles.title}>{person.title[language]}</p>}
         {detailed && person.bio && <p className={styles.bio}>{person.bio[language]}</p>}
+        {linked && <p className={styles.profile}>{t("profile.view")} →</p>}
         {detailed && links.length > 0 && (
           <p className={styles.links}>
             {links.map(([key, url]) => (

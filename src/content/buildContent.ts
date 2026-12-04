@@ -3,6 +3,7 @@ import type { NavItem } from "./schema";
 import {
   datasetsSchema,
   peopleSchema,
+  professorSchema,
   projectsSchema,
   publicationsSchema,
   scheduleSchema,
@@ -23,6 +24,7 @@ export type ContentSources = {
   publications: string;
   schedule: string;
   projects: string;
+  professor: string;
 };
 
 function parseYaml(source: string, filename: string): unknown {
@@ -48,11 +50,17 @@ export function buildContent(sources: ContentSources) {
     parseYaml(sources.schedule, "content/schedule.yaml"),
   );
 
+  const professor = professorSchema.parse(
+    parseYaml(sources.professor, "content/professor.yaml"),
+  );
+
   const projects = projectsSchema.parse(
     parseYaml(sources.projects, "content/projects.yaml"),
   );
   const areaIds = new Set(site.researchAreas.map((area) => area.id));
-  const strayProject = projects.find((project) => !areaIds.has(project.area));
+  const strayProject = projects.find(
+    (project) => project.area !== undefined && !areaIds.has(project.area),
+  );
   if (strayProject) {
     throw new Error(
       `Project "${strayProject.id}" references unknown research area "${strayProject.area}"`,
@@ -89,8 +97,9 @@ export function buildContent(sources: ContentSources) {
     site,
     datasets,
     people,
+    professor,
     projects,
-    publications: [...publications].sort((a, b) => b.year - a.year),
+    publications: [...publications].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
     schedule: [...schedule].sort(
       (a, b) => a.weekOf.localeCompare(b.weekOf) || a.track.localeCompare(b.track),
     ),

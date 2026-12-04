@@ -11,6 +11,27 @@
   bio:
     zh: "美國紐約州立大學石溪分校電機工程博士（2002），2013 年起任國立中正大學電機工程學系教授，2022 年起任國立臺北科技大學資訊工程系教授。研究領域為機器人學、電腦視覺與機器學習。"
     en: "PhD in Electrical Engineering, State University of New York at Stony Brook (2002). Professor at National Chung Cheng University since 2013 and at National Taipei University of Technology since 2022. Research interests: robotics, computer vision, and machine learning."
+  # 教授個人頁（/people/huei-yung-lin）用的欄位，整理自上方簡介與舊網站
+  # https://vision.ee.ccu.edu.tw/hueiyung/；period 以「–」結尾會自動顯示「至今」。
+  # 授課、學術服務與完整著作清單在 professor.yaml。
+  interests:
+    - { zh: 機器人學, en: Robotics }
+    - { zh: 電腦視覺, en: Computer vision }
+    - { zh: 機器學習, en: Machine learning }
+  education:
+    - period: "2002"
+      text:
+        zh: 美國紐約州立大學石溪分校 電機工程博士
+        en: PhD in Electrical Engineering, State University of New York at Stony Brook
+  experience:
+    - period: "2022 –"
+      text:
+        zh: 國立臺北科技大學 資訊工程系 教授
+        en: Professor, CSIE, National Taipei University of Technology
+    - period: "2013 –"
+      text:
+        zh: 國立中正大學 電機工程學系 教授
+        en: Professor, Department of Electrical Engineering, National Chung Cheng University
 # 林文文同時列在校友（2026 碩士畢業）與實驗室助理，所以有兩筆，id 不能重複。
 - id: wen-wen-lin-assistant
   name:
@@ -18,6 +39,8 @@
     en: "Wen-Wen Lin"
   role: assistant
   photo: /images/people/wen-wen-lin.webp
+  links:
+    email: mailto:winnie973314@gmail.com
 - id: syahrul-munir
   name:
     zh: "Syahrul Munir"
