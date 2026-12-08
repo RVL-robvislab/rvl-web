@@ -267,8 +267,9 @@
 }
 
 /* The PI gets a row of their own, wide enough for the full title. */
+/* The professor gets the full row as a featured card. */
 .pis {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: 1fr;
 }
 
 .workCount {

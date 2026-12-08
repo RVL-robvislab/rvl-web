@@ -133,7 +133,7 @@ export default function Home() {
           {pis.length > 0 && (
             <div className={`${styles.members} ${styles.pis}`}>
               {pis.map((person) => (
-                <PersonCard key={person.id} person={person} linked />
+                <PersonCard key={person.id} person={person} linked featured />
               ))}
             </div>
           )}
