@@ -15,8 +15,8 @@
 
 .photo {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   object-fit: cover;
   /* Portraits are often taller than wide with the face near the top: crop from the top. */
@@ -141,8 +141,8 @@
 }
 
 .featured .photo {
-  width: clamp(120px, 14vw, 168px);
-  height: clamp(120px, 14vw, 168px);
+  width: clamp(160px, 18vw, 220px);
+  height: clamp(160px, 18vw, 220px);
   box-shadow:
     0 0 0 5px rgb(255 255 255 / 0.08),
     0 0 0 6px rgb(143 176 255 / 0.45),
