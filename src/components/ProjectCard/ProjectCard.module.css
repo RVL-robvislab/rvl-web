@@ -44,13 +44,6 @@
   z-index: 1;
 }
 
-.more {
-  margin-top: auto;
-  padding-top: 8px;
-  color: var(--accent);
-  font-weight: 700;
-}
-
 .media {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -80,11 +73,6 @@
 .body h3 {
   font-size: clamp(1.2rem, 1.7vw, 1.45rem);
   line-height: 1.4;
-}
-
-.summary {
-  color: var(--muted);
-  font-size: 1.05rem;
 }
 
 .link {
@@ -122,29 +110,4 @@
   background: #1fa463;
   box-shadow: 0 0 0 3px rgb(31 164 99 / 0.2);
   content: "";
-}
-
-/* Period / funder / role, shown when a project has no summary. */
-.facts {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-}
-
-.facts div {
-  display: flex;
-  gap: 12px;
-}
-
-.facts dt {
-  flex: none;
-  width: 5.5em;
-  color: var(--faint);
-  font-size: 0.85rem;
-}
-
-.facts dd {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
 }

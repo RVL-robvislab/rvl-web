@@ -82,8 +82,8 @@
     "projectsEyebrow": "Projects",
     "areasEyebrow": "Research",
     "teamEyebrow": "People",
-    "allProjects": "All projects",
-    "allAreas": "All research areas"
+    "allProjects": "Browse all {{count}} projects",
+    "allAreas": "Explore all {{count}} research areas"
   },
   "detail": {
     "topics": "Topics",

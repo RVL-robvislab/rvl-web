@@ -71,29 +71,23 @@ export default function Home() {
       {content.projects.length > 0 && (
         <section id="projects" className={`container ${styles.section}`}>
           <p className="eyebrow">{t("home.projectsEyebrow")}</p>
-          <div className={styles.titleRow}>
-            <h2 className={styles.title}>{t("home.projects")}</h2>
-            <Link className={styles.more} to={localizedPath("/projects")}>
-              {t("home.allProjects")} →
-            </Link>
-          </div>
+          <h2 className={styles.title}>{t("home.projects")}</h2>
           <div className={styles.projects}>
             {homeProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
+          <ViewAll
+            to={localizedPath("/projects")}
+            label={t("home.allProjects", { count: content.projects.length })}
+          />
         </section>
       )}
 
       <section id="research" className={styles.band}>
         <div className="container">
           <p className="eyebrow">{t("home.areasEyebrow")}</p>
-          <div className={styles.titleRow}>
-            <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
-            <Link className={styles.more} to={localizedPath("/research")}>
-              {t("home.allAreas")} →
-            </Link>
-          </div>
+          <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
           <div className={styles.areas}>
             {researchAreas.map((area) => (
               <article
@@ -127,10 +121,13 @@ export default function Home() {
                     {t("researchPage.worksCount", { count: area.works.length })}
                   </p>
                 )}
-                <p className={styles.more}>{t("detail.more")} →</p>
               </article>
             ))}
           </div>
+          <ViewAll
+            to={localizedPath("/research")}
+            label={t("home.allAreas", { count: researchAreas.length })}
+          />
         </div>
       </section>
 
@@ -167,5 +164,19 @@ export default function Home() {
         </section>
       )}
     </>
+  );
+}
+
+/* "Browse all …" link at the bottom right of a section: text plus a round arrow. */
+function ViewAll({ to, label }: { to: string; label: string }) {
+  return (
+    <div className={styles.viewAllRow}>
+      <Link className={styles.viewAll} to={to}>
+        <span>{label}</span>
+        <span className={styles.viewAllArrow} aria-hidden="true">
+          →
+        </span>
+      </Link>
+    </div>
   );
 }
