@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import PersonCard from "../../components/PersonCard/PersonCard";
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
+import ViewAll from "../../components/ViewAll/ViewAll";
 import { content } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
@@ -77,10 +78,7 @@ export default function Home() {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
-          <ViewAll
-            to={localizedPath("/projects")}
-            label={t("home.allProjects", { count: content.projects.length })}
-          />
+          <ViewAll to={localizedPath("/projects")} label={t("home.viewAll")} />
         </section>
       )}
 
@@ -124,22 +122,14 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <ViewAll
-            to={localizedPath("/research")}
-            label={t("home.allAreas", { count: researchAreas.length })}
-          />
+          <ViewAll to={localizedPath("/research")} label={t("home.viewAll")} />
         </div>
       </section>
 
       {members.length > 0 && (
         <section className={`container ${styles.section}`}>
           <p className="eyebrow">{t("home.teamEyebrow")}</p>
-          <div className={styles.titleRow}>
-            <h2 className={styles.title}>{t("home.team")}</h2>
-            <Link className={styles.more} to={localizedPath("/people")}>
-              {t("home.meetEveryone")} →
-            </Link>
-          </div>
+          <h2 className={styles.title}>{t("home.team")}</h2>
           {pis.length > 0 && (
             <div className={`${styles.members} ${styles.pis}`}>
               {pis.map((person) => (
@@ -161,22 +151,9 @@ export default function Home() {
               ))}
             </div>
           )}
+          <ViewAll to={localizedPath("/people")} label={t("home.viewAll")} />
         </section>
       )}
     </>
-  );
-}
-
-/* "Browse all …" link at the bottom right of a section: text plus a round arrow. */
-function ViewAll({ to, label }: { to: string; label: string }) {
-  return (
-    <div className={styles.viewAllRow}>
-      <Link className={styles.viewAll} to={to}>
-        <span>{label}</span>
-        <span className={styles.viewAllArrow} aria-hidden="true">
-          →
-        </span>
-      </Link>
-    </div>
   );
 }

@@ -82,8 +82,7 @@
     "projectsEyebrow": "Projects",
     "areasEyebrow": "Research",
     "teamEyebrow": "People",
-    "allProjects": "瀏覽全部 {{count}} 項研究計畫",
-    "allAreas": "探索全部 {{count}} 個研究領域"
+    "viewAll": "查看全部"
   },
   "detail": {
     "topics": "研究主題",
@@ -135,6 +134,7 @@
     "conferences": "研討會論文",
     "bookChapters": "專書章節",
     "onThisPage": "本頁內容",
-    "background": "經歷與學歷"
+    "background": "經歷與學歷",
+    "toPublications": "前往{{page}}"
   }
 }

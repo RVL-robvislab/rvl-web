@@ -82,8 +82,7 @@
     "projectsEyebrow": "Projects",
     "areasEyebrow": "Research",
     "teamEyebrow": "People",
-    "allProjects": "Browse all {{count}} projects",
-    "allAreas": "Explore all {{count}} research areas"
+    "viewAll": "View all"
   },
   "detail": {
     "topics": "Topics",
@@ -135,6 +134,7 @@
     "conferences": "Conference papers",
     "bookChapters": "Book chapters",
     "onThisPage": "On this page",
-    "background": "Background"
+    "background": "Background",
+    "toPublications": "Go to {{page}}"
   }
 }

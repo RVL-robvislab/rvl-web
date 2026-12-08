@@ -165,22 +165,6 @@
   letter-spacing: -0.03em;
 }
 
-.titleRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-}
-
-.more {
-  font-weight: 700;
-}
-
-.more:hover {
-  color: var(--blue);
-}
-
 /* Three per row on wide screens, so six projects make a 3 × 2 grid. */
 .projects {
   display: grid;
@@ -291,45 +275,4 @@
   margin-top: 16px;
   color: var(--muted);
   font-size: 0.9rem;
-}
-
-/* Bottom-right "browse all" link: a pill with a round gradient arrow. */
-.viewAllRow {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: clamp(24px, 3vw, 36px);
-}
-
-.viewAll {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 8px 8px 22px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  font-weight: 700;
-  transition:
-    border-color var(--dur-snap) var(--ease-snap),
-    box-shadow var(--dur-snap) var(--ease-snap);
-}
-
-.viewAllArrow {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--gradient);
-  color: #fff;
-  transition: transform var(--dur-snap) var(--ease-snap);
-}
-
-.viewAll:hover {
-  border-color: var(--blue);
-  box-shadow: var(--shadow-soft);
-}
-
-.viewAll:hover .viewAllArrow {
-  transform: translateX(4px);
 }
