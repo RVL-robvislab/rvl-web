@@ -144,7 +144,7 @@ export default function Professor() {
                 ))}
                 {patents.length > 0 && (
                   <div>
-                    <dt>{t("publications.type.patent")}</dt>
+                    <dt>{t("profile.usPatents")}</dt>
                     <dd>{patents.length}</dd>
                   </div>
                 )}
@@ -167,7 +167,7 @@ export default function Professor() {
               {patents.length > 0 && (
                 <details className={styles.works}>
                   <summary>
-                    {t("publications.type.patent")}
+                    {t("profile.usPatents")}
                     <span className={styles.count}>{patents.length}</span>
                   </summary>
                   <ol className={styles.workList}>
