@@ -11,13 +11,13 @@ import styles from "./Home.module.css";
 
 const members = content.people.filter((person) => person.role !== "alumni");
 const pis = members.filter((person) => person.role === "pi");
-/* Up to six projects on the home page: ongoing first, then newest. */
-const homeProjects = [...content.projects]
-  .sort(
-    (a, b) =>
-      Number(isOngoing(b.end)) - Number(isOngoing(a.end)) ||
-      (b.start ?? "").localeCompare(a.start ?? ""),
-  )
+/*
+ * Home page shows ongoing projects only (newest first, at most six); finished
+ * projects stay on the /projects page.
+ */
+const homeProjects = content.projects
+  .filter((project) => isOngoing(project.end))
+  .sort((a, b) => (b.start ?? "").localeCompare(a.start ?? ""))
   .slice(0, 6);
 const assistants = members.filter((person) => person.role === "assistant");
 const students = members.filter(
