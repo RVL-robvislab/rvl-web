@@ -135,6 +135,7 @@
     "bookChapters": "Book chapters",
     "onThisPage": "On this page",
     "background": "Background",
-    "toPublications": "Go to {{page}}"
+    "toPublications": "Go to {{page}}",
+    "usPatents": "U.S. patents"
   }
 }
