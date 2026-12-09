@@ -2,7 +2,7 @@
 # 計畫名稱為官方中文名稱（title 只有 zh 時，英文頁也顯示中文；可另加 en）。
 # area（研究領域 id：rvs、dia、reconstruct、sur、its、cgv）可省略；
 # 目前只替 2025 年以後名稱明確的計畫標了領域。
-# 補助單位與擔任工作的英文為轉入時補譯。首頁會顯示進行中與最新的 6 筆。
+# 補助單位與擔任工作的英文為轉入時補譯。首頁只顯示執行中的計畫（最多 6 筆，新的在前）。
 # `media` is optional; without it the project still renders completely.
 #
 #   media:
@@ -28,6 +28,22 @@
 #   funder: { zh: 國家科學及技術委員會, en: National Science and Technology Council }
 #   role: { zh: 計畫主持人, en: Principal Investigator }
 #   summary: { zh: 一句話簡介, en: One-line summary }   # 首頁卡片用
+- id: project-2026-08-1
+  area: rvs
+  start: 2026-08
+  end: 2027-06
+  funder: { zh: "國科會", en: "National Science and Technology Council" }
+  role: { zh: "共同主持人", en: "Co-Principal Investigator" }
+  title:
+    zh: "智慧多模態互動機器人之行為驅動與感知技術於銀髮照護場域之整合研究"
+- id: project-2026-08-2
+  area: its
+  start: 2026-08
+  end: 2027-07
+  funder: { zh: "工研院", en: "Industrial Technology Research Institute" }
+  role: { zh: "主持人", en: "Principal Investigator" }
+  title:
+    zh: "智慧車輛AI關鍵訓練資料收集與標記"
 - id: project-2026-05-1
   area: its
   start: 2026-05
@@ -39,7 +55,7 @@
 - id: project-2026-01-1
   area: reconstruct
   start: 2026-01
-  end: 2026-11
+  end: 2027-02
   funder: { zh: "工研院", en: "Industrial Technology Research Institute" }
   role: { zh: "主持人", en: "Principal Investigator" }
   title:
