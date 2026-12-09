@@ -165,22 +165,6 @@
   letter-spacing: -0.03em;
 }
 
-.titleRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-}
-
-.more {
-  font-weight: 700;
-}
-
-.more:hover {
-  color: var(--blue);
-}
-
 /* Three per row on wide screens, so six projects make a 3 × 2 grid. */
 .projects {
   display: grid;
@@ -235,13 +219,6 @@
   color: var(--accent);
 }
 
-.area .more {
-  margin-top: auto;
-  padding-top: 20px;
-  color: var(--accent);
-  font-weight: 700;
-}
-
 /* Number in a tinted circle, like an icon badge. */
 .number {
   display: grid;
@@ -284,14 +261,15 @@
 .members {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 28px 24px;
+  gap: 40px 24px;
   align-items: end;
   margin-top: clamp(28px, 4vw, 40px);
 }
 
 /* The PI gets a row of their own, wide enough for the full title. */
+/* The professor gets the full row as a featured card. */
 .pis {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: 1fr;
 }
 
 .workCount {

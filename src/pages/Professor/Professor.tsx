@@ -5,6 +5,7 @@ import type { Person, Publication } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
+import ViewAll from "../../components/ViewAll/ViewAll";
 import NotFound from "../NotFound/NotFound";
 import styles from "./Professor.module.css";
 
@@ -60,9 +61,9 @@ export default function Professor() {
   const toc = [
     { id: "about", show: Boolean(person.bio) },
     { id: "background", show: person.experience.length + person.education.length > 0 },
-    { id: "teaching", show: hasTeaching },
-    { id: "service", show: hasService },
     { id: "works", show: hasWorks },
+    { id: "service", show: hasService },
+    { id: "teaching", show: hasTeaching },
   ].filter(({ show }) => show);
 
   return (
@@ -131,65 +132,6 @@ export default function Professor() {
             </section>
           )}
 
-          {hasTeaching && (
-            <section id="teaching" className={styles.section}>
-              <h2>{t("profile.teaching")}</h2>
-              <div className={styles.twoCols}>
-                {(["undergraduate", "graduate"] as const).map(
-                  (level) =>
-                    teaching[level].length > 0 && (
-                      <div key={level} className={styles.card}>
-                        <h3>{t(`profile.${level}`)}</h3>
-                        <ul className={styles.courses}>
-                          {teaching[level].map((course) => (
-                            <li key={course.en}>
-                              {course[language]}
-                              {language === "zh" && (
-                                <span className={styles.courseEn}>{course.en}</span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ),
-                )}
-              </div>
-            </section>
-          )}
-
-          {hasService && (
-            <section id="service" className={styles.section}>
-              <h2>{t("profile.service")}</h2>
-              <div className={styles.serviceGroups}>
-                {service.organizing.length > 0 && (
-                  <div className={styles.card}>
-                    <h3>{t("profile.organizing")}</h3>
-                    <ul className={styles.roles}>
-                      {service.organizing.map((item) => (
-                        <li key={`${item.event}-${item.role.en}`}>
-                          <span className={styles.event}>{item.event}</span>
-                          <span className={styles.role}>{item.role[language]}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {service.editorialBoard.length > 0 && (
-                  <div className={styles.card}>
-                    <h3>{t("profile.editorialBoard")}</h3>
-                    <YearsList items={service.editorialBoard} />
-                  </div>
-                )}
-                {service.programCommittee.length > 0 && (
-                  <div className={styles.card}>
-                    <h3>{t("profile.programCommittee")}</h3>
-                    <YearsList items={service.programCommittee} />
-                  </div>
-                )}
-              </div>
-            </section>
-          )}
-
           {hasWorks && (
             <section id="works" className={styles.section}>
               <h2>{t("profile.works")}</h2>
@@ -235,6 +177,73 @@ export default function Professor() {
                   </ol>
                 </details>
               )}
+
+              <ViewAll
+                to={localizedPath("/publications")}
+                label={t("profile.toPublications", {
+                  page: content.site.nav.find((item) => item.id === "publications")
+                    ?.label[language],
+                })}
+              />
+            </section>
+          )}
+
+          {hasService && (
+            <section id="service" className={styles.section}>
+              <h2>{t("profile.service")}</h2>
+              <div className={styles.serviceGroups}>
+                {service.organizing.length > 0 && (
+                  <div className={styles.card}>
+                    <h3>{t("profile.organizing")}</h3>
+                    <ul className={styles.roles}>
+                      {service.organizing.map((item) => (
+                        <li key={`${item.event}-${item.role.en}`}>
+                          <span className={styles.event}>{item.event}</span>
+                          <span className={styles.role}>{item.role[language]}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {service.editorialBoard.length > 0 && (
+                  <div className={styles.card}>
+                    <h3>{t("profile.editorialBoard")}</h3>
+                    <YearsList items={service.editorialBoard} />
+                  </div>
+                )}
+                {service.programCommittee.length > 0 && (
+                  <div className={styles.card}>
+                    <h3>{t("profile.programCommittee")}</h3>
+                    <YearsList items={service.programCommittee} />
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {hasTeaching && (
+            <section id="teaching" className={styles.section}>
+              <h2>{t("profile.teaching")}</h2>
+              <div className={styles.twoCols}>
+                {(["undergraduate", "graduate"] as const).map(
+                  (level) =>
+                    teaching[level].length > 0 && (
+                      <div key={level} className={styles.card}>
+                        <h3>{t(`profile.${level}`)}</h3>
+                        <ul className={styles.courses}>
+                          {teaching[level].map((course) => (
+                            <li key={course.en}>
+                              {course[language]}
+                              {language === "zh" && (
+                                <span className={styles.courseEn}>{course.en}</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ),
+                )}
+              </div>
             </section>
           )}
         </div>

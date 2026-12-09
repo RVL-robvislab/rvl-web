@@ -15,8 +15,8 @@
 
 .photo {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   object-fit: cover;
   /* Portraits are often taller than wide with the face near the top: crop from the top. */
@@ -107,4 +107,100 @@
   margin-top: 10px;
   color: var(--blue);
   font-weight: 700;
+}
+
+/* Featured (the professor on the home page): a wide navy card like the hero. */
+.featured {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 28px;
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(60% 120% at 100% 0%, rgb(52 103 244 / 0.4), transparent 70%),
+    radial-gradient(40% 90% at 0% 100%, rgb(122 76 255 / 0.25), transparent 70%),
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    40px 40px,
+    40px 40px;
+  box-shadow: 0 20px 50px rgb(4 16 42 / 0.25);
+  color: var(--on-dark);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
+}
+
+.featured:hover {
+  box-shadow: 0 26px 60px rgb(4 16 42 / 0.35);
+  transform: translateY(-3px);
+}
+
+.featured .photo {
+  width: clamp(160px, 18vw, 220px);
+  height: clamp(160px, 18vw, 220px);
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 0.08),
+    0 0 0 6px rgb(143 176 255 / 0.45),
+    0 16px 48px rgb(52 103 244 / 0.4);
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #8fb0ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.featured h3 {
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+.featured.linked:hover h3 {
+  color: var(--on-dark);
+}
+
+.featured .title {
+  margin-top: 8px;
+  color: var(--on-dark-muted);
+  font-size: 1.05rem;
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interests li {
+  padding: 4px 14px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 0.9rem;
+}
+
+/* "個人頁面" as a white pill on the navy card. */
+.featured .profile {
+  display: inline-flex;
+  margin-top: 22px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--on-dark);
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.featured:hover .profile {
+  background: #fff;
 }

@@ -62,8 +62,8 @@
 }
 
 .group[data-role="pi"] img {
-  width: clamp(88px, 12vw, 128px);
-  height: clamp(88px, 12vw, 128px);
+  width: clamp(140px, 16vw, 200px);
+  height: clamp(140px, 16vw, 200px);
 }
 
 .group[data-role="pi"] h3 {
@@ -100,6 +100,11 @@
 
 .year .grid > * {
   padding: 16px;
+}
+
+.year .grid img {
+  width: 80px;
+  height: 80px;
 }
 
 .year .grid h3 {

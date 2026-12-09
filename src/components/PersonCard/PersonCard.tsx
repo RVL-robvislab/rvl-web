@@ -17,6 +17,7 @@ export default function PersonCard({
   detailed = false,
   showRole = false,
   linked = false,
+  featured = false,
 }: {
   person: Person;
   detailed?: boolean;
@@ -24,6 +25,8 @@ export default function PersonCard({
   showRole?: boolean;
   /** Make the whole card open the person's own page (/people/<id>). */
   linked?: boolean;
+  /** Large navy card (the professor on the home page): role above the name, interests as tags. */
+  featured?: boolean;
 }) {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -35,12 +38,15 @@ export default function PersonCard({
 
   return (
     <article
-      className={`reveal ${styles.person} ${detailed ? styles.detailed : ""} ${linked ? styles.linked : ""}`}
+      className={`reveal ${styles.person} ${detailed ? styles.detailed : ""} ${linked ? styles.linked : ""} ${featured ? styles.featured : ""}`}
     >
       {person.photo && (
         <img className={styles.photo} src={asset(person.photo)} alt="" loading="lazy" />
       )}
       <div>
+        {featured && (
+          <p className={styles.eyebrow}>{t(`people.role.${person.role}`)}</p>
+        )}
         <h3>
           {linked ? (
             <Link className={styles.open} to={localizedPath(`/people/${person.id}`)}>
@@ -53,6 +59,13 @@ export default function PersonCard({
         {showRole && <p className={styles.role}>{t(`people.role.${person.role}`)}</p>}
         {person.title && <p className={styles.title}>{person.title[language]}</p>}
         {detailed && person.bio && <p className={styles.bio}>{person.bio[language]}</p>}
+        {featured && person.interests.length > 0 && (
+          <ul className={styles.interests}>
+            {person.interests.map((interest) => (
+              <li key={interest.en}>{interest[language]}</li>
+            ))}
+          </ul>
+        )}
         {linked && <p className={styles.profile}>{t("profile.view")} →</p>}
         {detailed && links.length > 0 && (
           <p className={styles.links}>

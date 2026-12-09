@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import PersonCard from "../../components/PersonCard/PersonCard";
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
+import ViewAll from "../../components/ViewAll/ViewAll";
 import { content } from "../../content/loadContent";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
@@ -71,29 +72,20 @@ export default function Home() {
       {content.projects.length > 0 && (
         <section id="projects" className={`container ${styles.section}`}>
           <p className="eyebrow">{t("home.projectsEyebrow")}</p>
-          <div className={styles.titleRow}>
-            <h2 className={styles.title}>{t("home.projects")}</h2>
-            <Link className={styles.more} to={localizedPath("/projects")}>
-              {t("home.allProjects")} →
-            </Link>
-          </div>
+          <h2 className={styles.title}>{t("home.projects")}</h2>
           <div className={styles.projects}>
             {homeProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
+          <ViewAll to={localizedPath("/projects")} label={t("home.viewAll")} />
         </section>
       )}
 
       <section id="research" className={styles.band}>
         <div className="container">
           <p className="eyebrow">{t("home.areasEyebrow")}</p>
-          <div className={styles.titleRow}>
-            <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
-            <Link className={styles.more} to={localizedPath("/research")}>
-              {t("home.allAreas")} →
-            </Link>
-          </div>
+          <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
           <div className={styles.areas}>
             {researchAreas.map((area) => (
               <article
@@ -127,26 +119,21 @@ export default function Home() {
                     {t("researchPage.worksCount", { count: area.works.length })}
                   </p>
                 )}
-                <p className={styles.more}>{t("detail.more")} →</p>
               </article>
             ))}
           </div>
+          <ViewAll to={localizedPath("/research")} label={t("home.viewAll")} />
         </div>
       </section>
 
       {members.length > 0 && (
         <section className={`container ${styles.section}`}>
           <p className="eyebrow">{t("home.teamEyebrow")}</p>
-          <div className={styles.titleRow}>
-            <h2 className={styles.title}>{t("home.team")}</h2>
-            <Link className={styles.more} to={localizedPath("/people")}>
-              {t("home.meetEveryone")} →
-            </Link>
-          </div>
+          <h2 className={styles.title}>{t("home.team")}</h2>
           {pis.length > 0 && (
             <div className={`${styles.members} ${styles.pis}`}>
               {pis.map((person) => (
-                <PersonCard key={person.id} person={person} linked />
+                <PersonCard key={person.id} person={person} linked featured />
               ))}
             </div>
           )}
@@ -164,6 +151,7 @@ export default function Home() {
               ))}
             </div>
           )}
+          <ViewAll to={localizedPath("/people")} label={t("home.viewAll")} />
         </section>
       )}
     </>

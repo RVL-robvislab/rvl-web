@@ -5,7 +5,7 @@ import type { Project } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
-import { formatPeriod, isOngoing } from "../../utils/period";
+import { isOngoing } from "../../utils/period";
 import styles from "./ProjectCard.module.css";
 
 /*
@@ -56,29 +56,6 @@ export default function ProjectCard({ project }: { project: Project }) {
             {project.title[language]}
           </Link>
         </h3>
-        {project.summary ? (
-          <p className={styles.summary}>{project.summary[language]}</p>
-        ) : (
-          <dl className={styles.facts}>
-            {[
-              [
-                t("projectsPage.colPeriod"),
-                formatPeriod(project.start, project.end, t("projectsPage.ongoing")),
-              ],
-              [t("projectsPage.colFunder"), project.funder?.[language]],
-              [t("projectsPage.colRole"), project.role?.[language]],
-            ].map(
-              ([label, value]) =>
-                value && (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ),
-            )}
-          </dl>
-        )}
-        <p className={styles.more}>{t("detail.more")} →</p>
         {project.link && (
           <a
             className={styles.link}
