@@ -5,9 +5,22 @@ import { useLanguage } from "../../i18n/useLanguage";
 import { asset } from "../../utils/asset";
 import styles from "./PhotoViewer.module.css";
 
+/** Stars in the card's corner, by role. */
+const rarity: Record<Person["role"], number> = {
+  pi: 3,
+  postdoc: 2,
+  assistant: 2,
+  phd: 2,
+  master: 1,
+  undergrad: 1,
+  alumni: 1,
+};
+
 /*
- * A member's photo, large, with their details — in a modal <dialog> over the
- * page (no route change). Esc, the × button or a click outside closes it.
+ * A member as a trading card, in a modal <dialog> over the page (no route
+ * change). The card arrives face down and spins a turn and a half to land
+ * face up; clicking it spins it twice more. Esc, the × button or a click
+ * outside closes it. The back is the lab's own design (a viewfinder emblem).
  */
 export default function PhotoViewer({
   person,
@@ -19,12 +32,15 @@ export default function PhotoViewer({
   const { t } = useTranslation();
   const language = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   const otherLanguage = language === "zh" ? "en" : "zh";
   const email = person.links?.email;
 
   useEffect(() => {
     const element = dialog.current;
     if (element && !element.open) element.showModal();
+    // Face down (180°) plus one full turn.
+    spin(card.current, -540, 1300);
     return () => element?.close();
   }, []);
 
@@ -39,37 +55,78 @@ export default function PhotoViewer({
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
-      <div className={styles.panel}>
-        <button
-          type="button"
-          className={styles.close}
-          aria-label={t("people.close")}
-          onClick={() => dialog.current?.close()}
+      <button
+        type="button"
+        className={styles.close}
+        aria-label={t("people.close")}
+        onClick={() => dialog.current?.close()}
+      >
+        ×
+      </button>
+      <div className={styles.stage}>
+        <div
+          ref={card}
+          className={`${styles.card} ${person.role === "pi" ? styles.gold : ""}`}
+          onClick={() => spin(card.current, -720, 1200)}
+          title={t("people.spinCard")}
         >
-          ×
-        </button>
-        {person.photo && (
-          <img
-            className={styles.photo}
-            src={asset(person.photo)}
-            alt={person.name[language]}
-          />
-        )}
-        <div className={styles.info}>
-          <p className={styles.role}>{t(`people.role.${person.role}`)}</p>
-          <h2>{person.name[language]}</h2>
-          {person.name[otherLanguage] !== person.name[language] && (
-            <p className={styles.alt}>{person.name[otherLanguage]}</p>
-          )}
-          {person.title && <p className={styles.title}>{person.title[language]}</p>}
-          {person.bio && <p className={styles.bio}>{person.bio[language]}</p>}
-          {email && (
-            <a className={styles.email} href={email}>
-              {email.replace(/^mailto:/u, "")}
-            </a>
-          )}
+          <div className={styles.front}>
+            <header className={styles.header}>
+              <div>
+                <h2>{person.name[language]}</h2>
+                {person.name[otherLanguage] !== person.name[language] && (
+                  <p className={styles.alt}>{person.name[otherLanguage]}</p>
+                )}
+              </div>
+              <p className={styles.role}>{t(`people.role.${person.role}`)}</p>
+            </header>
+            <div className={styles.window}>
+              {person.photo && (
+                <img src={asset(person.photo)} alt={person.name[language]} />
+              )}
+            </div>
+            <div className={styles.text}>
+              {person.title && <p className={styles.title}>{person.title[language]}</p>}
+              {person.bio && <p className={styles.bio}>{person.bio[language]}</p>}
+              {email && (
+                <a
+                  className={styles.email}
+                  href={email}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  {email.replace(/^mailto:/u, "")}
+                </a>
+              )}
+            </div>
+            <footer className={styles.footer}>
+              <span>ROBOT VISION LAB · NTUT</span>
+              <span aria-label={t("people.rarity", { stars: rarity[person.role] })}>
+                {"★".repeat(rarity[person.role])}
+              </span>
+            </footer>
+          </div>
+          <div className={styles.back} aria-hidden="true">
+            <div className={styles.emblem}>
+              <span className={styles.lens} />
+            </div>
+            <p className={styles.wordmark}>RVL</p>
+            <p className={styles.tagline}>ROBOT VISION LAB</p>
+          </div>
         </div>
       </div>
     </dialog>
+  );
+}
+
+/** Spin the card from `from` degrees round to face up (0°). */
+function spin(element: HTMLElement | null, from: number, duration: number) {
+  if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  element.getAnimations().forEach((animation) => animation.cancel());
+  element.animate(
+    [
+      { transform: `rotateY(${from}deg) scale(0.7)` },
+      { transform: "rotateY(0deg) scale(1)" },
+    ],
+    { duration, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
   );
 }

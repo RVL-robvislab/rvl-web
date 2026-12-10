@@ -1,30 +1,44 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./Billiards.module.css";
 
 /*
- * Billiards with the lab. Every current member's photo on the page (marked
- * `data-ball`) becomes a ball on a table the size of the window; the
- * professor's photo (`data-ball="cue"`) is the cue ball. Drag back from the
- * professor and let go to shoot. A member who drops into one of the six
- * pockets scores a point and pops back up where they started; so does the
- * professor, but that counts as a foul.
+ * Billiards with the lab. First the player picks the balls: the professor
+ * (`data-ball="cue"`) is always the cue ball, and members (`data-ball`
+ * photos on the page) fill a regulation rack — 9-ball (9 balls, diamond),
+ * 10-ball (10, triangle) or 8-ball (15, triangle). Then the table is the
+ * window: drag back from the professor and let go to shoot; the score panel
+ * in the top-right shows how hard you are pulling. A member who drops into one
+ * of the six pockets scores a point and pops back up on their rack spot; so
+ * does the professor, but that counts as a foul.
  *
  * The real photos are hidden while the game runs and copies roll around
  * instead. When the game ends (or is reset) the copies roll back to where the
  * photos are and the photos reappear, so the page looks exactly as before.
  */
 
-type Phase = "enter" | "play" | "leave";
+type Phase = "pick" | "enter" | "play" | "leave";
 type BallState = "play" | "sinking" | "appearing";
 
-interface Ball {
+interface Candidate {
   id: string;
   cue: boolean;
   name: string;
   src: string;
   photo: HTMLImageElement;
+}
+
+interface Ball extends Candidate {
+  /** 1–15 for object balls, 0 for the cue ball. */
+  number: number;
   r: number;
   x: number;
   y: number;
@@ -92,117 +106,114 @@ function ballRadius() {
   );
 }
 
-/** Current members' photos that are actually laid out on the page. */
-function gatherBalls(table: Table): Ball[] {
-  const base = ballRadius();
-  const photos = [
-    ...document.querySelectorAll<HTMLImageElement>("img[data-ball]"),
-  ].filter((photo) => photo.getClientRects().length > 0);
-  const balls = photos.map((photo): Ball => {
-    const cue = photo.dataset.ball === "cue";
-    const box = photo.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    return {
+/** Regulation games: how many object balls, and how they are racked. */
+export const GAMES = {
+  9: { rows: [1, 2, 3, 2, 1], special: { 1: 0, 9: 4 } },
+  10: { rows: [1, 2, 3, 4], special: { 1: 0, 10: 4 } },
+  15: { rows: [1, 2, 3, 4, 5], special: { 1: 0, 8: 4 } },
+} as const satisfies Record<
+  number,
+  { rows: readonly number[]; special: Record<number, number> }
+>;
+export type GameSize = keyof typeof GAMES;
+
+/** Pool-ball colours; 9–15 are the striped versions of 1–7. */
+const BALL_COLORS = [
+  "#f5c400",
+  "#1f4fd1",
+  "#d62828",
+  "#5b2a86",
+  "#f07f13",
+  "#1b8a3a",
+  "#7a1f1f",
+  "#111111",
+];
+
+function ballColor(number: number) {
+  return BALL_COLORS[number === 8 ? 7 : number > 8 ? number - 9 : number - 1];
+}
+
+/** Every member photo laid out on the page, and the professor's. */
+function gatherCandidates(): Candidate[] {
+  return [...document.querySelectorAll<HTMLImageElement>("img[data-ball]")]
+    .filter((photo) => photo.getClientRects().length > 0)
+    .map((photo) => ({
       id: photo.dataset.ballId ?? photo.src,
-      cue,
+      cue: photo.dataset.ball === "cue",
       name: photo.dataset.name ?? "",
       src: photo.currentSrc || photo.src,
       photo,
-      r: cue ? base * 1.2 : base,
-      x,
-      y,
-      vx: 0,
-      vy: 0,
-      homeX: x,
-      homeY: y,
-      state: "play",
-      t: 0,
-      pocketX: 0,
-      pocketY: 0,
-    };
-  });
-  placeHomes(balls, table);
-  for (const ball of balls) {
-    ball.x = ball.homeX;
-    ball.y = ball.homeY;
-  }
-  return balls;
+    }));
 }
 
 /*
- * Each ball's starting spot ("home", where it returns after a pocket): the
- * photos' arrangement on the page, shrunk if needed to fit the table away
- * from the rails and pockets, then nudged apart so no two balls overlap.
+ * Rack the chosen members (in the order they were picked → ball numbers) at
+ * the foot of the table, the professor on the head spot. Each ball's rack
+ * spot is its "home", where it returns after a pocket. On a tall screen the
+ * table is turned: the rack points down the screen.
  */
-function placeHomes(balls: Ball[], table: Table) {
-  if (balls.length === 0) return;
-  const big = Math.max(...balls.map((ball) => ball.r));
-  const margin = table.pocketR + big + 4;
-  const safe = {
-    left: table.left + margin,
-    top: table.top + margin,
-    right: table.right - margin,
-    bottom: table.bottom - margin,
-  };
-  const xs = balls.map((ball) => ball.homeX);
-  const ys = balls.map((ball) => ball.homeY);
-  const box = {
-    left: Math.min(...xs),
-    top: Math.min(...ys),
-    right: Math.max(...xs),
-    bottom: Math.max(...ys),
-  };
-  const scale = Math.min(
-    1,
-    (safe.right - safe.left) / Math.max(1, box.right - box.left),
-    (safe.bottom - safe.top) / Math.max(1, box.bottom - box.top),
-  );
-  // Keep the layout where it is if it fits; otherwise centre it on the table.
-  const fits =
-    scale === 1 &&
-    box.left >= safe.left &&
-    box.right <= safe.right &&
-    box.top >= safe.top &&
-    box.bottom <= safe.bottom;
-  const midX = (box.left + box.right) / 2;
-  const midY = (box.top + box.bottom) / 2;
-  const toX = fits ? midX : (safe.left + safe.right) / 2;
-  const toY = fits ? midY : (safe.top + safe.bottom) / 2;
-  for (const ball of balls) {
-    ball.homeX = toX + (ball.homeX - midX) * scale;
-    ball.homeY = toY + (ball.homeY - midY) * scale;
-  }
-  // Spread out any balls that now overlap.
-  for (let round = 0; round < 80; round += 1) {
-    let moved = false;
-    for (let i = 0; i < balls.length; i += 1) {
-      for (let j = i + 1; j < balls.length; j += 1) {
-        const a = balls[i];
-        const b = balls[j];
-        let dx = b.homeX - a.homeX;
-        let dy = b.homeY - a.homeY;
-        let dist = Math.hypot(dx, dy);
-        if (dist < 0.01) {
-          dx = Math.cos(i + j);
-          dy = Math.sin(i + j);
-          dist = 1;
-        }
-        const gap = a.r + b.r + 6 - dist;
-        if (gap <= 0) continue;
-        moved = true;
-        a.homeX -= (dx / dist) * (gap / 2);
-        a.homeY -= (dy / dist) * (gap / 2);
-        b.homeX += (dx / dist) * (gap / 2);
-        b.homeY += (dy / dist) * (gap / 2);
-      }
+function rackBalls(cue: Candidate, chosen: Candidate[], size: GameSize, table: Table) {
+  // A full 15-ball rack is wide: slightly smaller balls keep it clear of the score.
+  const r = ballRadius() * (size === 15 ? 0.85 : 1);
+  const width = table.right - table.left;
+  const height = table.bottom - table.top;
+  const wide = width >= height;
+  const d = r * 2 + 1;
+  const { rows, special } = GAMES[size];
+  // Slots in rack order: row by row from the apex.
+  const slots: { x: number; y: number }[] = [];
+  const foot = wide
+    ? { x: table.left + width * 0.62, y: table.top + height / 2 }
+    : { x: table.left + width / 2, y: table.top + height * 0.6 };
+  rows.forEach((count, row) => {
+    for (let j = 0; j < count; j += 1) {
+      const along = row * d * 0.866;
+      const across = (j - (count - 1) / 2) * d;
+      slots.push(
+        wide
+          ? { x: foot.x + along, y: foot.y + across }
+          : { x: foot.x + across, y: foot.y + along },
+      );
     }
-    for (const ball of balls) {
-      ball.homeX = clamp(ball.homeX, safe.left, safe.right);
-      ball.homeY = clamp(ball.homeY, safe.top, safe.bottom);
-    }
-    if (!moved) break;
+  });
+  // Ball numbers to slots: the game's key balls on their usual spots, the rest in order.
+  const slotOf = new Map<number, number>();
+  for (const [number, slot] of Object.entries(special))
+    slotOf.set(Number(number), slot);
+  const free = slots
+    .map((_, index) => index)
+    .filter((index) => ![...slotOf.values()].includes(index));
+  for (let number = 1; number <= size; number += 1) {
+    if (!slotOf.has(number)) slotOf.set(number, free.shift() ?? 0);
   }
+  const head = wide
+    ? { x: table.left + width * 0.25, y: table.top + height / 2 }
+    : { x: table.left + width / 2, y: table.top + height * 0.3 };
+  const make = (
+    candidate: Candidate,
+    number: number,
+    at: { x: number; y: number },
+  ): Ball => ({
+    ...candidate,
+    number,
+    r: number === 0 ? r * 1.2 : r,
+    x: at.x,
+    y: at.y,
+    vx: 0,
+    vy: 0,
+    homeX: at.x,
+    homeY: at.y,
+    state: "play",
+    t: 0,
+    pocketX: 0,
+    pocketY: 0,
+  });
+  return [
+    make(cue, 0, head),
+    ...chosen.map((candidate, index) =>
+      make(candidate, index + 1, slots[slotOf.get(index + 1) ?? index]),
+    ),
+  ];
 }
 
 function clamp(value: number, min: number, max: number) {
@@ -228,7 +239,11 @@ export default function Billiards({
   const balls = useRef<Ball[]>([]);
   const nodes = useRef(new Map<string, HTMLDivElement>());
   const [list, setList] = useState<Ball[]>([]);
-  const [phase, setPhase] = useState<Phase>("enter");
+  const [phase, setPhase] = useState<Phase>("pick");
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [size, setSize] = useState<GameSize>(9);
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [, redraw] = useState(0);
   const [score, setScore] = useState({ points: 0, shots: 0, fouls: 0 });
   const [news, setNews] = useState<{ text: string; key: number } | null>(null);
   const [aim, setAim] = useState<{
@@ -239,21 +254,53 @@ export default function Billiards({
     power: number;
   } | null>(null);
   const aiming = useRef(false);
+  /** Strength of the last shot, shown after letting go. */
+  const [lastPower, setLastPower] = useState(0);
 
-  // Gather the photos once, hide them, and lock the page scroll.
+  // Find the photos and lock the page scroll; the photos stay put until the game starts.
   useLayoutEffect(() => {
-    const found = gatherBalls(table.current);
-    balls.current = found;
-    setList(found);
-    for (const ball of found) ball.photo.style.visibility = "hidden";
+    setCandidates(gatherCandidates());
     const root = document.documentElement;
     const overflow = root.style.overflow;
     root.style.overflow = "hidden";
     return () => {
-      for (const ball of found) ball.photo.style.visibility = "";
+      for (const ball of balls.current) ball.photo.style.visibility = "";
       root.style.overflow = overflow;
     };
   }, []);
+
+  const professor = candidates.find((candidate) => candidate.cue);
+  const members = candidates.filter((candidate) => !candidate.cue);
+
+  const toggle = (id: string) =>
+    setChosen((picked) =>
+      picked.includes(id)
+        ? picked.filter((other) => other !== id)
+        : picked.length < size
+          ? [...picked, id]
+          : picked,
+    );
+
+  const pickRandom = () =>
+    setChosen(
+      [...members]
+        .map((member) => ({ member, key: Math.random() }))
+        .sort((a, b) => a.key - b.key)
+        .slice(0, size)
+        .map(({ member }) => member.id),
+    );
+
+  const start = () => {
+    if (!professor || chosen.length !== size) return;
+    const picked = chosen
+      .map((id) => members.find((member) => member.id === id))
+      .filter((member): member is Candidate => Boolean(member));
+    const racked = rackBalls(professor, picked, size, table.current);
+    balls.current = racked;
+    for (const ball of racked) ball.photo.style.visibility = "hidden";
+    setList(racked);
+    setPhase("enter");
+  };
 
   // Draw every ball where the simulation says it is.
   const paint = useCallback(() => {
@@ -310,6 +357,11 @@ export default function Billiards({
   // Balls → photos when the game ends.
   useEffect(() => {
     if (!leaving) return;
+    if (phase === "pick") {
+      setPhase("leave");
+      const timer = window.setTimeout(onLeft, 300);
+      return () => window.clearTimeout(timer);
+    }
     setPhase("leave");
     setAim(null);
     aiming.current = false;
@@ -324,6 +376,8 @@ export default function Billiards({
     }
     const timer = window.setTimeout(onLeft, MORPH_MS + 40);
     return () => window.clearTimeout(timer);
+    // Only when `leaving` turns on; the phase at that moment decides how.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leaving, onLeft]);
 
   // The physics loop.
@@ -460,14 +514,18 @@ export default function Billiards({
     const onResize = () => {
       table.current = makeTable();
       const tb = table.current;
-      for (const ball of balls.current) {
-        ball.x = clamp(ball.x, tb.left + ball.r, tb.right - ball.r);
-        ball.y = clamp(ball.y, tb.top + ball.r, tb.bottom - ball.r);
-        const box = ball.photo.getBoundingClientRect();
-        ball.homeX = box.left + box.width / 2;
-        ball.homeY = box.top + box.height / 2;
+      const [cueBall, ...rest] = balls.current;
+      if (cueBall) {
+        // New rack spots for the new table size; balls in play stay where they are.
+        const spots = rackBalls(cueBall, rest, rest.length as GameSize, tb);
+        balls.current.forEach((ball, index) => {
+          ball.homeX = spots[index].homeX;
+          ball.homeY = spots[index].homeY;
+          ball.x = clamp(ball.x, tb.left + ball.r, tb.right - ball.r);
+          ball.y = clamp(ball.y, tb.top + ball.r, tb.bottom - ball.r);
+        });
       }
-      placeHomes(balls.current, tb);
+      redraw((n) => n + 1);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
@@ -532,6 +590,7 @@ export default function Billiards({
         const dy = ball.y - event.clientY;
         const length = Math.min(Math.hypot(dx, dy), MAX_DRAG);
         if (length < 12) return;
+        setLastPower(length / MAX_DRAG);
         const speed = (length / MAX_DRAG) * MAX_SHOT;
         const angle = Math.atan2(dy, dx);
         ball.vx = Math.cos(angle) * speed;
@@ -581,44 +640,164 @@ export default function Billiards({
           className={`${styles.ball} ${ball.cue ? styles.cue : ""}`}
         >
           <img src={ball.src} alt="" draggable={false} />
+          {ball.number > 0 && (
+            <span
+              className={`${styles.number} ${ball.number > 8 ? styles.stripe : ""}`}
+              style={{ "--ball": ballColor(ball.number) } as CSSProperties}
+            >
+              {ball.number}
+            </span>
+          )}
         </div>
       ))}
 
-      <div
-        className={styles.board}
-        onPointerDown={(event) => event.stopPropagation()}
-        role="status"
-      >
-        <p className={styles.boardHeading}>🎱 {t("play.billiards")}</p>
-        <dl>
-          <div>
-            <dt>{t("play.points")}</dt>
-            <dd>{score.points}</dd>
-          </div>
-          <div>
-            <dt>{t("play.shots")}</dt>
-            <dd>{score.shots}</dd>
-          </div>
-          <div>
-            <dt>{t("play.fouls")}</dt>
-            <dd>{score.fouls}</dd>
-          </div>
-        </dl>
-        {news && (
-          <p key={news.key} className={styles.news}>
-            {news.text}
-          </p>
-        )}
-        <p className={styles.help}>{t("play.billiardsHelp")}</p>
-        <button
-          type="button"
-          className={styles.close}
-          aria-label={t("play.exit")}
-          onClick={onExit}
+      {phase === "pick" || (phase === "leave" && list.length === 0) ? (
+        <div
+          className={styles.picker}
+          onPointerDown={(event) => event.stopPropagation()}
         >
-          ×
-        </button>
-      </div>
+          <button
+            type="button"
+            className={styles.close}
+            aria-label={t("play.exit")}
+            onClick={onExit}
+          >
+            ×
+          </button>
+          <p className={styles.boardHeading}>🎱 {t("play.pickHeading")}</p>
+          <div
+            className={styles.games}
+            role="radiogroup"
+            aria-label={t("play.gameLabel")}
+          >
+            {(Object.keys(GAMES).map(Number) as GameSize[]).map((game) => (
+              <button
+                key={game}
+                type="button"
+                role="radio"
+                aria-checked={size === game}
+                disabled={members.length < game}
+                className={size === game ? styles.gameOn : ""}
+                onClick={() => {
+                  setSize(game);
+                  setChosen((picked) => picked.slice(0, game));
+                }}
+              >
+                {t(`play.game${game}`)}
+                <small>{t("play.ballCount", { count: game })}</small>
+              </button>
+            ))}
+          </div>
+          <p className={styles.pickNote}>
+            {t("play.pickRule", { count: size })}
+            <strong className={styles.counter}>
+              {t("play.picked", { picked: chosen.length, total: size })}
+            </strong>
+          </p>
+          <ul className={styles.roster}>
+            {professor && (
+              <li>
+                <span className={`${styles.pick} ${styles.pickCue}`}>
+                  <img src={professor.src} alt="" />
+                  <span className={styles.pickName}>{professor.name}</span>
+                  <span className={styles.pickTag}>{t("play.cueBall")}</span>
+                </span>
+              </li>
+            )}
+            {members.map((member) => {
+              const order = chosen.indexOf(member.id);
+              return (
+                <li key={member.id}>
+                  <button
+                    type="button"
+                    className={`${styles.pick} ${order >= 0 ? styles.picked : ""}`}
+                    aria-pressed={order >= 0}
+                    disabled={order < 0 && chosen.length >= size}
+                    onClick={() => toggle(member.id)}
+                  >
+                    <img src={member.src} alt="" />
+                    <span className={styles.pickName}>{member.name}</span>
+                    {order >= 0 && (
+                      <span
+                        className={`${styles.number} ${order + 1 > 8 ? styles.stripe : ""}`}
+                        style={{ "--ball": ballColor(order + 1) } as CSSProperties}
+                      >
+                        {order + 1}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className={styles.help}>{t("play.billiardsHelp")}</p>
+          <div className={styles.pickActions}>
+            <button type="button" onClick={pickRandom}>
+              🎲 {t("play.random")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setChosen([])}
+              disabled={!chosen.length}
+            >
+              {t("play.clear")}
+            </button>
+            <button
+              type="button"
+              className={styles.startButton}
+              disabled={chosen.length !== size || !professor}
+              onClick={start}
+            >
+              {t("play.start")}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div
+          className={styles.board}
+          onPointerDown={(event) => event.stopPropagation()}
+          role="status"
+        >
+          <p className={styles.boardHeading}>🎱 {t("play.billiards")}</p>
+          <dl>
+            <div>
+              <dt>{t("play.points")}</dt>
+              <dd>{score.points}</dd>
+            </div>
+            <div>
+              <dt>{t("play.shots")}</dt>
+              <dd>{score.shots}</dd>
+            </div>
+            <div>
+              <dt>{t("play.fouls")}</dt>
+              <dd>{score.fouls}</dd>
+            </div>
+          </dl>
+          <div className={styles.power}>
+            <span>{t("play.power")}</span>
+            <span className={styles.meter}>
+              <span
+                className={`${styles.fill} ${aim ? styles.live : ""}`}
+                style={{ width: `${Math.round((aim?.power ?? lastPower) * 100)}%` }}
+              />
+            </span>
+            <strong>{Math.round((aim?.power ?? lastPower) * 100)}%</strong>
+          </div>
+          {news && (
+            <p key={news.key} className={styles.news}>
+              {news.text}
+            </p>
+          )}
+          <button
+            type="button"
+            className={styles.close}
+            aria-label={t("play.exit")}
+            onClick={onExit}
+          >
+            ×
+          </button>
+        </div>
+      )}
     </div>,
     document.body,
   );

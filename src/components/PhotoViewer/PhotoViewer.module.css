@@ -1,48 +1,33 @@
+/* The dialog is just a transparent stage; the card is the visible thing. */
 .dialog {
-  width: min(92vw, 520px);
-  max-height: 92vh;
+  width: min(88vw, 380px, 62vh);
+  max-width: none;
+  max-height: none;
   padding: 0;
-  overflow: auto;
+  overflow: visible;
   border: 0;
-  border-radius: 28px;
-  background: var(--surface);
-  box-shadow: 0 30px 80px rgb(4 16 42 / 0.45);
+  background: none;
   color: var(--ink);
 }
 
 .dialog::backdrop {
-  background: rgb(4 16 42 / 0.6);
+  background: rgb(4 16 42 / 0.65);
   backdrop-filter: blur(4px);
-}
-
-.dialog[open] {
-  animation: pop var(--dur-snap) var(--ease-snap);
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
-
-.panel {
-  position: relative;
 }
 
 .close {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 1;
+  top: -16px;
+  right: -16px;
+  z-index: 2;
   display: grid;
   width: 40px;
   height: 40px;
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
   color: var(--ink);
   cursor: pointer;
   font-size: 1.5rem;
@@ -50,60 +35,128 @@
 }
 
 .close:hover {
-  background: #fff;
   color: var(--blue);
 }
 
-/* Square photo across the top of the panel. */
-.photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 50% 15%;
-  background: var(--tint);
+.stage {
+  perspective: 1400px;
 }
 
-.info {
-  padding: 24px 28px 30px;
+/* A trading card: 63 × 88, two faces back to back. */
+.card {
+  position: relative;
+  aspect-ratio: 63 / 88;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  --frame: linear-gradient(135deg, #cfe0ff 0%, #7a9cf8 45%, #3467f4 100%);
 }
 
-.role {
-  color: var(--blue-deep);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* The professor's card has a gold frame. */
+.gold {
+  --frame: linear-gradient(135deg, #fff4c2 0%, #f3c74b 40%, #c98a14 100%);
 }
 
-.info h2 {
-  margin-top: 6px;
-  font-size: 1.9rem;
-  letter-spacing: -0.02em;
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.45);
+}
+
+/* Front: coloured frame, then a light inner panel. */
+.front {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 10px solid transparent;
+  background:
+    linear-gradient(180deg, #fbfcff, #eef3ff) padding-box,
+    var(--frame) border-box;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.header h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .alt {
-  margin-top: 2px;
+  margin-top: 1px;
   color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.role {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--on-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* The photo in a framed window. */
+.window {
+  flex: 1;
+  min-height: 40%;
+  overflow: hidden;
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 30%, #fff, #dbe6ff) padding-box,
+    var(--frame) border-box;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+.text {
+  flex: none;
+  max-height: 38%;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.85rem;
 }
 
 .title {
-  margin-top: 10px;
-  color: var(--muted);
+  color: var(--blue-deep);
+  font-weight: 700;
 }
 
 .bio {
-  margin-top: 14px;
-  line-height: 1.8;
+  margin-top: 6px;
+  line-height: 1.6;
 }
 
 .email {
   display: inline-block;
-  margin-top: 16px;
-  padding: 6px 14px;
+  margin-top: 8px;
+  padding: 3px 12px;
   border-radius: 999px;
   background: var(--tint);
   color: var(--blue-deep);
+  font-size: 0.8rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -113,8 +166,97 @@
   color: #fff;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dialog[open] {
-    animation: none;
-  }
+.footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.footer span:last-child {
+  color: #d99a1e;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* Back: the lab's own design — a navy swirl with a viewfinder emblem. */
+.back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 10px solid transparent;
+  background:
+    radial-gradient(circle at 50% 45%, rgb(52 103 244 / 0.55), transparent 55%)
+      padding-box,
+    repeating-conic-gradient(
+        from 0deg at 50% 45%,
+        #0a1d4d 0deg 10deg,
+        #06143a 10deg 20deg
+      )
+      padding-box,
+    linear-gradient(135deg, #f7e7b0, #c9a245 50%, #8a6a1d) border-box;
+  transform: rotateY(180deg);
+}
+
+.emblem {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background:
+    linear-gradient(#f3d98a, #f3d98a) top left / 34px 3px,
+    linear-gradient(#f3d98a, #f3d98a) top left / 3px 34px,
+    linear-gradient(#f3d98a, #f3d98a) top right / 34px 3px,
+    linear-gradient(#f3d98a, #f3d98a) top right / 3px 34px,
+    linear-gradient(#f3d98a, #f3d98a) bottom left / 34px 3px,
+    linear-gradient(#f3d98a, #f3d98a) bottom left / 3px 34px,
+    linear-gradient(#f3d98a, #f3d98a) bottom right / 34px 3px,
+    linear-gradient(#f3d98a, #f3d98a) bottom right / 3px 34px;
+  background-repeat: no-repeat;
+}
+
+/* Crosshair. */
+.emblem::before {
+  position: absolute;
+  inset: 12%;
+  background:
+    linear-gradient(rgb(243 217 138 / 0.5), rgb(243 217 138 / 0.5)) center / 2px 100%,
+    linear-gradient(rgb(243 217 138 / 0.5), rgb(243 217 138 / 0.5)) center / 100% 2px;
+  background-repeat: no-repeat;
+  content: "";
+}
+
+/* Lens: rings and a bright centre. */
+.lens {
+  position: absolute;
+  inset: 24%;
+  border: 3px solid #f3d98a;
+  border-radius: 50%;
+  background: radial-gradient(circle, #8fb0ff 0 9%, #3467f4 10% 34%, #0a1d4d 36%);
+  box-shadow:
+    0 0 0 8px rgb(243 217 138 / 0.18),
+    0 0 0 11px rgb(243 217 138 / 0.55),
+    0 0 40px rgb(143 176 255 / 0.6);
+}
+
+.wordmark {
+  margin-top: 10px;
+  color: #f3d98a;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  line-height: 1;
+  text-shadow: 0 2px 0 #8a6a1d;
+}
+
+.tagline {
+  color: rgb(243 217 138 / 0.8);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
 }
