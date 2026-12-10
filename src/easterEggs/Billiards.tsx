@@ -266,6 +266,15 @@ export default function Billiards({
   );
   const over = useRef(false);
   const [board, setBoard] = useState<Board | null>(null);
+  /** How far the score panel has been dragged from its corner (remembered). */
+  const [panelShift, setPanelShift] = useState(readPanelShift);
+  const panelDrag = useRef<{
+    pointer: number;
+    startX: number;
+    startY: number;
+    shift: { x: number; y: number };
+    box: DOMRect;
+  } | null>(null);
   const navigate = useNavigate();
   const localize = useLocalizedPath();
   const [news, setNews] = useState<{ text: string; key: number } | null>(null);
@@ -876,10 +885,63 @@ export default function Billiards({
       ) : (
         <div
           className={styles.board}
-          onPointerDown={(event) => event.stopPropagation()}
+          style={{ transform: `translate(${panelShift.x}px, ${panelShift.y}px)` }}
           role="status"
+          title={t("play.dragPanel")}
+          // Drag the panel anywhere (except by its buttons) so it doesn't hide balls.
+          onPointerDown={(event) => {
+            event.stopPropagation();
+            if (event.button !== 0 || (event.target as HTMLElement).closest("button"))
+              return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            event.currentTarget.classList.add(styles.dragging);
+            panelDrag.current = {
+              pointer: event.pointerId,
+              startX: event.clientX,
+              startY: event.clientY,
+              shift: panelShift,
+              box: event.currentTarget.getBoundingClientRect(),
+            };
+          }}
+          onPointerMove={(event) => {
+            const drag = panelDrag.current;
+            if (!drag || drag.pointer !== event.pointerId) return;
+            // Keep the whole panel on screen.
+            const dx = clamp(
+              event.clientX - drag.startX,
+              -drag.box.left,
+              window.innerWidth - drag.box.right,
+            );
+            const dy = clamp(
+              event.clientY - drag.startY,
+              -drag.box.top,
+              window.innerHeight - drag.box.bottom,
+            );
+            setPanelShift({ x: drag.shift.x + dx, y: drag.shift.y + dy });
+          }}
+          onPointerUp={(event) => {
+            if (!panelDrag.current) return;
+            panelDrag.current = null;
+            event.currentTarget.classList.remove(styles.dragging);
+            savePanelShift(panelShift);
+          }}
+          onPointerCancel={(event) => {
+            panelDrag.current = null;
+            event.currentTarget.classList.remove(styles.dragging);
+          }}
+          // Double-click puts it back in the corner.
+          onDoubleClick={(event) => {
+            if ((event.target as HTMLElement).closest("button")) return;
+            setPanelShift({ x: 0, y: 0 });
+            savePanelShift({ x: 0, y: 0 });
+          }}
         >
-          <p className={styles.boardHeading}>🎱 {name}</p>
+          <p className={styles.boardHeading}>
+            <span>🎱 {name}</span>
+            <span className={styles.grip} aria-hidden="true">
+              ⠿
+            </span>
+          </p>
           <dl>
             <div>
               <dt>{t("play.points")}</dt>
@@ -969,6 +1031,35 @@ export default function Billiards({
     </div>,
     document.body,
   );
+}
+
+const PANEL_KEY = "rvl-billiards-panel";
+
+/** Where the score panel was last dragged to, if it still fits this window. */
+function readPanelShift(): { x: number; y: number } {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PANEL_KEY) ?? "null");
+    if (
+      saved &&
+      Number.isFinite(saved.x) &&
+      Number.isFinite(saved.y) &&
+      Math.abs(saved.x) < window.innerWidth - 240 &&
+      Math.abs(saved.y) < window.innerHeight - 260
+    ) {
+      return { x: saved.x, y: saved.y };
+    }
+  } catch {
+    // Nothing saved.
+  }
+  return { x: 0, y: 0 };
+}
+
+function savePanelShift(shift: { x: number; y: number }) {
+  try {
+    localStorage.setItem(PANEL_KEY, JSON.stringify(shift));
+  } catch {
+    // Not remembered.
+  }
 }
 
 /** Top ten for one game type; `highlight` marks a place (1-based). */

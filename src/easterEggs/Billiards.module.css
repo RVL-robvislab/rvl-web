@@ -102,6 +102,21 @@
   box-shadow: 0 14px 40px rgb(0 0 0 / 0.35);
   color: var(--on-dark);
   font-family: var(--font);
+  cursor: grab;
+  touch-action: none;
+}
+
+.dragging {
+  cursor: grabbing;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
+}
+
+/* Grip dots: the panel can be dragged. */
+.grip {
+  margin-right: 34px;
+  color: var(--on-dark-muted);
+  font-size: 1rem;
+  letter-spacing: -0.1em;
 }
 
 .boardHeading {
@@ -607,4 +622,10 @@
 .resultLine {
   margin: 8px 0 4px;
   color: var(--on-dark-muted);
+}
+
+.board .boardHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
 }

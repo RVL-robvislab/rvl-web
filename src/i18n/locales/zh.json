@@ -205,6 +205,7 @@
     "rankBalls": "{{points}}/{{total}} 球",
     "rankShots": "{{shots}} 桿",
     "sharedBoard": "所有人共用的排行榜（進球多者在前，同分比桿數少）",
-    "localBoard": "目前只存在這台電腦的瀏覽器裡（進球多者在前，同分比桿數少）"
+    "localBoard": "目前只存在這台電腦的瀏覽器裡（進球多者在前，同分比桿數少）",
+    "dragPanel": "拖曳可移動計分板，雙擊回到右上角"
   }
 }
