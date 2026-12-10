@@ -13,6 +13,13 @@ const forbidden = [
   },
 ];
 
+/*
+ * Easter eggs are exempt: the professor photo's right-click toys (spin, bounce,
+ * billiards) need a frame loop, and each one only runs after a visitor picks it
+ * from that menu — user-triggered, and stoppable from the same menu.
+ */
+const exempt = ["src/easterEggs/"];
+
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
@@ -23,6 +30,8 @@ function sourceFiles(directory: string): string[] {
 
 const errors: string[] = [];
 for (const file of sourceFiles(sourceRoot.pathname)) {
+  if (exempt.some((prefix) => relative(root.pathname, file).startsWith(prefix)))
+    continue;
   const source = readFileSync(file, "utf8");
   for (const rule of forbidden) {
     if (rule.pattern.test(source)) {

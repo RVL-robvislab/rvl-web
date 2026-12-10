@@ -151,5 +151,25 @@
     "soundReplay": "再聽一次",
     "soundOn": "開啟音效",
     "soundOff": "靜音"
+  },
+  "play": {
+    "menu": "老師模式",
+    "spin": "旋轉",
+    "spinReset": "重置旋轉",
+    "spinHint": "按 + / − 調整轉速",
+    "bounce": "彈跳",
+    "bounceReset": "重置彈跳",
+    "billiards": "撞球",
+    "billiardsReset": "重置撞球",
+    "billiardsHint": "全體成員變成撞球",
+    "resetAll": "全部重置",
+    "speed": "轉速 {{speed}}°/s",
+    "points": "得分",
+    "shots": "桿數",
+    "fouls": "犯規",
+    "pocketed": "{{name}} 進袋！+1",
+    "scratch": "老師自己掉袋了！犯規",
+    "billiardsHelp": "按住老師往後拖曳瞄準，放開擊球。右鍵可開選單重置，Esc 結束。",
+    "exit": "結束撞球"
   }
 }
