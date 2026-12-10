@@ -296,6 +296,26 @@
   transform: none;
 }
 
+/* Spin speed under the spinning photo (+ / − change it). */
+.speed {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  width: max-content;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--on-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.featured .speed {
+  background: rgb(255 255 255 / 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .photoButton,
   .dodging,

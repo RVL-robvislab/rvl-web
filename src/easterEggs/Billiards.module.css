@@ -1,0 +1,190 @@
+/* The whole window becomes the table: wooden rail around green felt. */
+.table {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.felt {
+  position: absolute;
+  inset: 0;
+  border: 16px solid #6b3f1f;
+  background:
+    radial-gradient(70% 70% at 50% 45%, rgb(27 138 86 / 0.92), rgb(10 84 52 / 0.96)),
+    #0b5434;
+  box-shadow:
+    inset 0 0 0 2px rgb(0 0 0 / 0.35),
+    inset 0 0 60px rgb(0 0 0 / 0.35);
+  animation: felt-in 0.45s ease both;
+}
+
+.fading .felt {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.1s;
+}
+
+@keyframes felt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.pocket {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #000 55%, #1d130b 100%);
+  box-shadow: 0 0 0 4px rgb(0 0 0 / 0.25);
+}
+
+.ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 6px 14px rgb(0 0 0 / 0.45);
+  transform-origin: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ball img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* The professor: the cue ball gets a gold ring. */
+.cue {
+  box-shadow:
+    0 0 0 4px #ffd34d,
+    0 0 0 7px rgb(255 211 77 / 0.35),
+    0 8px 18px rgb(0 0 0 / 0.5);
+}
+
+.morphing {
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    width 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    height 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.aim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.aim line {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+/* Score in the top-right corner, clear of the corner pocket. */
+.board {
+  position: absolute;
+  top: 28px;
+  right: 92px;
+  width: 210px;
+  padding: 14px 16px 12px;
+  border-radius: 18px;
+  background: rgb(4 16 42 / 0.88);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.35);
+  color: var(--on-dark);
+  font-family: var(--font);
+}
+
+.boardHeading {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.board dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+}
+
+.board dl div {
+  padding: 6px 0;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.08);
+  text-align: center;
+}
+
+.board dt {
+  color: var(--on-dark-muted);
+  font-size: 0.72rem;
+}
+
+.board dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.news {
+  margin: 10px 0 0;
+  color: #ffd34d;
+  font-weight: 700;
+  animation: news-pop 0.3s ease both;
+}
+
+@keyframes news-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.help {
+  margin: 8px 0 0;
+  color: var(--on-dark-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--on-dark);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+@media (width <= 600px) {
+  .board {
+    top: 24px;
+    right: 64px;
+    left: auto;
+    width: 170px;
+    padding: 10px 12px;
+  }
+
+  .board dd {
+    font-size: 1.2rem;
+  }
+}

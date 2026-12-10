@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { Person } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
+import Billiards from "../../easterEggs/Billiards";
+import PlayMenu, { type Toy } from "../../easterEggs/PlayMenu";
+import { useSpinBounce } from "../../easterEggs/useSpinBounce";
 import PhotoViewer from "../PhotoViewer/PhotoViewer";
 import styles from "./PersonCard.module.css";
 
@@ -16,7 +19,8 @@ const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as c
  *
  * Clicking a photo opens it large with the member's details (PhotoViewer).
  * The professor's photo is the exception, a small joke: it dodges to a random
- * spot on screen every time someone tries to click it.
+ * spot on screen every time someone tries to click it. Right-clicking it opens
+ * a menu of toys (spin, bounce, billiards with the lab); see src/easterEggs/.
  */
 export default function PersonCard({
   person,
@@ -51,6 +55,33 @@ export default function PersonCard({
   // Bubble on the side with more room, so it stays on screen.
   const [bubbleLeft, setBubbleLeft] = useState(false);
   const dodges = person.role === "pi";
+  const photo = useRef<HTMLImageElement>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [toys, setToys] = useState<Record<Toy, boolean>>({
+    spin: false,
+    bounce: false,
+    billiards: false,
+  });
+  const [leaving, setLeaving] = useState(false);
+  const speed = useSpinBounce(photo, toys.spin, toys.bounce);
+  const closeMenu = useCallback(() => setMenu(null), []);
+  const endBilliards = useCallback(() => setLeaving(true), []);
+  const billiardsGone = useCallback(() => {
+    setLeaving(false);
+    setToys((on) => ({ ...on, billiards: false }));
+  }, []);
+  const pickToy = (toy: Toy) => {
+    // Picking a toy that is on resets it.
+    if (toy === "billiards" && toys.billiards) endBilliards();
+    else setToys((on) => ({ ...on, [toy]: !on[toy] }));
+  };
+  const resetAll = () => {
+    setToys((on) => ({ ...on, spin: false, bounce: false }));
+    if (toys.billiards) endBilliards();
+    setDodge({ x: 0, y: 0 });
+    setMisses(0);
+    setTaunting(false);
+  };
   const links = Object.entries(person.links ?? {}) as [
     keyof typeof linkLabels,
     string,
@@ -68,6 +99,21 @@ export default function PersonCard({
             dodges ? { transform: `translate(${dodge.x}px, ${dodge.y}px)` } : undefined
           }
           aria-label={t("people.viewPhoto", { name: person.name[language] })}
+          onContextMenu={
+            dodges
+              ? (event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  // From the keyboard (menu key) there is no pointer: use the photo.
+                  const box = event.currentTarget.getBoundingClientRect();
+                  const fromKeys = event.clientX === 0 && event.clientY === 0;
+                  setMenu({
+                    x: fromKeys ? box.right : event.clientX,
+                    y: fromKeys ? box.top : event.clientY,
+                  });
+                }
+              : undefined
+          }
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -86,11 +132,21 @@ export default function PersonCard({
           }}
         >
           <img
+            ref={photo}
             className={styles.photo}
             src={asset(person.photo)}
             alt=""
             loading="lazy"
+            // Current members are the balls in the professor's billiards game.
+            data-ball={person.role === "alumni" ? undefined : dodges ? "cue" : "member"}
+            data-ball-id={person.id}
+            data-name={person.name[language]}
           />
+          {dodges && toys.spin && (
+            <span className={styles.speed} aria-live="polite">
+              {t("play.speed", { speed })}
+            </span>
+          )}
           {dodges && misses >= 3 && (
             <span
               className={`${styles.taunt} ${taunting ? styles.tauntShown : ""} ${bubbleLeft ? styles.tauntLeft : ""}`}
@@ -102,6 +158,24 @@ export default function PersonCard({
         </button>
       )}
       {viewing && <PhotoViewer person={person} onClose={() => setViewing(false)} />}
+      {menu && (
+        <PlayMenu
+          x={menu.x}
+          y={menu.y}
+          active={{ ...toys, billiards: toys.billiards && !leaving }}
+          onPick={pickToy}
+          onResetAll={resetAll}
+          onClose={closeMenu}
+        />
+      )}
+      {toys.billiards && (
+        <Billiards
+          leaving={leaving}
+          onLeft={billiardsGone}
+          onMenu={(x, y) => setMenu({ x, y })}
+          onExit={endBilliards}
+        />
+      )}
       <div>
         {featured && (
           <p className={styles.eyebrow}>{t(`people.role.${person.role}`)}</p>

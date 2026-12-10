@@ -151,5 +151,25 @@
     "soundReplay": "Play again",
     "soundOn": "Sound on",
     "soundOff": "Mute"
+  },
+  "play": {
+    "menu": "Professor mode",
+    "spin": "Spin",
+    "spinReset": "Reset spin",
+    "spinHint": "Press + / − to change speed",
+    "bounce": "Bounce",
+    "bounceReset": "Reset bounce",
+    "billiards": "Billiards",
+    "billiardsReset": "Reset billiards",
+    "billiardsHint": "Everyone becomes a ball",
+    "resetAll": "Reset all",
+    "speed": "Speed {{speed}}°/s",
+    "points": "Points",
+    "shots": "Shots",
+    "fouls": "Fouls",
+    "pocketed": "{{name}} sunk! +1",
+    "scratch": "The professor fell in! Foul",
+    "billiardsHelp": "Drag back from the professor to aim, release to shoot. Right-click for the menu, Esc to quit.",
+    "exit": "Quit billiards"
   }
 }
