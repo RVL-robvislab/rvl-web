@@ -17,8 +17,9 @@ import styles from "./Billiards.module.css";
  * 10-ball (10, triangle) or 8-ball (15, triangle). Then the table is the
  * window: drag back from the professor and let go to shoot; the score panel
  * in the top-right shows how hard you are pulling. A member who drops into one
- * of the six pockets scores a point and pops back up on their rack spot; so
- * does the professor, but that counts as a foul.
+ * of the six pockets scores a point and stays out of the game; the professor
+ * pops back up on the head spot, but that counts as a foul. Clear the table and
+ * you can rack the same balls again.
  *
  * The real photos are hidden while the game runs and copies roll around
  * instead. When the game ends (or is reset) the copies roll back to where the
@@ -26,7 +27,7 @@ import styles from "./Billiards.module.css";
  */
 
 type Phase = "pick" | "enter" | "play" | "leave";
-type BallState = "play" | "sinking" | "appearing";
+type BallState = "play" | "sinking" | "appearing" | "gone";
 
 interface Candidate {
   id: string;
@@ -245,6 +246,8 @@ export default function Billiards({
   const [chosen, setChosen] = useState<string[]>([]);
   const [, redraw] = useState(0);
   const [score, setScore] = useState({ points: 0, shots: 0, fouls: 0 });
+  /** Every member pocketed. */
+  const [cleared, setCleared] = useState(false);
   const [news, setNews] = useState<{ text: string; key: number } | null>(null);
   const [aim, setAim] = useState<{
     x1: number;
@@ -315,6 +318,8 @@ export default function Billiards({
         scale = 1 - k;
         x = ball.x + (ball.pocketX - ball.x) * k;
         y = ball.y + (ball.pocketY - ball.y) * k;
+      } else if (ball.state === "gone") {
+        scale = 0;
       } else if (ball.state === "appearing") {
         const k = Math.min(1, ball.t / APPEAR_S);
         scale = k < 0.7 ? (k / 0.7) * 1.15 : 1.15 - ((k - 0.7) / 0.3) * 0.15;
@@ -392,6 +397,12 @@ export default function Billiards({
         setNews({ text: t("play.scratch"), key: performance.now() });
       } else {
         setScore((s) => ({ ...s, points: s.points + 1 }));
+        // Still on the table: not pocketed, and not dropping in right now.
+        const left = balls.current.filter(
+          (other) =>
+            !other.cue && (other.state === "play" || other.state === "appearing"),
+        );
+        if (left.length === 0) setCleared(true);
         setNews({
           text: t("play.pocketed", { name: ball.name }),
           key: performance.now(),
@@ -403,10 +414,16 @@ export default function Billiards({
       const tb = table.current;
       const all = balls.current;
       for (const ball of all) {
+        if (ball.state === "gone") continue;
         if (ball.state === "sinking") {
           ball.t += dt;
-          if (ball.t >= SINK_S) {
-            // Back where they started.
+          if (ball.t >= SINK_S && !ball.cue) {
+            // A pocketed member is out for the rest of the game.
+            ball.state = "gone";
+            ball.x = ball.pocketX;
+            ball.y = ball.pocketY;
+          } else if (ball.t >= SINK_S) {
+            // The professor comes back on the head spot.
             ball.state = "appearing";
             ball.t = 0;
             ball.x = ball.homeX;
@@ -465,10 +482,10 @@ export default function Billiards({
       // Ball against ball.
       for (let i = 0; i < all.length; i += 1) {
         const a = all[i];
-        if (a.state === "sinking") continue;
+        if (a.state === "sinking" || a.state === "gone") continue;
         for (let j = i + 1; j < all.length; j += 1) {
           const b = all[j];
-          if (b.state === "sinking") continue;
+          if (b.state === "sinking" || b.state === "gone") continue;
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy) || 0.01;
@@ -534,6 +551,22 @@ export default function Billiards({
       window.removeEventListener("resize", onResize);
     };
   }, [onExit]);
+
+  // Same balls, same rack, fresh score.
+  const rerack = () => {
+    for (const ball of balls.current) {
+      ball.state = ball.cue ? "play" : "appearing";
+      ball.t = 0;
+      ball.x = ball.homeX;
+      ball.y = ball.homeY;
+      ball.vx = 0;
+      ball.vy = 0;
+    }
+    setScore({ points: 0, shots: 0, fouls: 0 });
+    setCleared(false);
+    setNews(null);
+    setLastPower(0);
+  };
 
   const cue = () => balls.current.find((ball) => ball.cue);
 
@@ -783,10 +816,19 @@ export default function Billiards({
             </span>
             <strong>{Math.round((aim?.power ?? lastPower) * 100)}%</strong>
           </div>
-          {news && (
-            <p key={news.key} className={styles.news}>
-              {news.text}
-            </p>
+          {cleared ? (
+            <div className={styles.cleared}>
+              <p>{t("play.cleared", { shots: score.shots })}</p>
+              <button type="button" onClick={rerack}>
+                {t("play.again")}
+              </button>
+            </div>
+          ) : (
+            news && (
+              <p key={news.key} className={styles.news}>
+                {news.text}
+              </p>
+            )
           )}
           <button
             type="button"

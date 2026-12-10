@@ -186,6 +186,8 @@
     "random": "Random",
     "clear": "Clear",
     "start": "Break!",
-    "power": "Power"
+    "power": "Power",
+    "cleared": "🎉 Table cleared in {{shots}} shots!",
+    "again": "Rack again"
   }
 }

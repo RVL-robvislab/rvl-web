@@ -185,6 +185,8 @@
     "random": "隨機選",
     "clear": "清除",
     "start": "開球！",
-    "power": "力道"
+    "power": "力道",
+    "cleared": "🎉 全部進袋！共 {{shots}} 桿",
+    "again": "再來一局"
   }
 }

@@ -57,8 +57,9 @@ export function useSpinBounce(
       element.style.transform = "";
       return;
     }
-    const height = Math.max(28, element.offsetHeight * 0.35);
-    const period = 0.75; // seconds per hop
+    // High hops: about the photo's own height (at least 80px).
+    const height = Math.max(80, element.offsetHeight * 1.1);
+    const period = 0.95; // seconds per hop
     let frame = 0;
     let last = performance.now();
     const started = last;
@@ -70,10 +71,12 @@ export function useSpinBounce(
       let lift = 0;
       let squash = 0;
       if (bouncing) {
-        const phase = Math.abs(Math.sin((Math.PI * (now - started)) / 1000 / period));
-        lift = -height * phase;
+        // A real throw: a parabola each hop, so it hangs at the top and drops fast.
+        const p = (((now - started) / 1000) % period) / period;
+        lift = -height * 4 * p * (1 - p);
         // Squash a little when it hits the ground.
-        if (phase < 0.18) squash = 0.12 * (1 - phase / 0.18);
+        const ground = Math.min(p, 1 - p);
+        if (ground < 0.06) squash = 0.14 * (1 - ground / 0.06);
       }
       element.style.transform =
         `translateY(${lift.toFixed(1)}px) ` +

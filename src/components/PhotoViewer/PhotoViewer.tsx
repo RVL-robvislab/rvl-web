@@ -39,9 +39,22 @@ export default function PhotoViewer({
   useEffect(() => {
     const element = dialog.current;
     if (element && !element.open) element.showModal();
-    // Face down (180°) plus one full turn.
-    spin(card.current, -540, 1300);
-    return () => element?.close();
+    // Face down (180°) plus one full turn — once the photo is decoded, so
+    // the spin doesn't stutter while the image loads.
+    const photo = card.current?.querySelector("img");
+    const ready = photo?.decode
+      ? photo.decode().catch(() => undefined)
+      : Promise.resolve();
+    let cancelled = false;
+    Promise.race([ready, new Promise((done) => window.setTimeout(done, 400))]).then(
+      () => {
+        if (!cancelled) spin(card.current, -540, 1600);
+      },
+    );
+    return () => {
+      cancelled = true;
+      element?.close();
+    };
   }, []);
 
   return (
@@ -67,7 +80,7 @@ export default function PhotoViewer({
         <div
           ref={card}
           className={`${styles.card} ${person.role === "pi" ? styles.gold : ""}`}
-          onClick={() => spin(card.current, -720, 1200)}
+          onClick={() => spin(card.current, -720, 1500)}
           title={t("people.spinCard")}
         >
           <div className={styles.front}>
@@ -122,11 +135,13 @@ export default function PhotoViewer({
 function spin(element: HTMLElement | null, from: number, duration: number) {
   if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   element.getAnimations().forEach((animation) => animation.cancel());
+  // Two keyframes and one smooth curve: no change of speed partway through.
+  // Starts fast and slows gently to a stop, face up.
   element.animate(
     [
-      { transform: `rotateY(${from}deg) scale(0.7)` },
+      { transform: `rotateY(${from}deg) scale(0.6)` },
       { transform: "rotateY(0deg) scale(1)" },
     ],
-    { duration, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+    { duration, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)" },
   );
 }

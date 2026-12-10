@@ -421,3 +421,23 @@
   border: 0;
   background: var(--gradient);
 }
+
+/* Table cleared: the result and a button to rack the same balls again. */
+.cleared {
+  margin-top: 10px;
+  color: #ffd34d;
+  font-weight: 700;
+  animation: news-pop 0.3s ease both;
+}
+
+.cleared button {
+  margin-top: 8px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gradient);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
