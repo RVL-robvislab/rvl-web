@@ -12,131 +12,64 @@
   opacity: 0;
 }
 
-/* String of lights along the top edge. */
-.lights {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 34px;
-  animation: drop-in 0.6s ease-out both;
-}
-
+/* String of lights along the very top. */
+.lights,
 .bulbs {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 34px;
+  height: 28px;
   animation: drop-in 0.6s ease-out both;
 }
 
 .bulb {
   position: absolute;
   top: 13px;
-  width: 9px;
-  height: 14px;
-  margin-left: -4.5px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: currentcolor;
-  box-shadow: 0 0 10px 2px currentcolor;
-  animation: twinkle 1s ease-in-out 9 alternate both;
+  width: 8px;
+  height: 11px;
+  margin-left: -4px;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15);
+  animation: blink 0.9s steps(1, end) 0.6s 10 both;
 }
 
-/* Every other bulb hangs a little lower, following the wire. */
-.bulb:nth-child(odd) {
-  top: 19px;
+/* Two groups take turns, like a simple chaser. */
+.bulbB {
+  animation-name: blink-b;
 }
 
-@keyframes twinkle {
-  from {
-    opacity: 1;
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes blink-b {
+  0% {
+    opacity: 0.35;
   }
 
-  to {
-    opacity: 0.35;
-    box-shadow: 0 0 3px 0 currentcolor;
+  50% {
+    opacity: 1;
   }
 }
 
 @keyframes drop-in {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(-12px);
   }
 }
 
-/* Baubles on strings from the top corners, swinging a few times. */
-.bauble {
-  position: absolute;
-  top: 0;
-  width: 2px;
-  background: rgb(120 130 150 / 0.7);
-  transform-origin: top center;
-  animation: swing 2s ease-in-out 4 alternate both;
-}
-
-.bauble::after {
-  position: absolute;
-  bottom: -26px;
-  left: -14px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    #fff 0 8%,
-    var(--bauble) 30%,
-    #000 140%
-  );
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
-  content: "";
-}
-
-.baubleA {
-  left: 4%;
-  height: 90px;
-  --bauble: #d62839;
-}
-
-.baubleB {
-  left: 9%;
-  height: 130px;
-  --bauble: #ffd34d;
-  animation-delay: 0.3s;
-}
-
-.baubleC {
-  right: 9%;
-  height: 120px;
-  --bauble: #2fa85a;
-  animation-delay: 0.15s;
-}
-
-.baubleD {
-  right: 4%;
-  height: 80px;
-  --bauble: #3467f4;
-  animation-delay: 0.45s;
-}
-
-@keyframes swing {
-  from {
-    transform: rotate(7deg);
-  }
-
-  to {
-    transform: rotate(-7deg);
-  }
-}
-
-/* Snow: each flake falls once. */
+/* Snow: soft round flakes, each falling once. */
 .flake {
   position: absolute;
-  top: -40px;
-  color: #fff;
-  line-height: 1;
-  text-shadow: 0 0 4px rgb(120 150 200 / 0.8);
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(140 160 190 / 0.25);
+  opacity: 0.9;
   animation-name: fall;
   animation-timing-function: linear;
   animation-iteration-count: 1;
@@ -145,99 +78,406 @@
 
 @keyframes fall {
   0% {
-    transform: translate(0, 0) rotate(0deg);
+    transform: translate(0, 0);
   }
 
   50% {
-    transform: translate(var(--drift), 55vh) rotate(180deg);
+    transform: translate(var(--drift), 55vh);
   }
 
   100% {
-    transform: translate(calc(var(--drift) * -0.5), 110vh) rotate(360deg);
+    transform: translate(0, 110vh);
   }
 }
 
-/* A low snow bank that rises in at the bottom. */
-.ground {
+/* Bottom: a little illustrated strip. */
+.bottom {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
-  height: 34px;
-  background:
-    radial-gradient(60px 24px at 10% 100%, #fff 98%, transparent),
-    radial-gradient(90px 30px at 30% 100%, #fff 98%, transparent),
-    radial-gradient(70px 22px at 52% 100%, #fff 98%, transparent),
-    radial-gradient(100px 32px at 75% 100%, #fff 98%, transparent),
-    radial-gradient(70px 24px at 94% 100%, #fff 98%, transparent);
-  filter: drop-shadow(0 -2px 4px rgb(120 150 200 / 0.35));
-  animation: rise 1.2s ease-out 0.8s both;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 0.4s both;
 }
 
-.tree {
-  position: absolute;
-  bottom: 6px;
-  width: clamp(54px, 7vw, 96px);
-  height: auto;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.25));
-  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.6s both;
+.scene {
+  display: block;
+  width: 100%;
+  height: clamp(90px, 11vw, 140px);
 }
 
-.treeLeft {
-  left: 2%;
+/*
+ * The robot builds the snowman. One timeline of 8.4s (starting 0.6s in), shared
+ * by every part, in percent:
+ *   0–13 wait · 13–24 roll left to the pile · 24–30 scoop (lean)
+ *   30–41 roll back beside the snowman · 41–48 set the middle ball on
+ *   48–59 to the pile · 59–65 scoop · 65–76 back · 76–82 set the head on
+ *   82–88 toss the hat · 88–100 back off a little and wave
+ */
+.robot,
+.carryMiddle,
+.carryHead,
+.armLeft,
+.armRight,
+.eye,
+.middle,
+.head,
+.scarf,
+.hat {
+  transform-box: fill-box;
+  animation-duration: 8.4s;
+  animation-delay: 0.6s;
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-in-out;
 }
 
-.treeRight {
-  right: 2%;
-  animation-delay: 0.8s;
+.robot {
+  transform-origin: 50% 100%;
+  animation-name: robot-path;
+}
+
+@keyframes robot-path {
+  0%,
+  13% {
+    transform: translateX(0);
+  }
+
+  24% {
+    transform: translateX(-136px) rotate(0deg);
+  }
+
+  27% {
+    transform: translateX(-136px) rotate(-14deg);
+  }
+
+  30% {
+    transform: translateX(-136px) rotate(0deg);
+  }
+
+  41%,
+  48% {
+    transform: translateX(-30px);
+  }
+
+  59% {
+    transform: translateX(-136px) rotate(0deg);
+  }
+
+  62% {
+    transform: translateX(-136px) rotate(-14deg);
+  }
+
+  65% {
+    transform: translateX(-136px) rotate(0deg);
+  }
+
+  76%,
+  88% {
+    transform: translateX(-30px);
+  }
+
+  100% {
+    transform: translateX(-4px);
+  }
+}
+
+/* The camera eye looks where it is going. */
+.eye {
+  animation-name: look;
+}
+
+@keyframes look {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+
+  14%,
+  29% {
+    transform: translateX(-4px);
+  }
+
+  32%,
+  47% {
+    transform: translateX(3px);
+  }
+
+  50%,
+  64% {
+    transform: translateX(-4px);
+  }
+
+  67%,
+  86% {
+    transform: translateX(3px);
+  }
+
+  90%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Snowballs held over its head, then set down on the snowman. */
+.carryMiddle {
+  opacity: 0;
+  animation-name: carry-middle;
+}
+
+@keyframes carry-middle {
+  0%,
+  29% {
+    opacity: 0;
+    transform: translate(0, 40px) scale(0.4);
+  }
+
+  31% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  42% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  47% {
+    opacity: 1;
+    transform: translate(-50px, 44px);
+  }
+
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(-50px, 44px);
+  }
+}
+
+.carryHead {
+  opacity: 0;
+  animation-name: carry-head;
+}
+
+@keyframes carry-head {
+  0%,
+  64% {
+    opacity: 0;
+    transform: translate(0, 40px) scale(0.4);
+  }
+
+  66% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  77% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  81% {
+    opacity: 1;
+    transform: translate(-50px, 16px);
+  }
+
+  82%,
+  100% {
+    opacity: 0;
+    transform: translate(-50px, 16px);
+  }
+}
+
+/* Arms: up while carrying and tossing, a wave at the end (right arm). */
+.armLeft {
+  transform-origin: 100% 0%;
+  animation-name: arm-left;
+}
+
+@keyframes arm-left {
+  0%,
+  28% {
+    transform: rotate(0deg);
+  }
+
+  31%,
+  46% {
+    transform: rotate(124deg);
+  }
+
+  49%,
+  63% {
+    transform: rotate(0deg);
+  }
+
+  66%,
+  80% {
+    transform: rotate(124deg);
+  }
+
+  83%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.armRight {
+  transform-origin: 0% 0%;
+  animation-name: arm-right;
+}
+
+@keyframes arm-right {
+  0%,
+  28% {
+    transform: rotate(0deg);
+  }
+
+  31%,
+  46% {
+    transform: rotate(-124deg);
+  }
+
+  49%,
+  63% {
+    transform: rotate(0deg);
+  }
+
+  66%,
+  80% {
+    transform: rotate(-124deg);
+  }
+
+  83% {
+    transform: rotate(0deg);
+  }
+
+  85% {
+    transform: rotate(-150deg);
+  }
+
+  88% {
+    transform: rotate(0deg);
+  }
+
+  91%,
+  97% {
+    transform: rotate(-110deg);
+  }
+
+  94%,
+  100% {
+    transform: rotate(-70deg);
+  }
+}
+
+/* Snowman parts appear as the robot sets them on. */
+.middle {
+  animation-name: set-middle;
+}
+
+@keyframes set-middle {
+  0%,
+  47% {
+    opacity: 0;
+  }
+
+  48%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.head {
+  animation-name: set-head;
+}
+
+@keyframes set-head {
+  0%,
+  81% {
+    opacity: 0;
+  }
+
+  82%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.scarf {
+  transform-origin: 50% 0%;
+  animation-name: set-scarf;
+}
+
+@keyframes set-scarf {
+  0%,
+  82% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  85%,
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* The hat flies up from the robot and lands on the head. */
+.hat {
+  animation-name: toss-hat;
+}
+
+@keyframes toss-hat {
+  0%,
+  84% {
+    opacity: 0;
+    transform: translate(50px, 10px) rotate(40deg);
+  }
+
+  85% {
+    opacity: 1;
+    transform: translate(50px, 10px) rotate(40deg);
+  }
+
+  88% {
+    opacity: 1;
+    transform: translate(24px, -30px) rotate(-20deg);
+  }
+
+  91%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(100%);
-  }
-}
-
-/* Greeting near the bottom, above the snow. */
-.greeting {
-  position: absolute;
-  bottom: 56px;
-  left: 50%;
-  max-width: calc(100vw - 48px);
-  margin: 0;
-  padding: 12px 24px;
-  border: 2px solid #ffd34d;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #b3122e, #d62839);
-  box-shadow: 0 14px 40px rgb(180 18 46 / 0.4);
-  color: #fff;
-  font-family: var(--font);
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  font-weight: 700;
-  text-align: center;
-  transform: translateX(-50%);
-  animation: greet 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.9s both;
-}
-
-@keyframes greet {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(30px) scale(0.8);
+    transform: translateY(24px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lights,
   .bulbs,
-  .bauble,
-  .flake,
-  .ground,
-  .tree {
+  .flake {
     display: none;
   }
 
-  .greeting {
+  .bottom,
+  .robot,
+  .carryMiddle,
+  .carryHead,
+  .armLeft,
+  .armRight,
+  .eye,
+  .middle,
+  .head,
+  .scarf,
+  .hat {
     animation: none;
   }
 }

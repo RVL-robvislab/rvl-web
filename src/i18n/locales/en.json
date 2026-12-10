@@ -208,8 +208,5 @@
     "sharedBoard": "Shared by everyone (most balls first, then fewest shots)",
     "localBoard": "Saved in this browser only (most balls first, then fewest shots)",
     "dragPanel": "Drag to move the score panel; double-click to put it back"
-  },
-  "christmas": {
-    "greeting": "🎄 Merry Christmas from the Robot Vision Lab! ✨"
   }
 }

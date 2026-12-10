@@ -1,13 +1,14 @@
-/* Default placement: on the top-left of a round photo, tipped to the left. */
+/* Default placement: on the top-right of a round photo, tipped to the right,
+   with the tip flopping outward. */
 .hat {
   position: absolute;
   z-index: 1;
   top: -30%;
-  left: -8%;
+  right: -8%;
   width: 66%;
   height: auto;
   filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.3));
   pointer-events: none;
-  transform: rotate(-22deg);
+  transform: rotate(22deg);
   transform-origin: 50% 90%;
 }
