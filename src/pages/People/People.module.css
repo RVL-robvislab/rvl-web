@@ -3,7 +3,7 @@
   gap: clamp(48px, 6vw, 72px);
 }
 
-.group h2 {
+.group > h2 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -102,7 +102,9 @@
   padding: 16px;
 }
 
-.year .grid img {
+/* Only the small card photo: the enlarged card (a <dialog> opened inside the
+   member's card) has its own sizes. */
+.year .grid > * > button > img {
   width: 80px;
   height: 80px;
 }
