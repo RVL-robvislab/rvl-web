@@ -47,7 +47,9 @@
       "Put this much effort into your research",
       "Try again — it won’t help",
       "Work on those reflexes"
-    ]
+    ],
+    "spinCard": "Click the card to spin it",
+    "rarity": "Rarity: {{stars}} stars"
   },
   "publications": {
     "empty": "No publications or patents yet",
@@ -161,7 +163,7 @@
     "bounceReset": "Reset bounce",
     "billiards": "Billiards",
     "billiardsReset": "Reset billiards",
-    "billiardsHint": "Everyone becomes a ball",
+    "billiardsHint": "Pick the balls, then break",
     "resetAll": "Reset all",
     "speed": "Speed {{speed}}°/s",
     "points": "Points",
@@ -170,6 +172,20 @@
     "pocketed": "{{name}} sunk! +1",
     "scratch": "The professor fell in! Foul",
     "billiardsHelp": "Drag back from the professor to aim, release to shoot. Right-click for the menu, Esc to quit.",
-    "exit": "Quit billiards"
+    "exit": "Quit billiards",
+    "pickHeading": "Billiards: pick the balls",
+    "gameLabel": "Game",
+    "game9": "9-ball",
+    "game10": "10-ball",
+    "game15": "8-ball",
+    "ballCount_one": "{{count}} ball",
+    "ballCount_other": "{{count}} balls",
+    "pickRule": "The professor is always the cue ball. Pick {{count}} members as object balls (numbered in the order you pick).",
+    "picked": "{{picked}} / {{total}} picked",
+    "cueBall": "Cue ball",
+    "random": "Random",
+    "clear": "Clear",
+    "start": "Break!",
+    "power": "Power"
   }
 }

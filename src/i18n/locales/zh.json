@@ -47,7 +47,9 @@
       "研究也要這麼努力才行",
       "再試一次也沒用啦",
       "手速還要再練練"
-    ]
+    ],
+    "spinCard": "點一下卡片再轉一次",
+    "rarity": "稀有度 {{stars}} 星"
   },
   "publications": {
     "empty": "尚無論文或專利",
@@ -161,7 +163,7 @@
     "bounceReset": "重置彈跳",
     "billiards": "撞球",
     "billiardsReset": "重置撞球",
-    "billiardsHint": "全體成員變成撞球",
+    "billiardsHint": "先選球，再開打",
     "resetAll": "全部重置",
     "speed": "轉速 {{speed}}°/s",
     "points": "得分",
@@ -170,6 +172,19 @@
     "pocketed": "{{name}} 進袋！+1",
     "scratch": "老師自己掉袋了！犯規",
     "billiardsHelp": "按住老師往後拖曳瞄準，放開擊球。右鍵可開選單重置，Esc 結束。",
-    "exit": "結束撞球"
+    "exit": "結束撞球",
+    "pickHeading": "撞球：選球",
+    "gameLabel": "比賽種類",
+    "game9": "9 號球",
+    "game10": "10 號球",
+    "game15": "8 號球",
+    "ballCount": "{{count}} 顆子球",
+    "pickRule": "老師固定是母球，請再選 {{count}} 位成員當子球（依選的順序編號）。",
+    "picked": "已選 {{picked}} / {{total}}",
+    "cueBall": "母球",
+    "random": "隨機選",
+    "clear": "清除",
+    "start": "開球！",
+    "power": "力道"
   }
 }
