@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { content } from "../../content/loadContent";
@@ -5,6 +6,11 @@ import type { Person, Publication } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
+import {
+  isFanfareMuted,
+  playEpicFanfare,
+  setFanfareMuted,
+} from "../../utils/epicFanfare";
 import ViewAll from "../../components/ViewAll/ViewAll";
 import NotFound from "../NotFound/NotFound";
 import styles from "./Professor.module.css";
@@ -32,8 +38,15 @@ export default function Professor() {
   const language = useLanguage();
   const localizedPath = useLocalizedPath();
   const person = content.people.find(({ id }) => id === personId);
+  const isProfessor = person?.role === "pi";
+  const [muted, setMuted] = useState(isFanfareMuted);
 
-  if (!person || person.role !== "pi") return <NotFound />;
+  // A grand entrance (see utils/epicFanfare.ts).
+  useEffect(() => {
+    if (isProfessor) playEpicFanfare();
+  }, [isProfessor, personId]);
+
+  if (!person || !isProfessor) return <NotFound />;
 
   const { teaching, service } = content.professor;
   const papers = content.publications.filter((item) => item.type === "paper");
@@ -73,6 +86,35 @@ export default function Professor() {
           <Link to={localizedPath("/people")}>
             ← {content.site.nav.find((item) => item.id === "people")?.label[language]}
           </Link>
+          <button
+            type="button"
+            className={styles.sound}
+            aria-pressed={!muted}
+            title={muted ? t("profile.soundOn") : t("profile.soundReplay")}
+            onClick={() => {
+              if (muted) {
+                setFanfareMuted(false);
+                setMuted(false);
+              }
+              playEpicFanfare();
+            }}
+          >
+            <span aria-hidden="true">🔊</span>
+            {muted ? t("profile.soundOn") : t("profile.soundReplay")}
+          </button>
+          {!muted && (
+            <button
+              type="button"
+              className={styles.sound}
+              onClick={() => {
+                setFanfareMuted(true);
+                setMuted(true);
+              }}
+            >
+              <span aria-hidden="true">🔇</span>
+              {t("profile.soundOff")}
+            </button>
+          )}
         </div>
         <div className={`container ${styles.heroInner}`}>
           {person.photo && (
