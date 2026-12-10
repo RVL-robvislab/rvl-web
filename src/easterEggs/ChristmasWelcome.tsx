@@ -126,7 +126,7 @@ function Scene() {
       <svg className={styles.hills} viewBox="0 70 1200 70" preserveAspectRatio="none">
         <path
           d="M0 96 C 160 70, 300 74, 420 92 S 700 70, 860 88 S 1100 72, 1200 84 V140 H0 Z"
-          fill="#e9eef5"
+          fill="#dde6f1"
         />
         <path
           d="M0 112 C 200 96, 380 100, 560 112 S 900 98, 1200 108 V140 H0 Z"
