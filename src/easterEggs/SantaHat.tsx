@@ -2,7 +2,7 @@ import styles from "./SantaHat.module.css";
 
 /*
  * A Santa hat for the professor's photo, drawn here (no image file). The hat
- * sits on the top-left of a round photo, tipped over; the photo's container
+ * sits on the top-right of a round photo, tipped over; the photo's container
  * must be `position: relative`. `className` can adjust size and placement.
  */
 export default function SantaHat({ className = "" }: { className?: string }) {
