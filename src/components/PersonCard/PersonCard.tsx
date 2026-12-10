@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { Person } from "../../content/schema";
@@ -39,6 +39,17 @@ export default function PersonCard({
   const localizedPath = useLocalizedPath();
   const [viewing, setViewing] = useState(false);
   const [dodge, setDodge] = useState({ x: 0, y: 0 });
+  const [misses, setMisses] = useState(0);
+  const [taunting, setTaunting] = useState(false);
+  const taunts = t("people.taunts", { returnObjects: true }) as string[];
+  // The bubble fades a moment after the last miss.
+  useEffect(() => {
+    if (!taunting) return;
+    const timer = window.setTimeout(() => setTaunting(false), 2600);
+    return () => window.clearTimeout(timer);
+  }, [taunting, misses]);
+  // Bubble on the side with more room, so it stays on screen.
+  const [bubbleLeft, setBubbleLeft] = useState(false);
   const dodges = person.role === "pi";
   const links = Object.entries(person.links ?? {}) as [
     keyof typeof linkLabels,
@@ -60,8 +71,18 @@ export default function PersonCard({
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
-            if (dodges) setDodge(nextDodge(event.currentTarget, dodge));
-            else setViewing(true);
+            if (dodges) {
+              const rect = event.currentTarget.getBoundingClientRect();
+              const next = nextDodge(event.currentTarget, dodge);
+              setDodge(next);
+              // Where the photo lands, in the window: talk from the roomier side.
+              const landedLeft = rect.left - dodge.x + next.x;
+              setBubbleLeft(landedLeft + rect.width / 2 > window.innerWidth / 2);
+              const missed = misses + 1;
+              setMisses(missed);
+              // From the third miss on, the photo starts talking back.
+              if (missed >= 3) setTaunting(true);
+            } else setViewing(true);
           }}
         >
           <img
@@ -70,6 +91,14 @@ export default function PersonCard({
             alt=""
             loading="lazy"
           />
+          {dodges && misses >= 3 && (
+            <span
+              className={`${styles.taunt} ${taunting ? styles.tauntShown : ""} ${bubbleLeft ? styles.tauntLeft : ""}`}
+              role="status"
+            >
+              {taunts[(misses - 3) % taunts.length]}
+            </span>
+          )}
         </button>
       )}
       {viewing && <PhotoViewer person={person} onClose={() => setViewing(false)} />}

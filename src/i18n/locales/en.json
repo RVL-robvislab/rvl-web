@@ -38,7 +38,16 @@
     "alumniOther": "Year unknown",
     "earlierAlumni": "Earlier alumni",
     "viewPhoto": "View {{name}}’s photo",
-    "close": "Close"
+    "close": "Close",
+    "taunts": [
+      "Missed me! 😏",
+      "Too slow!",
+      "Over here~",
+      "Is that all?",
+      "Put this much effort into your research",
+      "Try again — it won’t help",
+      "Work on those reflexes"
+    ]
   },
   "publications": {
     "empty": "No publications or patents yet",
@@ -138,6 +147,9 @@
     "onThisPage": "On this page",
     "background": "Background",
     "toPublications": "Go to {{page}}",
-    "usPatents": "U.S. patents"
+    "usPatents": "U.S. patents",
+    "soundReplay": "Play again",
+    "soundOn": "Sound on",
+    "soundOff": "Mute"
   }
 }

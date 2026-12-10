@@ -38,7 +38,16 @@
     "alumniOther": "畢業年不詳",
     "earlierAlumni": "更早的校友",
     "viewPhoto": "放大檢視{{name}}的照片",
-    "close": "關閉"
+    "close": "關閉",
+    "taunts": [
+      "點不到吧？😏",
+      "太慢了！",
+      "我在這裡喔～",
+      "就這樣？",
+      "研究也要這麼努力才行",
+      "再試一次也沒用啦",
+      "手速還要再練練"
+    ]
   },
   "publications": {
     "empty": "尚無論文或專利",
@@ -138,6 +147,9 @@
     "onThisPage": "本頁內容",
     "background": "經歷與學歷",
     "toPublications": "前往{{page}}",
-    "usPatents": "美國專利"
+    "usPatents": "美國專利",
+    "soundReplay": "再聽一次",
+    "soundOn": "開啟音效",
+    "soundOff": "靜音"
   }
 }

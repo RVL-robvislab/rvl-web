@@ -241,9 +241,65 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
 
+/* Speech bubble beside the runaway photo, after the third miss. */
+.taunt {
+  position: absolute;
+  top: -6px;
+  left: calc(100% + 14px);
+  z-index: 1;
+  width: max-content;
+  max-width: 220px;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(4 16 42 / 0.25);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+  transform-origin: bottom left;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* The little tail pointing at the photo. */
+.taunt::after {
+  position: absolute;
+  bottom: 6px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.tauntLeft {
+  right: calc(100% + 14px);
+  left: auto;
+  border-radius: 16px 16px 4px;
+  transform-origin: bottom right;
+}
+
+.tauntLeft::after {
+  right: -7px;
+  left: auto;
+}
+
+.tauntShown {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .photoButton,
-  .dodging {
+  .dodging,
+  .taunt {
     transition: none;
   }
 }
