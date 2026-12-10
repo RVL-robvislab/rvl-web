@@ -102,10 +102,51 @@
   animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 0.4s both;
 }
 
+/* The strip: hills across the bottom, pines at the sides, the snowman and
+   robot in the middle. All layers use the strip's height as their scale. */
 .scene {
-  display: block;
+  --strip: clamp(110px, 10vw, 150px);
+
+  position: relative;
   width: 100%;
-  height: clamp(90px, 11vw, 140px);
+  height: var(--strip);
+}
+
+.scene svg {
+  position: absolute;
+  bottom: 0;
+  height: var(--strip);
+}
+
+/* Hills: the bottom 70 of 170 units, stretched to any width. */
+.scene .hills {
+  left: 0;
+  width: 100%;
+  height: calc(var(--strip) * 70 / 170);
+}
+
+.pinesLeft {
+  left: 0;
+  width: calc(var(--strip) * 260 / 170);
+}
+
+.pinesRight {
+  right: 0;
+  width: calc(var(--strip) * 260 / 170);
+}
+
+.stage {
+  left: 50%;
+  width: calc(var(--strip) * 320 / 170);
+  transform: translateX(-50%);
+}
+
+/* Narrow screens: just the snowman and robot. */
+@media (width <= 640px) {
+  .pinesLeft,
+  .pinesRight {
+    display: none;
+  }
 }
 
 /*
@@ -222,6 +263,11 @@
 }
 
 /* Snowballs held over its head, then set down on the snowman. */
+.carryMiddle,
+.carryHead {
+  transform-origin: 50% 100%;
+}
+
 .carryMiddle {
   opacity: 0;
   animation-name: carry-middle;
