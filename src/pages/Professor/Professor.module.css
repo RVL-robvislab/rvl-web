@@ -71,6 +71,12 @@
   padding-block: clamp(32px, 5vw, 56px) clamp(48px, 6vw, 72px);
 }
 
+.photoFrame {
+  position: relative;
+  flex: none;
+  line-height: 0;
+}
+
 .photo {
   width: clamp(160px, 20vw, 240px);
   height: clamp(160px, 20vw, 240px);

@@ -10,6 +10,8 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
+import SantaHat from "./SantaHat";
+import { isChristmasSeason } from "./season";
 import {
   type Board,
   loadBoard,
@@ -266,6 +268,7 @@ export default function Billiards({
   );
   const over = useRef(false);
   const [board, setBoard] = useState<Board | null>(null);
+  const [santa] = useState(isChristmasSeason);
   /** How far the score panel has been dragged from its corner (remembered). */
   const [panelShift, setPanelShift] = useState(readPanelShift);
   const panelDrag = useRef<{
@@ -755,6 +758,7 @@ export default function Billiards({
           className={`${styles.ball} ${ball.cue ? styles.cue : ""}`}
         >
           <img src={ball.src} alt="" draggable={false} />
+          {ball.cue && santa && <SantaHat />}
           {ball.number > 0 && (
             <span
               className={`${styles.number} ${ball.number > 8 ? styles.stripe : ""}`}

@@ -20,7 +20,8 @@ const rarity: Record<Person["role"], number> = {
  * A member as a trading card, in a modal <dialog> over the page (no route
  * change). The card arrives face down and spins a turn and a half to land
  * face up; clicking it spins it twice more. Esc, the × button or a click
- * outside closes it. The back is the lab's own design (a viewfinder emblem).
+ * outside closes it. The back is the lab's own design (a viewfinder emblem):
+ * navy and gold for current members, burgundy and silver for alumni.
  */
 export default function PhotoViewer({
   person,
@@ -79,7 +80,7 @@ export default function PhotoViewer({
       <div className={styles.stage}>
         <div
           ref={card}
-          className={`${styles.card} ${person.role === "pi" ? styles.gold : ""}`}
+          className={`${styles.card} ${person.role === "pi" ? styles.gold : ""} ${person.role === "alumni" ? styles.alumni : ""}`}
           onClick={() => spin(card.current, -720, 1500)}
           title={t("people.spinCard")}
         >
@@ -123,7 +124,9 @@ export default function PhotoViewer({
               <span className={styles.lens} />
             </div>
             <p className={styles.wordmark}>RVL</p>
-            <p className={styles.tagline}>ROBOT VISION LAB</p>
+            <p className={styles.tagline}>
+              {person.role === "alumni" ? "RVL ALUMNI" : "ROBOT VISION LAB"}
+            </p>
           </div>
         </div>
       </div>

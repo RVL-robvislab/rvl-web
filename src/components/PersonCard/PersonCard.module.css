@@ -206,6 +206,13 @@
 }
 
 /* The photo is a button: click to view it large. It sits above the card link. */
+/* Holds the photo (and, in December, the professor's Santa hat). */
+.photoFrame {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
 .photoButton {
   position: relative;
   z-index: 2;
