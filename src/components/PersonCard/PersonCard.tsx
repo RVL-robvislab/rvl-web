@@ -6,6 +6,8 @@ import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
 import Billiards from "../../easterEggs/Billiards";
+import SantaHat from "../../easterEggs/SantaHat";
+import { isChristmasSeason } from "../../easterEggs/season";
 import PlayMenu, { type Toy } from "../../easterEggs/PlayMenu";
 import { useSpinBounce } from "../../easterEggs/useSpinBounce";
 import PhotoViewer from "../PhotoViewer/PhotoViewer";
@@ -55,7 +57,9 @@ export default function PersonCard({
   // Bubble on the side with more room, so it stays on screen.
   const [bubbleLeft, setBubbleLeft] = useState(false);
   const dodges = person.role === "pi";
-  const photo = useRef<HTMLImageElement>(null);
+  // The photo (and the professor's Santa hat): what spins and bounces.
+  const photo = useRef<HTMLSpanElement>(null);
+  const [santa] = useState(() => dodges && isChristmasSeason());
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [toys, setToys] = useState<Record<Toy, boolean>>({
     spin: false,
@@ -131,17 +135,21 @@ export default function PersonCard({
             } else setViewing(true);
           }}
         >
-          <img
-            ref={photo}
-            className={styles.photo}
-            src={asset(person.photo)}
-            alt=""
-            loading="lazy"
-            // Current members are the balls in the professor's billiards game.
-            data-ball={person.role === "alumni" ? undefined : dodges ? "cue" : "member"}
-            data-ball-id={person.id}
-            data-name={person.name[language]}
-          />
+          <span ref={photo} className={styles.photoFrame}>
+            <img
+              className={styles.photo}
+              src={asset(person.photo)}
+              alt=""
+              loading="lazy"
+              // Current members are the balls in the professor's billiards game.
+              data-ball={
+                person.role === "alumni" ? undefined : dodges ? "cue" : "member"
+              }
+              data-ball-id={person.id}
+              data-name={person.name[language]}
+            />
+            {santa && <SantaHat />}
+          </span>
           {dodges && toys.spin && (
             <span className={styles.speed} aria-live="polite">
               {t("play.speed", { speed })}

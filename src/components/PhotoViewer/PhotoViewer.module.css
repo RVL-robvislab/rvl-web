@@ -262,3 +262,55 @@
   font-weight: 700;
   letter-spacing: 0.3em;
 }
+
+/* Alumni: the same back in burgundy and silver. */
+.alumni .back {
+  background:
+    radial-gradient(circle at 50% 45%, rgb(214 69 100 / 0.5), transparent 55%)
+      padding-box,
+    repeating-conic-gradient(
+        from 0deg at 50% 45%,
+        #4a0f22 0deg 10deg,
+        #320818 10deg 20deg
+      )
+      padding-box,
+    linear-gradient(135deg, #f6f8fb, #aab3c2 50%, #5d6675) border-box;
+}
+
+.alumni .emblem {
+  background:
+    linear-gradient(#dfe5ee, #dfe5ee) top left / 34px 3px,
+    linear-gradient(#dfe5ee, #dfe5ee) top left / 3px 34px,
+    linear-gradient(#dfe5ee, #dfe5ee) top right / 34px 3px,
+    linear-gradient(#dfe5ee, #dfe5ee) top right / 3px 34px,
+    linear-gradient(#dfe5ee, #dfe5ee) bottom left / 34px 3px,
+    linear-gradient(#dfe5ee, #dfe5ee) bottom left / 3px 34px,
+    linear-gradient(#dfe5ee, #dfe5ee) bottom right / 34px 3px,
+    linear-gradient(#dfe5ee, #dfe5ee) bottom right / 3px 34px;
+  background-repeat: no-repeat;
+}
+
+.alumni .emblem::before {
+  background:
+    linear-gradient(rgb(223 229 238 / 0.5), rgb(223 229 238 / 0.5)) center / 2px 100%,
+    linear-gradient(rgb(223 229 238 / 0.5), rgb(223 229 238 / 0.5)) center / 100% 2px;
+  background-repeat: no-repeat;
+}
+
+.alumni .lens {
+  border-color: #dfe5ee;
+  background: radial-gradient(circle, #ffc2d1 0 9%, #c93a5e 10% 34%, #320818 36%);
+  box-shadow:
+    0 0 0 8px rgb(223 229 238 / 0.18),
+    0 0 0 11px rgb(223 229 238 / 0.55),
+    0 0 40px rgb(255 160 185 / 0.55);
+}
+
+.alumni .wordmark {
+  color: #e8ecf2;
+  text-shadow: 0 2px 0 #5d6675;
+}
+
+.alumni .tagline {
+  color: rgb(232 236 242 / 0.8);
+}

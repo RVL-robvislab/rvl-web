@@ -13,6 +13,8 @@ import {
 } from "../../utils/epicFanfare";
 import ViewAll from "../../components/ViewAll/ViewAll";
 import NotFound from "../NotFound/NotFound";
+import SantaHat from "../../easterEggs/SantaHat";
+import { isChristmasSeason } from "../../easterEggs/season";
 import styles from "./Professor.module.css";
 
 /* "Huei-Yung Lin" → "H. Y. Lin", the form used in author lists. */
@@ -118,7 +120,10 @@ export default function Professor() {
         </div>
         <div className={`container ${styles.heroInner}`}>
           {person.photo && (
-            <img className={styles.photo} src={asset(person.photo)} alt="" />
+            <span className={styles.photoFrame}>
+              <img className={styles.photo} src={asset(person.photo)} alt="" />
+              {isChristmasSeason() && <SantaHat />}
+            </span>
           )}
           <div>
             <p className="eyebrow">{t("people.role.pi")}</p>

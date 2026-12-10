@@ -1,4 +1,5 @@
 import { useLayoutEffect } from "react";
+import ChristmasWelcome from "../../easterEggs/ChristmasWelcome";
 import { Outlet, useLocation } from "react-router-dom";
 import Footer from "../Footer/Footer";
 import Header from "../Header/Header";
@@ -20,6 +21,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {/* December only, for the first ten seconds after the site opens. */}
+      <ChristmasWelcome />
     </>
   );
 }
