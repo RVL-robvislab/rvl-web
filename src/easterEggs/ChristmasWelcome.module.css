@@ -105,7 +105,7 @@
 /* The strip: hills across the bottom, pines at the sides, the snowman and
    robot in the middle. All layers use the strip's height as their scale. */
 .scene {
-  --strip: clamp(110px, 10vw, 150px);
+  --strip: clamp(170px, 17vw, 260px);
 
   position: relative;
   width: 100%;
@@ -118,11 +118,13 @@
   height: var(--strip);
 }
 
-/* Hills: the bottom 70 of 170 units, stretched to any width. */
+/* Hills: the bottom 70 of 170 units, stretched to any width. A soft shadow
+   along the top edge sets the strip clearly in front of the page. */
 .scene .hills {
   left: 0;
   width: 100%;
   height: calc(var(--strip) * 70 / 170);
+  filter: drop-shadow(0 -6px 14px rgb(15 20 32 / 0.14));
 }
 
 .pinesLeft {
