@@ -8,6 +8,15 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { useLocalizedPath } from "../i18n/useLocalizedPath";
+import {
+  type Board,
+  loadBoard,
+  rememberName,
+  rememberedName,
+  saveScore,
+} from "./leaderboard";
 import styles from "./Billiards.module.css";
 
 /*
@@ -17,9 +26,11 @@ import styles from "./Billiards.module.css";
  * 10-ball (10, triangle) or 8-ball (15, triangle). Then the table is the
  * window: drag back from the professor and let go to shoot; the score panel
  * in the top-right shows how hard you are pulling. A member who drops into one
- * of the six pockets scores a point and stays out of the game; the professor
- * pops back up on the head spot, but that counts as a foul. Clear the table and
- * you can rack the same balls again.
+ * of the six pockets scores a point and stays out of the game. The game ends
+ * when the table is cleared (win) or the professor drops in (lose); either way
+ * the score goes on the leaderboard (see ./leaderboard.ts) under the name the
+ * player typed, and they can rack the same balls again. "Quit" ends the game at
+ * any time and goes to the home page.
  *
  * The real photos are hidden while the game runs and copies roll around
  * instead. When the game ends (or is reset) the copies roll back to where the
@@ -245,9 +256,18 @@ export default function Billiards({
   const [size, setSize] = useState<GameSize>(9);
   const [chosen, setChosen] = useState<string[]>([]);
   const [, redraw] = useState(0);
-  const [score, setScore] = useState({ points: 0, shots: 0, fouls: 0 });
-  /** Every member pocketed. */
-  const [cleared, setCleared] = useState(false);
+  const [score, setScore] = useState({ points: 0, shots: 0 });
+  /** Same numbers, readable from inside the animation loop. */
+  const tally = useRef({ points: 0, shots: 0 });
+  const [player, setPlayer] = useState(rememberedName);
+  /** How the game ended, and where the score landed. */
+  const [result, setResult] = useState<{ won: boolean; board: Board | null } | null>(
+    null,
+  );
+  const over = useRef(false);
+  const [board, setBoard] = useState<Board | null>(null);
+  const navigate = useNavigate();
+  const localize = useLocalizedPath();
   const [news, setNews] = useState<{ text: string; key: number } | null>(null);
   const [aim, setAim] = useState<{
     x1: number;
@@ -293,8 +313,23 @@ export default function Billiards({
         .map(({ member }) => member.id),
     );
 
+  // The leaderboard for the game type being picked.
+  useEffect(() => {
+    if (phase !== "pick") return;
+    let current = true;
+    setBoard(null);
+    loadBoard(size).then((loaded) => current && setBoard(loaded));
+    return () => {
+      current = false;
+    };
+  }, [phase, size]);
+
+  const name = player.trim().slice(0, 20);
+
   const start = () => {
-    if (!professor || chosen.length !== size) return;
+    if (!professor || chosen.length !== size || !name) return;
+    rememberName(name);
+    resetScore();
     const picked = chosen
       .map((id) => members.find((member) => member.id === id))
       .filter((member): member is Candidate => Boolean(member));
@@ -392,22 +427,25 @@ export default function Billiards({
     let last = performance.now();
 
     const pocketed = (ball: Ball) => {
+      if (over.current) return;
       if (ball.cue) {
-        setScore((s) => ({ ...s, fouls: s.fouls + 1 }));
+        // The professor in a pocket: game lost.
         setNews({ text: t("play.scratch"), key: performance.now() });
-      } else {
-        setScore((s) => ({ ...s, points: s.points + 1 }));
-        // Still on the table: not pocketed, and not dropping in right now.
-        const left = balls.current.filter(
-          (other) =>
-            !other.cue && (other.state === "play" || other.state === "appearing"),
-        );
-        if (left.length === 0) setCleared(true);
-        setNews({
-          text: t("play.pocketed", { name: ball.name }),
-          key: performance.now(),
-        });
+        finishRef.current(false);
+        return;
       }
+      tally.current.points += 1;
+      setScore({ ...tally.current });
+      setNews({
+        text: t("play.pocketed", { name: ball.name }),
+        key: performance.now(),
+      });
+      // Still on the table: not pocketed, and not dropping in right now.
+      const left = balls.current.filter(
+        (other) =>
+          !other.cue && (other.state === "play" || other.state === "appearing"),
+      );
+      if (left.length === 0) finishRef.current(true);
     };
 
     const step = (dt: number) => {
@@ -417,19 +455,11 @@ export default function Billiards({
         if (ball.state === "gone") continue;
         if (ball.state === "sinking") {
           ball.t += dt;
-          if (ball.t >= SINK_S && !ball.cue) {
-            // A pocketed member is out for the rest of the game.
+          if (ball.t >= SINK_S) {
+            // A pocketed ball is out for the rest of the game.
             ball.state = "gone";
             ball.x = ball.pocketX;
             ball.y = ball.pocketY;
-          } else if (ball.t >= SINK_S) {
-            // The professor comes back on the head spot.
-            ball.state = "appearing";
-            ball.t = 0;
-            ball.x = ball.homeX;
-            ball.y = ball.homeY;
-            ball.vx = 0;
-            ball.vy = 0;
           }
           continue;
         }
@@ -552,20 +582,62 @@ export default function Billiards({
     };
   }, [onExit]);
 
+  function resetScore() {
+    tally.current = { points: 0, shots: 0 };
+    setScore({ points: 0, shots: 0 });
+    over.current = false;
+    setResult(null);
+    setNews(null);
+    setLastPower(0);
+  }
+
+  // Game over: show the result and put the score on the leaderboard.
+  const finish = (won: boolean) => {
+    if (over.current) return;
+    over.current = true;
+    aiming.current = false;
+    setAim(null);
+    setResult({ won, board: null });
+    saveScore({
+      name,
+      game: size,
+      pocketed: tally.current.points,
+      shots: Math.max(1, tally.current.shots),
+    }).then((saved) => setResult((shown) => shown && { ...shown, board: saved }));
+  };
+  const finishRef = useRef(finish);
+  useLayoutEffect(() => {
+    finishRef.current = finish;
+  });
+
+  // Back to picking balls: the copies go, the photos come back.
+  const repick = () => {
+    for (const ball of balls.current) ball.photo.style.visibility = "";
+    balls.current = [];
+    nodes.current.clear();
+    setList([]);
+    resetScore();
+    setPhase("pick");
+  };
+
+  // Stop at any time and go to the home page.
+  const quitHome = () => {
+    onExit();
+    navigate(localize("/"));
+    window.scrollTo(0, 0);
+  };
+
   // Same balls, same rack, fresh score.
   const rerack = () => {
     for (const ball of balls.current) {
-      ball.state = ball.cue ? "play" : "appearing";
+      ball.state = "appearing";
       ball.t = 0;
       ball.x = ball.homeX;
       ball.y = ball.homeY;
       ball.vx = 0;
       ball.vy = 0;
     }
-    setScore({ points: 0, shots: 0, fouls: 0 });
-    setCleared(false);
-    setNews(null);
-    setLastPower(0);
+    resetScore();
   };
 
   const cue = () => balls.current.find((ball) => ball.cue);
@@ -600,7 +672,7 @@ export default function Billiards({
         onMenu(event.clientX, event.clientY);
       }}
       onPointerDown={(event) => {
-        if (phase !== "play" || event.button !== 0) return;
+        if (phase !== "play" || event.button !== 0 || over.current) return;
         const ball = cue();
         if (!ball || ball.state === "sinking") return;
         const near =
@@ -628,7 +700,8 @@ export default function Billiards({
         const angle = Math.atan2(dy, dx);
         ball.vx = Math.cos(angle) * speed;
         ball.vy = Math.sin(angle) * speed;
-        setScore((s) => ({ ...s, shots: s.shots + 1 }));
+        tally.current.shots += 1;
+        setScore({ ...tally.current });
       }}
       onPointerCancel={() => {
         aiming.current = false;
@@ -698,6 +771,17 @@ export default function Billiards({
             ×
           </button>
           <p className={styles.boardHeading}>🎱 {t("play.pickHeading")}</p>
+          <label className={styles.nameField}>
+            <span>{t("play.playerName")}</span>
+            <input
+              value={player}
+              maxLength={20}
+              placeholder={t("play.namePlaceholder")}
+              autoComplete="nickname"
+              onChange={(event) => setPlayer(event.target.value)}
+              onKeyDown={(event) => event.stopPropagation()}
+            />
+          </label>
           <div
             className={styles.games}
             role="radiogroup"
@@ -727,42 +811,45 @@ export default function Billiards({
               {t("play.picked", { picked: chosen.length, total: size })}
             </strong>
           </p>
-          <ul className={styles.roster}>
-            {professor && (
-              <li>
-                <span className={`${styles.pick} ${styles.pickCue}`}>
-                  <img src={professor.src} alt="" />
-                  <span className={styles.pickName}>{professor.name}</span>
-                  <span className={styles.pickTag}>{t("play.cueBall")}</span>
-                </span>
-              </li>
-            )}
-            {members.map((member) => {
-              const order = chosen.indexOf(member.id);
-              return (
-                <li key={member.id}>
-                  <button
-                    type="button"
-                    className={`${styles.pick} ${order >= 0 ? styles.picked : ""}`}
-                    aria-pressed={order >= 0}
-                    disabled={order < 0 && chosen.length >= size}
-                    onClick={() => toggle(member.id)}
-                  >
-                    <img src={member.src} alt="" />
-                    <span className={styles.pickName}>{member.name}</span>
-                    {order >= 0 && (
-                      <span
-                        className={`${styles.number} ${order + 1 > 8 ? styles.stripe : ""}`}
-                        style={{ "--ball": ballColor(order + 1) } as CSSProperties}
-                      >
-                        {order + 1}
-                      </span>
-                    )}
-                  </button>
+          <div className={styles.pickBody}>
+            <ul className={styles.roster}>
+              {professor && (
+                <li>
+                  <span className={`${styles.pick} ${styles.pickCue}`}>
+                    <img src={professor.src} alt="" />
+                    <span className={styles.pickName}>{professor.name}</span>
+                    <span className={styles.pickTag}>{t("play.cueBall")}</span>
+                  </span>
                 </li>
-              );
-            })}
-          </ul>
+              )}
+              {members.map((member) => {
+                const order = chosen.indexOf(member.id);
+                return (
+                  <li key={member.id}>
+                    <button
+                      type="button"
+                      className={`${styles.pick} ${order >= 0 ? styles.picked : ""}`}
+                      aria-pressed={order >= 0}
+                      disabled={order < 0 && chosen.length >= size}
+                      onClick={() => toggle(member.id)}
+                    >
+                      <img src={member.src} alt="" />
+                      <span className={styles.pickName}>{member.name}</span>
+                      {order >= 0 && (
+                        <span
+                          className={`${styles.number} ${order + 1 > 8 ? styles.stripe : ""}`}
+                          style={{ "--ball": ballColor(order + 1) } as CSSProperties}
+                        >
+                          {order + 1}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <Ranking board={board} game={size} />
+          </div>
           <p className={styles.help}>{t("play.billiardsHelp")}</p>
           <div className={styles.pickActions}>
             <button type="button" onClick={pickRandom}>
@@ -778,7 +865,8 @@ export default function Billiards({
             <button
               type="button"
               className={styles.startButton}
-              disabled={chosen.length !== size || !professor}
+              disabled={chosen.length !== size || !professor || !name}
+              title={name ? undefined : t("play.needName")}
               onClick={start}
             >
               {t("play.start")}
@@ -791,19 +879,19 @@ export default function Billiards({
           onPointerDown={(event) => event.stopPropagation()}
           role="status"
         >
-          <p className={styles.boardHeading}>🎱 {t("play.billiards")}</p>
+          <p className={styles.boardHeading}>🎱 {name}</p>
           <dl>
             <div>
               <dt>{t("play.points")}</dt>
               <dd>{score.points}</dd>
             </div>
             <div>
-              <dt>{t("play.shots")}</dt>
-              <dd>{score.shots}</dd>
+              <dt>{t("play.remaining")}</dt>
+              <dd>{size - score.points}</dd>
             </div>
             <div>
-              <dt>{t("play.fouls")}</dt>
-              <dd>{score.fouls}</dd>
+              <dt>{t("play.shots")}</dt>
+              <dd>{score.shots}</dd>
             </div>
           </dl>
           <div className={styles.power}>
@@ -816,20 +904,14 @@ export default function Billiards({
             </span>
             <strong>{Math.round((aim?.power ?? lastPower) * 100)}%</strong>
           </div>
-          {cleared ? (
-            <div className={styles.cleared}>
-              <p>{t("play.cleared", { shots: score.shots })}</p>
-              <button type="button" onClick={rerack}>
-                {t("play.again")}
-              </button>
-            </div>
-          ) : (
-            news && (
-              <p key={news.key} className={styles.news}>
-                {news.text}
-              </p>
-            )
+          {news && (
+            <p key={news.key} className={styles.news}>
+              {news.text}
+            </p>
           )}
+          <button type="button" className={styles.quit} onClick={quitHome}>
+            ⏹ {t("play.quitHome")}
+          </button>
           <button
             type="button"
             className={styles.close}
@@ -840,7 +922,99 @@ export default function Billiards({
           </button>
         </div>
       )}
+
+      {result && phase === "play" && (
+        <div
+          className={`${styles.picker} ${styles.result}`}
+          onPointerDown={(event) => event.stopPropagation()}
+          role="alertdialog"
+          aria-label={t(result.won ? "play.won" : "play.lost")}
+        >
+          <p className={styles.resultHeading}>
+            {t(result.won ? "play.won" : "play.lost")}
+          </p>
+          <p className={styles.resultLine}>
+            {t("play.resultLine", {
+              name,
+              points: score.points,
+              total: size,
+              shots: score.shots,
+            })}
+          </p>
+          <p className={styles.counter}>
+            {result.board
+              ? result.board.place
+                ? t("play.place", { place: result.board.place })
+                : t("play.offBoard")
+              : t("play.saving")}
+          </p>
+          <Ranking
+            board={result.board}
+            game={size}
+            highlight={result.board?.place ?? null}
+          />
+          <div className={styles.pickActions}>
+            <button type="button" onClick={quitHome}>
+              {t("play.home")}
+            </button>
+            <button type="button" onClick={repick}>
+              {t("play.repick")}
+            </button>
+            <button type="button" className={styles.startButton} onClick={rerack}>
+              {t("play.again")}
+            </button>
+          </div>
+        </div>
+      )}
     </div>,
     document.body,
+  );
+}
+
+/** Top ten for one game type; `highlight` marks a place (1-based). */
+function Ranking({
+  board,
+  game,
+  highlight = null,
+}: {
+  board: Board | null;
+  game: number;
+  highlight?: number | null;
+}) {
+  const { t } = useTranslation();
+  return (
+    <section className={styles.ranking} aria-label={t("play.leaderboard")}>
+      <p className={styles.rankingHeading}>
+        🏆 {t("play.leaderboard")} · {t(`play.game${game}`)}
+      </p>
+      {!board ? (
+        <p className={styles.rankingNote}>{t("play.loading")}</p>
+      ) : board.entries.length === 0 ? (
+        <p className={styles.rankingNote}>{t("play.noScores")}</p>
+      ) : (
+        <ol>
+          {board.entries.slice(0, 10).map((entry, index) => (
+            <li
+              key={`${entry.at}-${entry.name}`}
+              className={highlight === index + 1 ? styles.mine : ""}
+            >
+              <span className={styles.rankPlace}>{index + 1}</span>
+              <span className={styles.rankName}>{entry.name}</span>
+              <span>
+                {t("play.rankBalls", { points: entry.pocketed, total: entry.game })}
+              </span>
+              <span className={styles.rankShots}>
+                {t("play.rankShots", { shots: entry.shots })}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {board && (
+        <p className={styles.rankingNote}>
+          {t(board.shared ? "play.sharedBoard" : "play.localBoard")}
+        </p>
+      )}
+    </section>
   );
 }
