@@ -36,7 +36,9 @@
     },
     "empty": "No members yet",
     "alumniOther": "Year unknown",
-    "earlierAlumni": "Earlier alumni"
+    "earlierAlumni": "Earlier alumni",
+    "viewPhoto": "View {{name}}’s photo",
+    "close": "Close"
   },
   "publications": {
     "empty": "No publications or patents yet",
