@@ -36,7 +36,9 @@
     },
     "empty": "尚無成員",
     "alumniOther": "畢業年不詳",
-    "earlierAlumni": "更早的校友"
+    "earlierAlumni": "更早的校友",
+    "viewPhoto": "放大檢視{{name}}的照片",
+    "close": "關閉"
   },
   "publications": {
     "empty": "尚無論文或專利",

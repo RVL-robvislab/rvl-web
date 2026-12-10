@@ -204,3 +204,46 @@
 .featured:hover .profile {
   background: #fff;
 }
+
+/* The photo is a button: click to view it large. It sits above the card link. */
+.photoButton {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: zoom-in;
+  transition: transform var(--dur-snap) var(--ease-snap);
+}
+
+.photoButton:hover {
+  transform: scale(1.04);
+}
+
+.photoButton:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* The professor's card stays above its neighbours so the runaway photo does too. */
+.hasDodger {
+  position: relative;
+  z-index: 5;
+}
+
+/* The professor's photo runs away instead (its transform is set inline). */
+.dodging {
+  z-index: 50;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoButton,
+  .dodging {
+    transition: none;
+  }
+}

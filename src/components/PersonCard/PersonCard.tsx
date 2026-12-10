@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { Person } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
+import PhotoViewer from "../PhotoViewer/PhotoViewer";
 import styles from "./PersonCard.module.css";
 
 const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as const;
@@ -11,6 +13,10 @@ const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as c
 /*
  * A member. A photo is shown only when `photo` is set; without one there is
  * no placeholder circle — the card is the same text block either way.
+ *
+ * Clicking a photo opens it large with the member's details (PhotoViewer).
+ * The professor's photo is the exception, a small joke: it dodges to a random
+ * spot on screen every time someone tries to click it.
  */
 export default function PersonCard({
   person,
@@ -31,6 +37,9 @@ export default function PersonCard({
   const { t } = useTranslation();
   const language = useLanguage();
   const localizedPath = useLocalizedPath();
+  const [viewing, setViewing] = useState(false);
+  const [dodge, setDodge] = useState({ x: 0, y: 0 });
+  const dodges = person.role === "pi";
   const links = Object.entries(person.links ?? {}) as [
     keyof typeof linkLabels,
     string,
@@ -38,11 +47,32 @@ export default function PersonCard({
 
   return (
     <article
-      className={`reveal ${styles.person} ${detailed ? styles.detailed : ""} ${linked ? styles.linked : ""} ${featured ? styles.featured : ""}`}
+      className={`reveal ${styles.person} ${detailed ? styles.detailed : ""} ${linked ? styles.linked : ""} ${featured ? styles.featured : ""} ${dodges ? styles.hasDodger : ""}`}
     >
       {person.photo && (
-        <img className={styles.photo} src={asset(person.photo)} alt="" loading="lazy" />
+        <button
+          type="button"
+          className={`${styles.photoButton} ${dodges ? styles.dodging : ""}`}
+          style={
+            dodges ? { transform: `translate(${dodge.x}px, ${dodge.y}px)` } : undefined
+          }
+          aria-label={t("people.viewPhoto", { name: person.name[language] })}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            if (dodges) setDodge(nextDodge(event.currentTarget, dodge));
+            else setViewing(true);
+          }}
+        >
+          <img
+            className={styles.photo}
+            src={asset(person.photo)}
+            alt=""
+            loading="lazy"
+          />
+        </button>
       )}
+      {viewing && <PhotoViewer person={person} onClose={() => setViewing(false)} />}
       <div>
         {featured && (
           <p className={styles.eyebrow}>{t(`people.role.${person.role}`)}</p>
@@ -83,4 +113,33 @@ export default function PersonCard({
       </div>
     </article>
   );
+}
+
+/*
+ * Where the professor's photo jumps next: a random spot inside the visible
+ * window, well away from where it is now. Returned as an offset from the
+ * photo's place in the card, which is what the CSS transform uses.
+ */
+function nextDodge(
+  button: HTMLElement,
+  current: { x: number; y: number },
+): { x: number; y: number } {
+  const rect = button.getBoundingClientRect();
+  const margin = 16;
+  // Stay below the sticky header.
+  const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const minTop = Math.max(margin, header + margin);
+  const maxLeft = Math.max(margin, window.innerWidth - rect.width - margin);
+  const maxTop = Math.max(minTop, window.innerHeight - rect.height - margin);
+  // The photo's resting position (without the current offset), in the viewport.
+  const homeLeft = rect.left - current.x;
+  const homeTop = rect.top - current.y;
+  let left = rect.left;
+  let top = rect.top;
+  for (let tries = 0; tries < 12; tries += 1) {
+    left = margin + Math.random() * (maxLeft - margin);
+    top = minTop + Math.random() * (maxTop - minTop);
+    if (Math.hypot(left - rect.left, top - rect.top) > rect.width * 1.5) break;
+  }
+  return { x: left - homeLeft, y: top - homeTop };
 }
