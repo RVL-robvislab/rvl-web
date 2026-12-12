@@ -69,62 +69,62 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="research" className={`container ${styles.section}`}>
+        <p className="eyebrow">{t("home.areasEyebrow")}</p>
+        <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
+        <div className={styles.areas}>
+          {researchAreas.map((area) => (
+            <article
+              key={area.id}
+              id={area.id}
+              className={`reveal accent-${area.accent} ${styles.area}`}
+            >
+              <p className={styles.number} aria-hidden="true">
+                {area.number}
+              </p>
+              <h3>
+                <Link
+                  className={styles.open}
+                  to={localizedPath(`/research/${area.id}`)}
+                >
+                  {area.title[language]}
+                </Link>
+              </h3>
+              {area.summary && (
+                <p className={styles.summary}>{area.summary[language]}</p>
+              )}
+              {area.topics.length > 0 && (
+                <ul className={styles.topics}>
+                  {area.topics.map((topic) => (
+                    <li key={topic}>{topic}</li>
+                  ))}
+                </ul>
+              )}
+              {area.works.length > 0 && (
+                <p className={styles.workCount}>
+                  {t("researchPage.worksCount", { count: area.works.length })}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+        <ViewAll to={localizedPath("/research")} label={t("home.viewAll")} />
+      </section>
+
       {content.projects.length > 0 && (
-        <section id="projects" className={`container ${styles.section}`}>
-          <p className="eyebrow">{t("home.projectsEyebrow")}</p>
-          <h2 className={styles.title}>{t("home.projects")}</h2>
-          <div className={styles.projects}>
-            {homeProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
+        <section id="projects" className={styles.band}>
+          <div className="container">
+            <p className="eyebrow">{t("home.projectsEyebrow")}</p>
+            <h2 className={styles.title}>{t("home.projects")}</h2>
+            <div className={styles.projects}>
+              {homeProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+            <ViewAll to={localizedPath("/projects")} label={t("home.viewAll")} />
           </div>
-          <ViewAll to={localizedPath("/projects")} label={t("home.viewAll")} />
         </section>
       )}
-
-      <section id="research" className={styles.band}>
-        <div className="container">
-          <p className="eyebrow">{t("home.areasEyebrow")}</p>
-          <h2 className={styles.title}>{t("home.youWillWorkOn")}</h2>
-          <div className={styles.areas}>
-            {researchAreas.map((area) => (
-              <article
-                key={area.id}
-                id={area.id}
-                className={`reveal accent-${area.accent} ${styles.area}`}
-              >
-                <p className={styles.number} aria-hidden="true">
-                  {area.number}
-                </p>
-                <h3>
-                  <Link
-                    className={styles.open}
-                    to={localizedPath(`/research/${area.id}`)}
-                  >
-                    {area.title[language]}
-                  </Link>
-                </h3>
-                {area.summary && (
-                  <p className={styles.summary}>{area.summary[language]}</p>
-                )}
-                {area.topics.length > 0 && (
-                  <ul className={styles.topics}>
-                    {area.topics.map((topic) => (
-                      <li key={topic}>{topic}</li>
-                    ))}
-                  </ul>
-                )}
-                {area.works.length > 0 && (
-                  <p className={styles.workCount}>
-                    {t("researchPage.worksCount", { count: area.works.length })}
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
-          <ViewAll to={localizedPath("/research")} label={t("home.viewAll")} />
-        </div>
-      </section>
 
       {members.length > 0 && (
         <section className={`container ${styles.section}`}>

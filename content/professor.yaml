@@ -33,21 +33,95 @@ teaching:
       en: Multiple View Geometry in Computer Vision
     - zh: 高品質與 3D 電視
       en: High Quality and 3D TV
+# 研討會籌備委員與編輯委員（研討會副編輯）依教授提供的學術活動資料（arch-2026a，2026-12-12）更新，
+# 新的在前。研討會議程委員（program committee）依教授要求不列出。
 service:
   organizing:
-    - event: IECON 2007
+    - event: ARIS 2027
       role:
-        zh: 出版共同主席
-        en: Publication Co-Chair
-    - event: ARSO 2008
+        zh: 大會主席
+        en: General Chair
+    - event: CACS 2027
+      role:
+        zh: 議程主席
+        en: Program Chair
+    - event: ARIS 2026
+      role:
+        zh: 大會共同主席
+        en: General Co-Chair
+    - event: ARIS 2025
+      role:
+        zh: 獎項主席
+        en: Award Chair
+    - event: ICSSE 2024
+      role:
+        zh: 議程主席
+        en: Program Chair
+    - event: CACS 2024
+      role:
+        zh: 獎項主席
+        en: Award Chair
+    - event: ARIS 2024
+      role:
+        zh: 獎項主席
+        en: Award Chair
+    - event: ARIS 2023
+      role:
+        zh: 獎項主席
+        en: Award Chair
+    - event: ARIS 2022
+      role:
+        zh: 大會共同主席
+        en: General Co-Chair
+    - event: CACS 2021
+      role:
+        zh: 議程主席
+        en: Program Chair
+    - event: ICPS 2019
       role:
         zh: 出版主席
         en: Publication Chair
-    - event: SIRCon 2009
+    - event: MFI 2019
       role:
-        zh: 在地事務共同主席
-        en: Local Arrangement Co-Chair
-    - event: IROS 2010
+        zh: 出版主席
+        en: Publication Chair
+    - event: APMAR 2018
+      role:
+        zh: 出版主席
+        en: Publication Chair
+    - event: SII 2017
+      role:
+        zh: 出版主席
+        en: Publication Chair
+    - event: ARIS 2017
+      role:
+        zh: 出版主席
+        en: Publication Chair
+    - event: ACCV 2016
+      role:
+        zh: 出版主席
+        en: Publication Chair
+    - event: ICIT 2016
+      role:
+        zh: 出版主席
+        en: Publication Chair
+    - event: ARIS 2016
+      role:
+        zh: 議程主席
+        en: Program Chair
+    - event: NCAR 2014
+      role:
+        zh: 出版主席
+        en: Publication Chair
+    - event: CACS 2014
+      role:
+        zh: 出版共同主席
+        en: Publication Co-Chair
+    - event: ARIS 2013
+      role:
+        zh: 出版主席
+        en: Publication Chair
+    - event: AIM 2012
       role:
         zh: 出版主席
         en: Publication Chair
@@ -63,140 +137,34 @@ service:
       role:
         zh: 議程主席
         en: Program Chair
-    - event: AIM 2012
+    - event: IROS 2010
       role:
         zh: 出版主席
         en: Publication Chair
-    - event: ARIS 2013
+    - event: SIRCon 2009
+      role:
+        zh: 在地事務共同主席
+        en: Local Arrangement Co-Chair
+    - event: ARSO 2008
       role:
         zh: 出版主席
         en: Publication Chair
-    - event: CACS 2013
-      role:
-        zh: 出版主席
-        en: Publication Chair
-    - event: NCAR 2014
-      role:
-        zh: 出版主席
-        en: Publication Chair
-    - event: CACS 2014
+    - event: IECON 2007
       role:
         zh: 出版共同主席
         en: Publication Co-Chair
-    - event: ACCV 2016
-      role:
-        zh: 出版主席
-        en: Publication Chair
-    - event: ICIT 2016
-      role:
-        zh: 出版主席
-        en: Publication Chair
-    - event: ARIS 2016
-      role:
-        zh: 議程主席
-        en: Program Chair
-    - event: SII 2017
-      role:
-        zh: 出版主席
-        en: Publication Chair
-  programCommittee:
-    - event: IEEE International Conference on Cybernetics and Intelligent Systems
-      years:
-        - 2006
-    - event: Pacific-Rim Symposium on Image and Video Technology
-      years:
-        - 2007
-        - 2009
-        - 2010
-        - 2011
-        - 2013
-    - event: The 33th Annual Conference of the IEEE Industrial Electronics Society
-      years:
-        - 2007
-    - event: CACS International Automatic Control Conference
-      years:
-        - 2007
-    - event: IFAC Symposium on Control in Transportation Systems
-      years:
-        - 2009
-        - 2012
-        - 2016
-    - event: International Conference on Informatics in Control, Automation and Robotics
-      years:
-        - 2009
-        - 2010
-        - 2011
-        - 2012
-        - 2013
-        - 2014
-        - 2015
-        - 2016
-    - event: Asian Conference on Computer Vision
-      years:
-        - 2010
-        - 2012
-        - 2014
-    - event: The 2011 IEEE International Conference on Intelligent Robotics, Automations, and Applications
-      years:
-        - 2011
-    - event: The 9th World Congress on Intelligent Control and Automation
-      years:
-        - 2011
-    - event: The International Conference on Automatic Control and Artificial Intelligence
-      years:
-        - 2011
-    - event: The First International Conference on Intelligent Robotics, Automation and Manufacturing
-      years:
-        - 2012
-    - event: IPPR Conference on Computer Vision, Graphics, and Image Processing
-      years:
-        - 2012
-    - event: Pacific-Rim Conference on Multimedia
-      years:
-        - 2012
-    - event: International Workshop on Intelligent Mobile Vision
-      years:
-        - 2012
-        - 2013
-    - event: The 17th IEEE International Symposium on Consumer Electronics
-      years:
-        - 2013
-    - event: IFAC Workshop on Advances in Control and Automation Theory for Transportation Applications
-      years:
-        - 2013
-    - event: International Conference on Signal Image Technology & Internet Based Systems
-      years:
-        - 2013
-        - 2014
-        - 2015
-    - event: International Conference on Physiological Computing Systems
-      years:
-        - 2014
-        - 2015
-        - 2016
-    - event: International Conference on Computer Vision Theory and Applications
-      years:
-        - 2014
-        - 2015
-        - 2016
-    - event: International Conference on Intelligent Autonomous Systems
-      years:
-        - 2014
-        - 2015
-    - event: International Power, Electronics and Materials Engineering Conference
-      years:
-        - 2015
-    - event: IEEE International Conference on Vehicular Electronics and Safety
-      years:
-        - 2015
+  # years：單一年份，或 "起始年–present"（頁面顯示為「起始年–至今」）。
   editorialBoard:
+    - event: IEEE International Conference on Intelligent Transportation Systems
+      years:
+        - 2016–present
+    - event: IEEE Intelligent Vehicle Symposium
+      years:
+        - 2020–present
     - event: IEEE International Conference on Automation Science and Engineering
       years:
         - 2015
         - 2016
-    - event: IEEE International Conference on Intelligent Transportation Systems
+    - event: IFAC Symposium on Control in Transportation Systems
       years:
         - 2016
-        - 2017
-        - 2018
-        - 2019

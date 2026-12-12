@@ -22,8 +22,11 @@
   padding-block: clamp(48px, 6vw, 72px) 40px;
 }
 
+/* Wordmark with no padding: lines up with the text below it. */
 .brand img {
-  width: 180px;
+  display: block;
+  width: 220px;
+  max-width: 100%;
   /* The logo is dark on transparent; flip it to white on navy. */
   filter: brightness(0) invert(1);
 }

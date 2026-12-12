@@ -112,6 +112,8 @@ export const publicationSchema = z.object({
   id: z.string().min(1),
   /** "paper" (default) or "patent"; patents use venue for the patent number. */
   type: z.enum(["paper", "patent"]).default("paper"),
+  /** Patents only: where it was granted — us (default) or tw (Republic of China). */
+  country: z.enum(["us", "tw"]).optional(),
   /** Papers only: journal (default), conference or book chapter. */
   kind: z.enum(["journal", "conference", "book"]).default("journal"),
   title: z.string().min(1),
@@ -225,7 +227,10 @@ export const projectSchema = z.object({
 
 const yearsEntrySchema = z.object({
   event: z.string().min(1),
-  years: z.array(z.number().int()).min(1),
+  /** A year, or an ongoing span written "2016–present". */
+  years: z
+    .array(z.union([z.number().int(), z.string().regex(/^\d{4}–present$/u)]))
+    .min(1),
 });
 
 /* content/professor.yaml — teaching and academic service. */
@@ -241,10 +246,9 @@ export const professorSchema = z.object({
       organizing: z
         .array(z.object({ event: z.string().min(1), role: localizedTextSchema }))
         .default([]),
-      programCommittee: z.array(yearsEntrySchema).default([]),
       editorialBoard: z.array(yearsEntrySchema).default([]),
     })
-    .default({ organizing: [], programCommittee: [], editorialBoard: [] }),
+    .default({ organizing: [], editorialBoard: [] }),
 });
 
 export const peopleSchema = z.array(personSchema);

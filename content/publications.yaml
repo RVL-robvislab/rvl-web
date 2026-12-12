@@ -1,8 +1,9 @@
 # 論文與專利。論文取自 https://vision.ee.ccu.edu.tw/hueiyung/（2026-12-04 存下的網頁）：
 # 期刊、研討會、專書章節，venue 保留原網頁「標題之後」的文字（出處、卷期、頁碼、日期）。
-# 專利取自同一頁與舊網站 GitHub ntut-rvl/web 的 patents.json。
+# 美國專利取自同一頁與舊網站 GitHub ntut-rvl/web 的 patents.json；
+# 中華民國（台灣）專利取自教授提供的著作目錄（arch-2026），民國年換算成西元年。
 #
-# type: paper（預設）或 patent；論文另有 kind：journal（期刊）、conference（研討會）、book（專書章節），
+# type: paper（預設）或 patent；專利另有 country：us（預設，美國）或 tw（中華民國）；論文另有 kind：journal（期刊）、conference（研討會）、book（專書章節），
 # 頁面以顏色標籤區分。year 原文沒寫可省略（排在最後）。
 - id: journal-2027-csformer-an-end-to-end-framework
   kind: journal
@@ -532,6 +533,12 @@
   authors: ["H. Y. Lin", "M. Subbarao"]
   venue: "Optical Engineering, pp. 1651-1664, July 2004."
   year: 2004
+- id: conference-2026-localization-of-uav-from-visual-odometry
+  kind: conference
+  title: "Localization of UAV from Visual Odometry with a Downward-Facing Camera"
+  authors: ["Y. J. Jheng", "H. Y. Lin"]
+  venue: "2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC 2026), Bellevue, Washington, USA, Oct. 4-7, 2026."
+  year: 2026
 - id: conference-2026-spatial-aware-image-retrieval-for-uav
   kind: conference
   title: "Spatial-Aware Image Retrieval for UAV Visual Localization in GNSS-Denied Environments"
@@ -1604,3 +1611,68 @@
   authors: ["H. Y. Lin"]
   venue: "US Patent 7,330,569"
   year: 2008
+
+# 中華民國專利
+- id: patent-tw-i658720
+  type: patent
+  country: tw
+  title: "運用變焦影像資訊以改善原視差影像匹配錯誤之方法"
+  authors: ["林惠勇", "陳昱廷"]
+  venue: "中華民國發明專利 第 I658720 號（民國 108 年核准）"
+  year: 2019
+- id: patent-tw-i522720
+  type: patent
+  country: tw
+  title: "調整對焦方法"
+  authors: ["林惠勇", "康圃銓"]
+  venue: "中華民國發明專利 第 I522720 號（民國 105 年核准）"
+  year: 2016
+- id: patent-tw-i498526
+  type: patent
+  country: tw
+  title: "環境深度量測方法及其影像擷取裝置"
+  authors: ["林惠勇", "蔡君龍"]
+  venue: "中華民國發明專利 第 I498526 號（民國 104 年核准）"
+  year: 2015
+- id: patent-tw-i462054
+  type: patent
+  country: tw
+  title: "影像模糊度之估測方法及影像品質之評估方法"
+  authors: ["林惠勇", "周昕翰"]
+  venue: "中華民國發明專利 第 I462054 號（民國 103 年核准）"
+  year: 2014
+- id: patent-tw-i434225
+  type: patent
+  country: tw
+  title: "運用影像強度值量化運算處理之立體匹配方法"
+  authors: ["林惠勇", "林品芝"]
+  venue: "中華民國發明專利 第 I434225 號（民國 103 年核准）"
+  year: 2014
+- id: patent-tw-i394098
+  type: patent
+  country: tw
+  title: "基於文件影像紋理特徵之碎紙重建方法"
+  authors: ["林惠勇", "范姜文成"]
+  venue: "中華民國發明專利 第 I394098 號（民國 102 年核准）"
+  year: 2013
+- id: patent-tw-i393992
+  type: patent
+  country: tw
+  title: "高動態範圍影像合成方法"
+  authors: ["林惠勇", "張維哲"]
+  venue: "中華民國發明專利 第 I393992 號（民國 102 年核准）"
+  year: 2013
+- id: patent-tw-i393980
+  type: patent
+  country: tw
+  title: "景深量測裝置及其方法以及影像失焦模糊狀態之運算方法"
+  authors: ["林惠勇", "古凱達", "王鴻嘉"]
+  venue: "中華民國發明專利 第 I393980 號（民國 102 年核准）"
+  year: 2013
+- id: patent-tw-i243903
+  type: patent
+  country: tw
+  title: "運用模糊影像測速之方法"
+  authors: ["林惠勇"]
+  venue: "中華民國發明專利 第 I243903 號（民國 94 年核准）"
+  year: 2005

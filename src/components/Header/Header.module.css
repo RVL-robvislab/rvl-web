@@ -16,9 +16,10 @@
   justify-content: space-between;
   gap: 32px;
 }
+/* The logo file is the wordmark alone (no padding), so its width is the text width. */
 .brand {
   flex: none;
-  width: clamp(132px, 13vw, 180px);
+  width: clamp(150px, 14vw, 196px);
   line-height: 0;
 }
 .brand img {
