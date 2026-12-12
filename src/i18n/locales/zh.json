@@ -140,7 +140,6 @@
     "graduate": "研究所",
     "service": "學術服務",
     "organizing": "研討會籌備委員",
-    "programCommittee": "研討會議程委員",
     "editorialBoard": "編輯委員",
     "works": "著作",
     "journals": "期刊論文",
@@ -152,7 +151,9 @@
     "usPatents": "美國專利",
     "soundReplay": "再聽一次",
     "soundOn": "開啟音效",
-    "soundOff": "靜音"
+    "soundOff": "靜音",
+    "twPatents": "中華民國專利",
+    "present": "至今"
   },
   "play": {
     "menu": "老師模式",

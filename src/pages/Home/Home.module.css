@@ -150,7 +150,7 @@
   scroll-margin-top: var(--header-height);
 }
 
-/* A full-width soft blue band (research areas). */
+/* A full-width soft blue band (research projects). */
 .band {
   margin-top: var(--section-space);
   padding-block: var(--section-space);

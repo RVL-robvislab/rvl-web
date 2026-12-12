@@ -140,7 +140,6 @@
     "graduate": "Graduate",
     "service": "Service",
     "organizing": "Conference organizing committee",
-    "programCommittee": "Conference program committee",
     "editorialBoard": "Editorial board",
     "works": "Publications",
     "journals": "Journal papers",
@@ -152,7 +151,9 @@
     "usPatents": "U.S. patents",
     "soundReplay": "Play again",
     "soundOn": "Sound on",
-    "soundOff": "Mute"
+    "soundOff": "Mute",
+    "twPatents": "Taiwan (ROC) Patents",
+    "present": "present"
   },
   "play": {
     "menu": "Professor mode",

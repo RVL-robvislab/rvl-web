@@ -61,15 +61,16 @@ export default function Professor() {
   const alumni = content.people.filter((member) => member.role === "alumni").length;
 
   const hasTeaching = teaching.undergraduate.length + teaching.graduate.length > 0;
-  const hasService =
-    service.organizing.length +
-      service.programCommittee.length +
-      service.editorialBoard.length >
-    0;
+  const hasService = service.organizing.length + service.editorialBoard.length > 0;
   const works = [
     { id: "journals", items: papers.filter((item) => item.kind === "journal") },
     { id: "conferences", items: papers.filter((item) => item.kind === "conference") },
     { id: "bookChapters", items: papers.filter((item) => item.kind === "book") },
+  ].filter(({ items }) => items.length > 0);
+  // Patents by where they were granted: US first, then Taiwan (ROC).
+  const patentGroups = [
+    { id: "usPatents", items: patents.filter((item) => item.country !== "tw") },
+    { id: "twPatents", items: patents.filter((item) => item.country === "tw") },
   ].filter(({ items }) => items.length > 0);
   const hasWorks = works.length > 0 || patents.length > 0;
 
@@ -189,12 +190,12 @@ export default function Professor() {
                     <dd>{items.length}</dd>
                   </div>
                 ))}
-                {patents.length > 0 && (
-                  <div>
-                    <dt>{t("profile.usPatents")}</dt>
-                    <dd>{patents.length}</dd>
+                {patentGroups.map(({ id, items }) => (
+                  <div key={id}>
+                    <dt>{t(`profile.${id}`)}</dt>
+                    <dd>{items.length}</dd>
                   </div>
-                )}
+                ))}
               </dl>
 
               {works.map(({ id, items }) => (
@@ -205,25 +206,29 @@ export default function Professor() {
                   </summary>
                   <ol className={styles.workList}>
                     {items.map((item) => (
-                      <WorkItem key={item.id} item={item} highlight={authorName} />
+                      <WorkItem key={item.id} item={item} highlight={[authorName]} />
                     ))}
                   </ol>
                 </details>
               ))}
 
-              {patents.length > 0 && (
-                <details className={styles.works}>
+              {patentGroups.map(({ id, items }) => (
+                <details key={id} className={styles.works}>
                   <summary>
-                    {t("profile.usPatents")}
-                    <span className={styles.count}>{patents.length}</span>
+                    {t(`profile.${id}`)}
+                    <span className={styles.count}>{items.length}</span>
                   </summary>
                   <ol className={styles.workList}>
-                    {patents.map((patent) => (
-                      <WorkItem key={patent.id} item={patent} highlight={authorName} />
+                    {items.map((patent) => (
+                      <WorkItem
+                        key={patent.id}
+                        item={patent}
+                        highlight={[authorName, person.name.zh]}
+                      />
                     ))}
                   </ol>
                 </details>
-              )}
+              ))}
 
               <ViewAll
                 to={localizedPath("/publications")}
@@ -256,12 +261,6 @@ export default function Professor() {
                   <div className={styles.card}>
                     <h3>{t("profile.editorialBoard")}</h3>
                     <YearsList items={service.editorialBoard} />
-                  </div>
-                )}
-                {service.programCommittee.length > 0 && (
-                  <div className={styles.card}>
-                    <h3>{t("profile.programCommittee")}</h3>
-                    <YearsList items={service.programCommittee} />
                   </div>
                 )}
               </div>
@@ -381,7 +380,12 @@ function Timeline({ items }: { items: Person["experience"] }) {
   );
 }
 
-function YearsList({ items }: { items: { event: string; years: number[] }[] }) {
+function YearsList({
+  items,
+}: {
+  items: { event: string; years: (number | string)[] }[];
+}) {
+  const { t } = useTranslation();
   return (
     <ul className={styles.yearsList}>
       {items.map((item) => (
@@ -389,7 +393,11 @@ function YearsList({ items }: { items: { event: string; years: number[] }[] }) {
           <span className={styles.event}>{item.event}</span>
           <span className={styles.years}>
             {item.years.map((year) => (
-              <span key={year}>{year}</span>
+              <span key={year}>
+                {typeof year === "string"
+                  ? year.replace("present", t("profile.present"))
+                  : year}
+              </span>
             ))}
           </span>
         </li>
@@ -398,8 +406,8 @@ function YearsList({ items }: { items: { event: string; years: number[] }[] }) {
   );
 }
 
-/* One publication; the professor's own name is set in bold. */
-function WorkItem({ item, highlight }: { item: Publication; highlight: string }) {
+/* One publication; the professor's own name (in any of the given forms) is set in bold. */
+function WorkItem({ item, highlight }: { item: Publication; highlight: string[] }) {
   return (
     <li>
       <p className={styles.workTitle}>{item.title}</p>
@@ -407,13 +415,17 @@ function WorkItem({ item, highlight }: { item: Publication; highlight: string })
         {item.authors.map((author, index) => (
           <span key={`${author}-${index}`}>
             {index > 0 && ", "}
-            {author === highlight ? <strong>{author}</strong> : author}
+            {highlight.includes(author) ? <strong>{author}</strong> : author}
           </span>
         ))}
       </p>
       <p className={styles.workSource}>
         {item.venue}
-        {item.type === "patent" && item.year && `, ${item.year}`}
+        {/* Taiwan patents already give the (ROC) year in the venue. */}
+        {item.type === "patent" &&
+          item.country !== "tw" &&
+          item.year &&
+          `, ${item.year}`}
       </p>
     </li>
   );
