@@ -1,12 +1,12 @@
 import yaml from "js-yaml";
-import type { NavItem } from "./schema";
+import type { CancelledMeeting, NavItem, ScheduleEntry } from "./schema";
 import {
   datasetsSchema,
   peopleSchema,
   professorSchema,
   projectsSchema,
   publicationsSchema,
-  scheduleSchema,
+  scheduleFileSchema,
   siteConfigSchema,
 } from "./schema";
 import { contentRoutes } from "../routes";
@@ -46,8 +46,8 @@ export function buildContent(sources: ContentSources) {
   const publications = publicationsSchema.parse(
     parseYaml(sources.publications, "content/publications.yaml"),
   );
-  const schedule = scheduleSchema.parse(
-    parseYaml(sources.schedule, "content/schedule.yaml"),
+  const { schedule, cancelledMeetings } = datedSchedule(
+    scheduleFileSchema.parse(parseYaml(sources.schedule, "content/schedule.yaml")),
   );
 
   const professor = professorSchema.parse(
@@ -72,7 +72,7 @@ export function buildContent(sources: ContentSources) {
 
   if (missingPresenter) {
     throw new Error(
-      `Schedule entry "${missingPresenter.id}" references unknown person "${missingPresenter.presenterId}"`,
+      `Schedule talk on ${missingPresenter.weekOf} (track ${missingPresenter.track}) references unknown person "${missingPresenter.presenterId}"`,
     );
   }
 
@@ -100,10 +100,39 @@ export function buildContent(sources: ContentSources) {
     professor,
     projects,
     publications: [...publications].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
-    schedule: [...schedule].sort(
-      (a, b) => a.weekOf.localeCompare(b.weekOf) || a.track.localeCompare(b.track),
-    ),
+    schedule,
+    cancelledMeetings,
   };
+}
+
+/**
+ * Give each meeting its Monday: the first at `start`, then one a week, skipping
+ * cancelled Mondays (so a cancellation pushes every later talk back a week).
+ */
+function datedSchedule(file: ReturnType<typeof scheduleFileSchema.parse>) {
+  const cancelled = new Map(file.cancelled.map((item) => [item.date, item.reason]));
+  const day = new Date(`${file.start}T00:00:00Z`);
+  const iso = () => day.toISOString().slice(0, 10);
+  const schedule: ScheduleEntry[] = [];
+  for (const talks of file.talks) {
+    while (cancelled.has(iso())) day.setUTCDate(day.getUTCDate() + 7);
+    const weekOf = iso();
+    talks.forEach((talk, index) => {
+      const track = index === 0 ? "A" : "B";
+      schedule.push({
+        id: `${weekOf}-${track.toLowerCase()}`,
+        weekOf,
+        track,
+        presenterId: talk.presenter,
+        paper: { title: talk.title, venue: talk.venue, link: talk.link },
+      });
+    });
+    day.setUTCDate(day.getUTCDate() + 7);
+  }
+  const cancelledMeetings: CancelledMeeting[] = file.cancelled
+    .map(({ date, reason }) => ({ weekOf: date, reason }))
+    .sort((a, b) => a.weekOf.localeCompare(b.weekOf));
+  return { schedule, cancelledMeetings };
 }
 
 function validateNav(nav: NavItem[]) {

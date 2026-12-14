@@ -1,51 +1,166 @@
-# 每週 Meeting 報告。取自舊網站 https://ntut-rvl.github.io/web/bulletin
-# （GitHub ntut-rvl/web 的 src/assets/meeting_records.json）；同一天兩位報告者依原順序排為 A、B 軌。
-# venue / link 原資料沒有，可自行補上。
-- id: 2026-11-23-a
-  weekOf: "2026-11-23"
-  track: A
-  presenterId: chi-wei-yeh
-  paper:
-    title: "Arena-Bench 2.0: A Comprehensive Benchmark of Social Navigation Approaches in Collaborative Environments"
-- id: 2026-11-23-b
-  weekOf: "2026-11-23"
-  track: B
-  presenterId: le-yeh-chang
-  paper:
-    title: "WMNav: Integrating Vision-Language Models into World Models for Object Goal Navigation"
-- id: 2026-11-30-a
-  weekOf: "2026-11-30"
-  track: A
-  presenterId: yu-huan-xiao
-  paper:
-    title: "UAV-MaLO: Mamba-Augmented YOLO Hybrid Architecture for UAV Micro-Object Detection in Autonomous Robotics"
-- id: 2026-11-30-b
-  weekOf: "2026-11-30"
-  track: B
-  presenterId: wei-lun-chang
-  paper:
-    title: "Refer and Grasp: Vision-Language Guided Continuous Dexterous Grasping"
-- id: 2026-12-07-a
-  weekOf: "2026-12-07"
-  track: A
-  presenterId: doan-pham-thao-nhu
-  paper:
-    title: "A robust MLTD3 path planning algorithm in unknown environments"
-- id: 2026-12-07-b
-  weekOf: "2026-12-07"
-  track: B
-  presenterId: jeslin-konthoujam
-  paper:
-    title: "Autonomous Hiking Trail Navigation via Semantic Segmentation and Geometric Analysis"
-- id: 2026-12-14-a
-  weekOf: "2026-12-14"
-  track: A
-  presenterId: kuei-ju-chang
-  paper:
-    title: "HeightAware-BEV: Height-Aware Feature Mapping for Efficient Bird’s-Eye-View Perception"
-- id: 2026-12-14-b
-  weekOf: "2026-12-14"
-  track: B
-  presenterId: hsin-che-huang
-  paper:
-    title: "LaneMind: Seeing Lanes Like Human Drivers"
+# 每週一 Group Meeting 的報告順序（依 GroupMeeting 時間表.xlsx 的順序，2026-12-14 更新）。
+#
+# 日期不用自己填：從 start 那個週一開始，每週依序排一組（A、B 兩位），
+# 遇到 cancelled 裡的週一就跳過、整串自動往後延。
+#   - 某週停會：在 cancelled 加一行日期（必須是週一），後面的報告會自動順延。
+#   - 新增報告：接在 talks 最後面。
+# 會議頁只顯示上週、本週和接下來三週，每週一自動往前推。
+# 每組可再加 venue（發表處）或 link（論文連結）。
+start: "2026-12-07"
+cancelled:
+  - date: "2026-12-21"
+  - date: "2027-02-08"
+    reason: { zh: 春節停會, en: Lunar New Year }
+talks:
+  - - presenter: jeslin-konthoujam
+      title: "Autonomous Hiking Trail Navigation via Semantic Segmentation and Geometric Analysis"
+    - presenter: doan-pham-thao-nhu
+      title: "A robust MLTD3 path planning algorithm in unknown environments"
+  - - presenter: kuei-ju-chang
+      title: "HeightAware-BEV: Height-Aware Feature Mapping for Efficient Bird’s-Eye-View Perception"
+    - presenter: hsin-che-huang
+      title: "LaneMind: Seeing Lanes Like Human Drivers"
+  - - presenter: wen-hsuan-tsai
+      title: "Beacon: A Naturalistic Driving Dataset During Blackouts for Benchmarking Traffic Reconstruction and Control"
+    - presenter: chi-wei-yeh
+      title: "Deep Predictive Learning with Proprioceptive and Visual Attention for Humanoid Robot Repositioning Assistance"
+  - - presenter: syahrul-munir
+      title: "Reducing Scene Graph Generation Parameters Towards UAV Understanding of Structured Environments"
+    - presenter: teresa-tamba
+      title: "RSSS: Robust Structural Semantic Segmentation for Autonomous Drone Delivery to Door"
+  - - presenter: le-yeh-chang
+      title: "Multi-Robot Motion Planning with Cooperative Localization"
+    - presenter: yu-huan-xiao
+      title: "MM-Geo: Multi-Scale and Multi-Positive UAV-View Geo-Localization"
+  - - presenter: wei-lun-chang
+      title: "Manipulate-To-Navigate: Reinforcement Learning with Visual Affordances and Manipulability Priors"
+    - presenter: hao-che-hsu
+      title: "Collaborative Dynamic 3D Scene Graphs for Open-Vocabulary Urban Scene Understanding"
+  - - presenter: jeslin-konthoujam
+      title: "OpenFusion++: An Open-vocabulary Real-time Scene Understanding System"
+    - presenter: nicholas-cheng
+      title: "OpenRoboCare: A Multimodal Multi-Task Expert Demonstration Dataset for Robot Caregiving"
+  - - presenter: doan-pham-thao-nhu
+      title: "GSPR: Multimodal Place Recognition Using 3D Gaussian Splatting for Autonomous Driving"
+    - presenter: wen-chun-chen
+      title: "Enhancing Large Vision Model in Street Scene Semantic Understanding through Leveraging Posterior Optimization Trajectory"
+  - - presenter: syahrul-munir
+      title: "Scalable Outdoors Autonomous Drone Flight with Visual-Inertial SLAM and Dense Submaps Built without LiDAR"
+    - presenter: wei-ting-hsu
+      title: "Efficient and Precise Drone Rephotography for Video Sequences"
+  - - presenter: teresa-tamba
+      title: "Perception-aware Planning for Quadrotor Flight in Unknown and Feature-limited Environments"
+    - presenter: chuan-chi-chang
+      title: "DualCLIP: Bridging 3D Geometry and Multimodal Semantics for Robotic Perception"
+  - - presenter: kuei-ju-chang
+      title: "Visual Localization with Offline Google Satellite Map-Assisted for Ground Vehicles in GNSS-Denied Environment"
+    - presenter: yu-ting-kao
+      title: "Energy-constrained multi-robot exploration for autonomous map building"
+  - - presenter: hsin-che-huang
+      title: "Depth Matters: Exploring Deep Interactions of RGB-D for Semantic Segmentation in Traffic Scenes"
+    - presenter: huan-yu-chen
+      title: "Vision-Language Guided Adaptive Robot Action Planning: Responding to Intermediate Results and Implicit Human Intentions"
+  - - presenter: wen-hsuan-tsai
+      title: "BEVPointNet3D: Fusing Bird’s Eye View and Point Cloud Features for Robust 3D Lane Detection"
+    - presenter: quang-chien-ta
+      title: "MAD-GS:3D Gaussian Splatting for Motion and Defocus Images in Robotic Vision"
+  - - presenter: chi-wei-yeh
+      title: "Synthetica: Large Scale Synthetic Data Generation for Robot Perception"
+    - presenter: phan-duc-huy
+      title: 'Stimulating Imagination: Towards General-purpose "Something Something Placement"'
+  - - presenter: le-yeh-chang
+      title: "Self-Distilled Stereo Matching: Real-Time Domain Generalization for Robotic Depth Perception"
+    - presenter: hao-che-hsu
+      title: "Learning to Generate Vectorized Maps at Intersections with Multiple Roadside Cameras"
+  - - presenter: yu-huan-xiao
+      title: "A Multi-Sensor Fusion Approach for Rapid Orthoimage Generation in Large-Scale UAV Mapping"
+    - presenter: nicholas-cheng
+      title: "RCGNet: RGB-based Category-Level 6D Object Pose Estimation with Geometric Guidance"
+  - - presenter: wei-lun-chang
+      title: "LangGrasp: Leveraging Fine-Tuned LLMs for Language Interactive Robot Grasping with Ambiguous Instructions"
+    - presenter: wen-chun-chen
+      title: "LiteFat: Lightweight Spatio-Temporal Graph Learning for Real-Time Driver Fatigue Detection"
+  - - presenter: jeslin-konthoujam
+      title: "VSLAM-LAB: A Comprehensive Framework for Visual SLAM Methods and Datasets"
+    - presenter: wei-ting-hsu
+      title: "ComDrive: Comfort-Oriented End-to-End Autonomous Driving"
+  - - presenter: doan-pham-thao-nhu
+      title: "TextInPlace: Indoor Visual Place Recognition in Repetitive Structures with Scene Text Spotting and Verification"
+    - presenter: chuan-chi-chang
+      title: "3DS-SLAM: A 3D Object Detection based Semantic SLAM towards Dynamic Indoor Environments"
+  - - presenter: teresa-tamba
+      title: "Distributed Autonomous Safe Flight Planning for Multiple UAVs in Unknown Environments"
+    - presenter: yu-ting-kao
+      title: "Distilling 3D distinctive local descriptors for 6D pose estimation"
+  - - presenter: kuei-ju-chang
+      title: "Efficient End-to-end Visual Localization for Autonomous Driving with Decoupled BEV Neural Matching"
+    - presenter: huan-yu-chen
+      title: "GRASPLAT: Enabling dexterous grasping through novel view synthesis"
+  - - presenter: hsin-che-huang
+      title: "Lanes Are Not Enough: Enhancing Trajectory Prediction in Intralogistics Through Detailed Environmental Context"
+    - presenter: quang-chien-ta
+      title: "YO-CSA-T: A Real-time Badminton Tracking System Utilizing YOLO Based on Contextual and Spatial Attention"
+  - - presenter: wen-hsuan-tsai
+      title: "Enhancing Autonomous Driving Safety with Collision Scenario Integration"
+    - presenter: phan-duc-huy
+      title: "Self-localization on a 3D map by fusing global and local features from a monocular camera"
+  - - presenter: chi-wei-yeh
+      title: "Multimodal Human Activity Recognition with a Large Language Model for Enhanced Human-Robot Interaction"
+    - presenter: hao-che-hsu
+      title: "Dense Semantic Bird-Eye-View Map Generation from Sparse LiDAR Point Clouds via Distribution-aware Feature Fusion"
+  - - presenter: le-yeh-chang
+      title: "Robot Behavior Adaptation in Physical Human-Robot Interactions Based on Learned Safety Preferences"
+    - presenter: nicholas-cheng
+      title: "Zero Shot Domain Adaptive Semantic Segmentation by Synthetic Data Generation and Progressive Adaptation"
+  - - presenter: yu-huan-xiao
+      title: "Experimental Evaluation of Safe Trajectory Planning for an Omnidirectional UAV"
+    - presenter: wen-chun-chen
+      title: "LGPR: Local Feature Learning Brings More Generalizable Visual Place Recognition"
+  - - presenter: wei-lun-chang
+      title: "LensDFF: Language-enhanced Sparse Feature Distillation for Efficient Few-Shot Dexterous Manipulation"
+    - presenter: wei-ting-hsu
+      title: "Detecting Obstacles on Railroads Using Computer Vision on UAVs"
+  - - presenter: jeslin-konthoujam
+      title: "Boosting Omnidirectional Stereo Matching with a Pre-trained Depth Foundation Model"
+    - presenter: chuan-chi-chang
+      title: "Robots Calling the Shots: Using Multiple Ground Robots for Autonomous Tracking in Cluttered Environments"
+  - - presenter: doan-pham-thao-nhu
+      title: "Hierarchical Question-Answering for Driving Scene Understanding Using Vision-Language Models"
+    - presenter: yu-ting-kao
+      title: "ROD-VLM: A Framework of Real-time Robotic Perception, Reasoning and Manipulation"
+  - - presenter: teresa-tamba
+      title: "UAV-DETR: Efficient End-to-End Object Detection for Unmanned Aerial Vehicle Imagery"
+    - presenter: huan-yu-chen
+      title: "Gaze-Guided 3D Hand Motion Prediction for Detecting Intent in Egocentric Grasping Tasks"
+  - - presenter: quang-chien-ta
+      title: "Depth Estimation Based on Fisheye Cameras"
+    - presenter: phan-duc-huy
+      title: "DashGaze: Driver Gaze Through Dashcam"
+  - - presenter: hao-che-hsu
+      title: "Improving Visual Place Recognition with Sequence-Matching Receptiveness Prediction"
+    - presenter: nicholas-cheng
+      title: "Disentangling Uncertainty for Safe Social Navigation using Deep Reinforcement Learning"
+  - - presenter: wen-chun-chen
+      title: "SparseLoc: Sparse Open-Set Landmark-based Global Localization for Autonomous Navigation"
+    - presenter: wei-ting-hsu
+      title: "SFExplorer: A Surface-Frontier-based Efficient UAV Exploration Method for Large-Scale Unknown Environments"
+  - - presenter: chuan-chi-chang
+      title: "RGB-Thermal Visual Place Recognition via Vision Foundation Model"
+    - presenter: yu-ting-kao
+      title: "AssistantX: An LLM-Powered Proactive Assistant in Collaborative Human-Populated Environments"
+  - - presenter: huan-yu-chen
+      title: "SLAM-Based Performance Evaluation of Industrial Robotic Arms"
+    - presenter: quang-chien-ta
+      title: "MCTrack: A Unified 3D Multi-Object Tracking Framework for Autonomous Driving"
+  - - presenter: phan-duc-huy
+      title: "Adaptive Large-Scale Novel View Image Synthesis for Autonomous Driving Datasets"
+    - presenter: hao-che-hsu
+      title: "M2P2: A Multi-Modal Passive Perception Dataset for Off-Road Mobility in Extreme Low-Light Conditions"
+  - - presenter: nicholas-cheng
+      title: "Bridging Text and Vision: A Multi-View Text-Vision Registration Approach for Cross-Modal Place Recognition"
+    - presenter: wen-chun-chen
+      title: "GeoScene: Temporal 3D Semantic Scene Completion with Geometric Correlation between Images"
+  - - presenter: wei-ting-hsu
+      title: "Scalable Offline Metrics for Autonomous Driving"
+    - presenter: chuan-chi-chang
+      title: "Monocular One-Shot Metric-Depth Alignment for RGB-Based Robot Grasping"

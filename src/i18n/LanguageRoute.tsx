@@ -16,6 +16,17 @@ export function LanguageRedirect() {
   );
 }
 
+/** A short link: sends the visitor to `to` in their preferred language. */
+export function Alias({ to }: { to: string }) {
+  const location = useLocation();
+  return (
+    <Navigate
+      replace
+      to={`/${getPreferredLanguage()}${to}${location.search}${location.hash}`}
+    />
+  );
+}
+
 export default function LanguageRoute() {
   const { i18n } = useTranslation();
   const { lang } = useParams();

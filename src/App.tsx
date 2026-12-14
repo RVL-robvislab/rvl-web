@@ -13,11 +13,13 @@ import Projects from "./pages/Projects/Projects";
 import ResearchAreas from "./pages/ResearchAreas/ResearchAreas";
 import ResearchDetail from "./pages/ResearchDetail/ResearchDetail";
 import Schedule from "./pages/Schedule/Schedule";
-import LanguageRoute, { LanguageRedirect } from "./i18n/LanguageRoute";
+import LanguageRoute, { Alias, LanguageRedirect } from "./i18n/LanguageRoute";
 
 const router = createBrowserRouter(
   [
     { path: "/", element: <LanguageRedirect /> },
+    // Short link to the professor's page: robvislab.org/hueiyung
+    { path: "hueiyung", element: <Alias to="/people/huei-yung-lin" /> },
     {
       path: ":lang",
       element: <LanguageRoute />,
