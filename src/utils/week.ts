@@ -60,3 +60,46 @@ export function scheduleStatus(
   const next = weeks.find((week) => week.weekOf > weekOf) ?? null;
   return { kind: "unscheduled", weekOf, next };
 }
+
+/** The Monday `weeks` weeks after (or before, if negative) `weekOf`. */
+export function addWeeks(weekOf: string, weeks: number): string {
+  const day = new Date(`${weekOf}T00:00:00Z`);
+  day.setUTCDate(day.getUTCDate() + weeks * 7);
+  return day.toISOString().slice(0, 10);
+}
+
+export type WindowWeek = {
+  weekOf: string;
+  /** Weeks from now: -1 last week, 0 this week, 1 next week… */
+  offset: number;
+  entries: ScheduleEntry[];
+  /** The meeting that week is called off (from schedule.yaml `cancelled`). */
+  cancelled: boolean;
+};
+
+/**
+ * The weeks the schedule page shows: last week, this week and the next three
+ * (Asia/Taipei Mondays), worked out in the browser so the page moves on by
+ * itself every Monday.
+ */
+export function scheduleWindow(
+  entries: readonly ScheduleEntry[],
+  cancelledWeeks: readonly string[],
+  now: Date = new Date(),
+  before = 1,
+  after = 3,
+): WindowWeek[] {
+  const thisWeek = currentWeekOf(now);
+  const cancelled = new Set(cancelledWeeks);
+  const window: WindowWeek[] = [];
+  for (let offset = -before; offset <= after; offset += 1) {
+    const weekOf = addWeeks(thisWeek, offset);
+    window.push({
+      weekOf,
+      offset,
+      entries: entries.filter((entry) => entry.weekOf === weekOf),
+      cancelled: cancelled.has(weekOf),
+    });
+  }
+  return window;
+}

@@ -64,12 +64,15 @@
     "undated": "未註明年份"
   },
   "schedule": {
-    "thisWeek": "本週",
-    "upNext": "下一場",
-    "unscheduled": "本週未排定",
-    "noUpcoming": "尚無後續場次",
     "trackUnscheduled": "未排定",
-    "empty": "尚無會議"
+    "cancelled": "停會",
+    "offset": {
+      "-1": "上週",
+      "0": "本週",
+      "1": "下週",
+      "2": "兩週後",
+      "3": "三週後"
+    }
   },
   "join": {
     "contact": "聯絡方式",

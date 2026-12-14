@@ -133,6 +133,33 @@ export const publicationSchema = z.object({
     .optional(),
 });
 
+const mondaySchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date")
+  .refine((value) => new Date(`${value}T00:00:00Z`).getUTCDay() === 1, {
+    message: "Must be a Monday",
+  });
+
+const talkSchema = z.object({
+  presenter: z.string().min(1),
+  title: z.string().min(1),
+  venue: z.string().min(1).optional(),
+  link: nonEmptyStringSchema.optional(),
+});
+
+/**
+ * content/schedule.yaml: the talks in order, two per meeting (tracks A and B).
+ * Meetings are every Monday from `start`, skipping the `cancelled` Mondays;
+ * buildContent turns this into dated ScheduleEntry items.
+ */
+export const scheduleFileSchema = z.object({
+  start: mondaySchema,
+  cancelled: z
+    .array(z.object({ date: mondaySchema, reason: localizedTextSchema.optional() }))
+    .default([]),
+  talks: z.array(z.array(talkSchema).min(1).max(2)).default([]),
+});
+
 export const scheduleEntrySchema = z.object({
   id: z.string().min(1),
   weekOf: z
@@ -254,7 +281,6 @@ export const professorSchema = z.object({
 export const peopleSchema = z.array(personSchema);
 export const projectsSchema = z.array(projectSchema);
 export const publicationsSchema = z.array(publicationSchema);
-export const scheduleSchema = z.array(scheduleEntrySchema);
 export const datasetsSchema = z.array(datasetSchema);
 
 export type LocalizedText = z.infer<typeof localizedTextSchema>;
@@ -265,5 +291,6 @@ export type Person = z.infer<typeof personSchema>;
 export type Professor = z.infer<typeof professorSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type ScheduleEntry = z.infer<typeof scheduleEntrySchema>;
+export type CancelledMeeting = { weekOf: string; reason?: LocalizedText };
 export type Dataset = z.infer<typeof datasetSchema>;
 export type Project = z.infer<typeof projectSchema>;

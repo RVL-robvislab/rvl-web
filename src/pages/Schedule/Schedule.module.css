@@ -31,7 +31,7 @@
   transform: translateY(-3px);
 }
 
-/* This (or the next) week stands out on navy, like the home hero. */
+/* This week stands out on navy, like the home hero. */
 .current {
   border-color: transparent;
   background:
@@ -121,4 +121,26 @@
   .current .track + .track {
     border-top-color: rgb(255 255 255 / 0.15);
   }
+}
+
+/* Last week: already done, so a little quieter. */
+.past {
+  opacity: 0.72;
+}
+
+/* A cancelled meeting: dashed, with the reason instead of talks. */
+.off {
+  border-style: dashed;
+  background: transparent;
+}
+
+.cancelled {
+  align-self: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.current .cancelled {
+  color: var(--on-dark-muted);
 }

@@ -1,7 +1,12 @@
 /* Self-check for src/utils/week.ts date semantics (planning/v0.1.1 §2.3). */
 import assert from "node:assert/strict";
 import type { ScheduleEntry } from "../src/content/schema";
-import { currentWeekOf, scheduleStatus } from "../src/utils/week";
+import {
+  addWeeks,
+  currentWeekOf,
+  scheduleStatus,
+  scheduleWindow,
+} from "../src/utils/week";
 
 const at = (iso: string) => new Date(iso);
 const entry = (weekOf: string, track: "A" | "B"): ScheduleEntry => ({
@@ -45,5 +50,39 @@ assert.deepEqual(
   scheduled.kind === "scheduled" && scheduled.entries.map((e) => e.track),
   ["A"],
 );
+
+// The schedule page's window: last week, this week, next three — Mondays in Taipei.
+{
+  const window = scheduleWindow(
+    [entry("2026-12-14", "A"), entry("2026-12-28", "A"), entry("2026-12-28", "B")],
+    ["2026-12-21"],
+    at("2026-12-16T04:00:00Z"), // Wed, week of 2026-12-14
+  );
+  assert.deepEqual(
+    window.map((week) => [
+      week.weekOf,
+      week.offset,
+      week.entries.length,
+      week.cancelled,
+    ]),
+    [
+      ["2026-12-07", -1, 0, false],
+      ["2026-12-14", 0, 1, false],
+      ["2026-12-21", 1, 0, true],
+      ["2026-12-28", 2, 2, false],
+      ["2027-01-04", 3, 0, false],
+    ],
+  );
+  // Sunday night is still the old week; Monday 00:00 Taipei moves the window on.
+  assert.equal(
+    scheduleWindow([], [], at("2026-12-20T15:59:00Z"))[1].weekOf,
+    "2026-12-14",
+  );
+  assert.equal(
+    scheduleWindow([], [], at("2026-12-20T16:00:00Z"))[1].weekOf,
+    "2026-12-21",
+  );
+  assert.equal(addWeeks("2026-12-28", 1), "2027-01-04");
+}
 
 console.log("Week semantics passed");
