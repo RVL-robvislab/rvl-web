@@ -71,6 +71,10 @@ export const siteConfigSchema = z.object({
       url: nonEmptyStringSchema,
     }),
   ),
+  /** Parent organisations, linked in the thin bar above the header. */
+  institution: z
+    .array(z.object({ label: localizedTextSchema, url: nonEmptyStringSchema }))
+    .default([]),
 });
 
 export const personSchema = z.object({

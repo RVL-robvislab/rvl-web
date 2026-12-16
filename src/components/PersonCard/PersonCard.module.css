@@ -17,7 +17,7 @@
   flex: none;
   width: 96px;
   height: 96px;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   object-fit: cover;
   /* Portraits are often taller than wide with the face near the top: crop from the top. */
   object-position: 50% 0;
@@ -111,6 +111,8 @@
 
 /* Featured (the professor on the home page): a wide navy card like the hero. */
 .featured {
+  --link: currentColor;
+
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
@@ -219,7 +221,7 @@
   align-self: flex-start;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background: none;
   cursor: zoom-in;
   transition: transform var(--dur-snap) var(--ease-snap);

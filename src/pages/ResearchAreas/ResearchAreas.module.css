@@ -52,7 +52,7 @@
   width: 64px;
   height: 64px;
   place-items: center;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
   font-family: var(--font-display);

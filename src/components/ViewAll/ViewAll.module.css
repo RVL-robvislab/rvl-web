@@ -23,7 +23,7 @@
   width: 40px;
   height: 40px;
   place-items: center;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background: var(--gradient);
   color: #fff;
   transition: transform var(--dur-snap) var(--ease-snap);

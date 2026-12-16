@@ -1,11 +1,50 @@
+/* The institution bar above the header (IEEE-style meta navigation). */
+.meta {
+  background: var(--navy);
+  color: var(--on-dark-muted);
+  font-size: 0.78rem;
+}
+
+.metaInner {
+  display: flex;
+  width: min(100% - 48px, var(--max-width));
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.meta ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meta li + li::before {
+  margin: 0 10px;
+  color: rgb(255 255 255 / 0.3);
+  content: "|";
+}
+
+.meta a {
+  color: var(--on-dark-muted);
+}
+
+.meta a:hover {
+  color: var(--on-dark);
+  text-decoration: underline;
+}
+
 .header {
   position: sticky;
   z-index: 50;
   top: 0;
   height: var(--header-height);
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--page) 92%, transparent);
-  backdrop-filter: blur(18px);
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(15 20 32 / 0.04);
 }
 .inner {
   width: min(100% - 48px, var(--max-width));
@@ -37,7 +76,8 @@
 }
 .navigation nav a,
 .languages a {
-  color: var(--muted);
+  color: #3a4252;
+  font-weight: 600;
   font-size: 0.9rem;
   white-space: nowrap;
   padding: 6px 0;
@@ -49,9 +89,24 @@
 .languages .languageActive {
   color: var(--ink);
 }
+/* Current page: a solid blue bar along the bottom edge of the header. */
+.navigation nav a {
+  position: relative;
+}
+
 .navigation nav a.active {
-  box-shadow: inset 0 -2px var(--blue);
+  color: var(--ink);
   font-weight: 700;
+}
+
+.navigation nav a.active::after {
+  position: absolute;
+  right: 0;
+  bottom: calc((var(--header-height) - 100%) / -2);
+  left: 0;
+  height: 3px;
+  background: var(--blue);
+  content: "";
 }
 .languages {
   display: flex;
@@ -72,6 +127,10 @@
   padding: 6px 14px;
 }
 @media (max-width: 1080px) {
+  .meta {
+    display: none;
+  }
+
   .inner {
     width: min(100% - 32px, var(--max-width));
   }
@@ -104,8 +163,8 @@
   .navigation nav a:first-child {
     border-top: 0;
   }
-  .navigation nav a.active {
-    box-shadow: none;
+  .navigation nav a.active::after {
+    display: none;
   }
 }
 @media print {
