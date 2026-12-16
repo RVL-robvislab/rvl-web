@@ -3,15 +3,7 @@
   background:
     radial-gradient(40% 80% at 100% 0%, rgb(52 103 244 / 0.18), transparent 70%),
     var(--navy);
-  border-top: 2px solid transparent;
-  border-image: linear-gradient(
-      90deg,
-      transparent,
-      var(--blue) 30%,
-      var(--violet) 70%,
-      transparent
-    )
-    1;
+  border-top: 4px solid var(--blue);
   color: var(--on-dark-muted);
 }
 
@@ -60,10 +52,27 @@
   color: var(--on-dark);
 }
 
-.copyright {
-  padding-block: 20px 32px;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
-  font-size: 0.9rem;
+/* Bottom bar: copyright, then the parent institutions. */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 18px 28px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  font-size: 0.85rem;
+}
+
+.bottom ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.bottom li + li::before {
+  margin: 0 10px;
+  color: rgb(255 255 255 / 0.3);
+  content: "|";
 }
 
 @media (max-width: 800px) {

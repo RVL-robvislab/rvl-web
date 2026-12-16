@@ -1,5 +1,7 @@
 /* Navy header with a large portrait, like the other page headings. */
 .hero {
+  --link: currentColor;
+
   margin-bottom: clamp(40px, 5vw, 64px);
   background-color: var(--navy);
   background-image:
@@ -80,7 +82,7 @@
 .photo {
   width: clamp(160px, 20vw, 240px);
   height: clamp(160px, 20vw, 240px);
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   object-fit: cover;
   object-position: 50% 0;
   box-shadow:
@@ -523,7 +525,7 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
   font-family: var(--font-display);

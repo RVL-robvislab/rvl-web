@@ -1,5 +1,7 @@
 /* Deep-navy header like the home hero, glowing in the area's colour. */
 .band {
+  --link: currentColor;
+
   background-color: var(--navy);
   background-image:
     radial-gradient(

@@ -2,6 +2,15 @@
   padding-block: clamp(48px, 7vw, 88px) clamp(32px, 4vw, 48px);
 }
 
+.heading h1::after {
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 16px;
+  background: var(--blue);
+  content: "";
+}
+
 .back {
   padding-top: 28px;
   color: var(--on-dark-muted);
@@ -18,6 +27,8 @@
 
 /* Inner pages open on the same deep-navy grid as the home hero. */
 .band {
+  --link: currentColor;
+
   margin-bottom: clamp(40px, 5vw, 64px);
   background-color: var(--navy);
   background-image:
@@ -38,8 +49,31 @@
 }
 
 .heading h1 {
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
-  letter-spacing: -0.035em;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: -0.015em;
+}
+
+/* Home › this page */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 22px;
+  color: var(--on-dark-muted);
+  font-size: 0.85rem;
+}
+
+.crumbs a:hover {
+  color: var(--on-dark);
+  text-decoration: underline;
+}
+
+.crumbs [aria-current] {
+  color: var(--on-dark);
+}
+
+.crumbs + .heading {
+  padding-top: clamp(28px, 4vw, 48px);
 }
 
 .lead {

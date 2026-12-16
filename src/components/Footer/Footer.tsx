@@ -6,12 +6,13 @@ import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import styles from "./Footer.module.css";
 
-/* Navy footer: who we are, the site map, and how to reach us. */
+/* Navy footer: who we are, the site map, how to reach us, then a bottom bar
+   with the parent institutions and the copyright line. */
 export default function Footer() {
   const { t } = useTranslation();
   const language = useLanguage();
   const localizedPath = useLocalizedPath();
-  const { name, affiliation, nav, contact } = content.site;
+  const { name, affiliation, nav, contact, institution } = content.site;
 
   return (
     <footer className={styles.footer}>
@@ -52,9 +53,20 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className={`container ${styles.copyright}`}>
-        © {new Date().getFullYear()} {name}
-      </p>
+      <div className={`container ${styles.bottom}`}>
+        <p>
+          © {new Date().getFullYear()} {name}. {t("footer.rights")}
+        </p>
+        <ul>
+          {institution.map((item) => (
+            <li key={item.url}>
+              <a href={item.url} target="_blank" rel="noreferrer">
+                {item.label[language]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </footer>
   );
 }

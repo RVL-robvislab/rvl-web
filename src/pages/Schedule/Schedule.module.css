@@ -32,6 +32,8 @@
 
 /* This week stands out on navy, like the home hero. */
 .current {
+  --link: currentColor;
+
   border-color: transparent;
   background:
     radial-gradient(60% 120% at 100% 0%, rgb(52 103 244 / 0.4), transparent 70%),

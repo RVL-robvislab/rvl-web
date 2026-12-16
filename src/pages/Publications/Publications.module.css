@@ -15,14 +15,15 @@
   top: calc(var(--header-height) + 24px);
   align-self: start;
   width: fit-content;
-  color: var(--blue-deep);
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  background: var(--gradient);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
-/* A plain bibliography: rows divided by thin rules. */
 .list {
   display: grid;
-  border-top: 1px solid var(--line);
+  gap: 16px;
 }
 
 /* Category colours: journal blue, conference teal, book violet, patent amber,
@@ -64,14 +65,20 @@
 }
 
 .paper {
-  padding: 16px 4px 16px 20px;
-  border-bottom: 1px solid var(--line);
-  box-shadow: inset 3px 0 0 var(--type);
-  transition: background var(--dur-snap) var(--ease-snap);
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 4px 0 0 var(--type);
+  transition:
+    transform var(--dur-snap) var(--ease-snap),
+    box-shadow var(--dur-snap) var(--ease-snap);
 }
 
 .paper:hover {
-  background: var(--surface);
+  box-shadow:
+    inset 4px 0 0 var(--type),
+    var(--shadow-soft);
 }
 
 .meta {
@@ -159,8 +166,8 @@
 }
 
 .paper h3 {
-  margin-top: 8px;
-  font-size: 1.12rem;
+  margin-top: 12px;
+  font-size: 1.25rem;
 }
 
 .authors {
