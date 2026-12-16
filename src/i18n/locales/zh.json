@@ -213,6 +213,28 @@
     "rankShots": "{{shots}} 桿",
     "sharedBoard": "所有人共用的排行榜（進球多者在前，同分比桿數少）",
     "localBoard": "目前只存在這台電腦的瀏覽器裡（進球多者在前，同分比桿數少）",
-    "dragPanel": "拖曳可移動計分板，雙擊回到右上角"
+    "dragPanel": "拖曳可移動計分板，雙擊回到右上角",
+    "bubbles": "泡泡龍",
+    "bubblesReset": "重置泡泡龍",
+    "bubblesHint": "選 3–6 位成員來消除"
+  },
+  "bubbles": {
+    "pickHeading": "泡泡龍：選泡泡",
+    "pickRule": "挑 {{min}}–{{max}} 位成員，每人一種泡泡；老師是炸彈。",
+    "picked": "已選 {{picked}} / {{max}}",
+    "bomb": "炸彈",
+    "start": "開始！",
+    "exit": "結束泡泡龍",
+    "score": "分數",
+    "next": "下一顆",
+    "dropIn": "再 {{count}} 次沒消除就下降一排",
+    "bombIn": "再 {{count}} 發輪到老師炸彈",
+    "help": "移動滑鼠瞄準、點一下發射（手機：按住拖曳瞄準、放開發射；鍵盤：← → 瞄準、空白鍵發射）。同一個人連成 3 顆以上就消除，懸空的會一起掉下來。每第 {{every}} 發是老師炸彈，會炸掉周圍兩圈。泡泡壓到紅線就結束。",
+    "won": "🎉 全部清除！",
+    "lost": "💥 泡泡壓到底線了",
+    "resultLine": "{{name}}：{{score}} 分，共 {{shots}} 發",
+    "repick": "換一組",
+    "sharedBoard": "所有人共用的排行榜（分數高者在前）",
+    "localBoard": "目前只存在這台電腦的瀏覽器裡（分數高者在前）"
   }
 }

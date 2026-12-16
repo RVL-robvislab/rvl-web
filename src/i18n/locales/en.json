@@ -214,6 +214,30 @@
     "rankShots": "{{shots}} shots",
     "sharedBoard": "Shared by everyone (most balls first, then fewest shots)",
     "localBoard": "Saved in this browser only (most balls first, then fewest shots)",
-    "dragPanel": "Drag to move the score panel; double-click to put it back"
+    "dragPanel": "Drag to move the score panel; double-click to put it back",
+    "bubbles": "Bubble shooter",
+    "bubblesReset": "Reset bubble shooter",
+    "bubblesHint": "Pop 3–6 members' faces"
+  },
+  "bubbles": {
+    "pickHeading": "Bubble shooter: pick faces",
+    "pickRule": "Pick {{min}}–{{max}} members, one bubble each; the professor is the bomb.",
+    "picked": "{{picked}} / {{max}} picked",
+    "bomb": "Bomb",
+    "start": "Start!",
+    "exit": "Quit bubble shooter",
+    "score": "Score",
+    "next": "Next",
+    "dropIn_one": "A new row drops after {{count}} more miss",
+    "dropIn_other": "A new row drops after {{count}} more misses",
+    "bombIn_one": "Professor bomb in {{count}} shot",
+    "bombIn_other": "Professor bomb in {{count}} shots",
+    "help": "Move the mouse to aim and click to shoot (phone: drag to aim, release to shoot; keyboard: ← → and space). Three or more of the same person pop, and anything left hanging falls. Every {{every}}th shot is the professor bomb, which clears two rings around it. The game ends when bubbles reach the red line.",
+    "won": "🎉 Board cleared!",
+    "lost": "💥 The bubbles reached the line",
+    "resultLine": "{{name}}: {{score}} points in {{shots}} shots",
+    "repick": "New faces",
+    "sharedBoard": "Shared by everyone (highest score first)",
+    "localBoard": "Saved in this browser only (highest score first)"
   }
 }

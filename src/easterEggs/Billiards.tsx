@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
+import { type Candidate, gatherCandidates } from "./candidates";
 import SantaHat from "./SantaHat";
 import { isChristmasSeason } from "./season";
 import {
@@ -41,14 +42,6 @@ import styles from "./Billiards.module.css";
 
 type Phase = "pick" | "enter" | "play" | "leave";
 type BallState = "play" | "sinking" | "appearing" | "gone";
-
-interface Candidate {
-  id: string;
-  cue: boolean;
-  name: string;
-  src: string;
-  photo: HTMLImageElement;
-}
 
 interface Ball extends Candidate {
   /** 1–15 for object balls, 0 for the cue ball. */
@@ -145,19 +138,6 @@ const BALL_COLORS = [
 
 function ballColor(number: number) {
   return BALL_COLORS[number === 8 ? 7 : number > 8 ? number - 9 : number - 1];
-}
-
-/** Every member photo laid out on the page, and the professor's. */
-function gatherCandidates(): Candidate[] {
-  return [...document.querySelectorAll<HTMLImageElement>("img[data-ball]")]
-    .filter((photo) => photo.getClientRects().length > 0)
-    .map((photo) => ({
-      id: photo.dataset.ballId ?? photo.src,
-      cue: photo.dataset.ball === "cue",
-      name: photo.dataset.name ?? "",
-      src: photo.currentSrc || photo.src,
-      photo,
-    }));
 }
 
 /*
