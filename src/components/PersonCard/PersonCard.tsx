@@ -7,6 +7,7 @@ import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
 import Billiards from "../../easterEggs/Billiards";
 import Bubbles from "../../easterEggs/Bubbles";
+import ShellGame from "../../easterEggs/ShellGame";
 import SantaHat from "../../easterEggs/SantaHat";
 import { isChristmasSeason } from "../../easterEggs/season";
 import PlayMenu, { type Toy } from "../../easterEggs/PlayMenu";
@@ -23,7 +24,8 @@ const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as c
  * Clicking a photo opens it large with the member's details (PhotoViewer).
  * The professor's photo is the exception, a small joke: it dodges to a random
  * spot on screen every time someone tries to click it. Right-clicking it opens
- * a menu of toys (spin, bounce, billiards and a bubble shooter with the lab);
+ * a menu of toys (spin, bounce, and three games with the lab: billiards, a
+ * bubble shooter and "where's the professor?" cups);
  * see src/easterEggs/.
  */
 export default function PersonCard({
@@ -68,9 +70,11 @@ export default function PersonCard({
     bounce: false,
     billiards: false,
     bubbles: false,
+    shell: false,
   });
   const [leaving, setLeaving] = useState(false);
   const [bubblesLeaving, setBubblesLeaving] = useState(false);
+  const [shellLeaving, setShellLeaving] = useState(false);
   const speed = useSpinBounce(photo, toys.spin, toys.bounce);
   const closeMenu = useCallback(() => setMenu(null), []);
   const endBilliards = useCallback(() => setLeaving(true), []);
@@ -83,20 +87,30 @@ export default function PersonCard({
     setBubblesLeaving(false);
     setToys((on) => ({ ...on, bubbles: false }));
   }, []);
+  const endShell = useCallback(() => setShellLeaving(true), []);
+  const shellGone = useCallback(() => {
+    setShellLeaving(false);
+    setToys((on) => ({ ...on, shell: false }));
+  }, []);
   const pickToy = (toy: Toy) => {
     // Picking a toy that is on resets it. One game at a time.
     if (toy === "billiards" && toys.billiards) endBilliards();
     else if (toy === "bubbles" && toys.bubbles) endBubbles();
-    else if (toy === "billiards")
-      setToys((on) => ({ ...on, billiards: true, bubbles: false }));
-    else if (toy === "bubbles")
-      setToys((on) => ({ ...on, bubbles: true, billiards: false }));
+    else if (toy === "shell" && toys.shell) endShell();
+    else if (toy === "billiards" || toy === "bubbles" || toy === "shell")
+      setToys((on) => ({
+        ...on,
+        billiards: toy === "billiards",
+        bubbles: toy === "bubbles",
+        shell: toy === "shell",
+      }));
     else setToys((on) => ({ ...on, [toy]: !on[toy] }));
   };
   const resetAll = () => {
     setToys((on) => ({ ...on, spin: false, bounce: false }));
     if (toys.billiards) endBilliards();
     if (toys.bubbles) endBubbles();
+    if (toys.shell) endShell();
     setDodge({ x: 0, y: 0 });
     setMisses(0);
     setTaunting(false);
@@ -189,6 +203,7 @@ export default function PersonCard({
             ...toys,
             billiards: toys.billiards && !leaving,
             bubbles: toys.bubbles && !bubblesLeaving,
+            shell: toys.shell && !shellLeaving,
           }}
           onPick={pickToy}
           onResetAll={resetAll}
@@ -209,6 +224,15 @@ export default function PersonCard({
           onLeft={bubblesGone}
           onMenu={(x, y) => setMenu({ x, y })}
           onExit={endBubbles}
+        />
+      )}
+      {toys.shell && person.photo && (
+        <ShellGame
+          photo={asset(person.photo)}
+          leaving={shellLeaving}
+          onLeft={shellGone}
+          onMenu={(x, y) => setMenu({ x, y })}
+          onExit={endShell}
         />
       )}
       <div>
