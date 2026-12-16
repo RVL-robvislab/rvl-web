@@ -1,0 +1,576 @@
+/* Full-screen dim backdrop; the game sits in the middle. */
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(4 16 42 / 0.86);
+  color: var(--on-dark);
+  font-family: var(--font);
+  touch-action: none;
+  user-select: none;
+  animation: fade-in 0.3s ease both;
+}
+
+.fading {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.heading {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---------- picking ---------- */
+
+.picker {
+  position: relative;
+  display: flex;
+  width: min(900px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  flex-direction: column;
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: #0b1a3e;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
+}
+
+.picker .heading {
+  margin-bottom: 12px;
+}
+
+.close,
+.closeSmall {
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+}
+
+.closeSmall {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.close:hover,
+.closeSmall:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.nameField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.nameField input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 14px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+.nameField input:focus {
+  border-color: #ffd34d;
+  outline: none;
+}
+
+.rule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 4px 0 10px;
+  color: var(--on-dark-muted);
+  font-size: 0.85rem;
+}
+
+.rule strong {
+  color: #ffd34d;
+}
+
+.pickBody {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 1fr 240px;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.roster {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 2px;
+  overflow: auto;
+  list-style: none;
+}
+
+.pick {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.05);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pick:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.pick img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.5);
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.picked {
+  border-color: var(--ring);
+  background: rgb(255 255 255 / 0.14);
+}
+
+.picked img {
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.pickBomb {
+  border-color: #ffd34d;
+  cursor: default;
+}
+
+.pickBomb img {
+  box-shadow: 0 0 0 3px #ffd34d;
+}
+
+.pickName {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pickTag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #ffd34d;
+  color: var(--navy);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.help {
+  margin: 10px 0 0;
+  color: var(--on-dark-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button {
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.actions .startButton {
+  border: 0;
+  background: var(--gradient);
+}
+
+@media (width <= 700px) {
+  .pickBody {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+
+  .pickBody .roster,
+  .pickBody .ranking {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* ---------- leaderboard ---------- */
+
+.ranking {
+  align-self: start;
+  max-height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.rankingHeading {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.ranking ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranking li {
+  display: grid;
+  grid-template-columns: 1.6em 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.ranking li:nth-child(-n + 3) .rankPlace {
+  color: #ffd34d;
+}
+
+.rankPlace {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-align: center;
+}
+
+.rankName {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mine {
+  background: rgb(255 211 77 / 0.2);
+  box-shadow: inset 0 0 0 1px #ffd34d;
+}
+
+.rankingNote {
+  margin: 8px 0 0;
+  color: var(--on-dark-muted);
+  font-size: 0.72rem;
+}
+
+/* ---------- playing ---------- */
+
+.machine {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0b1a3e;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+}
+
+.top {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.top .heading {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.score span {
+  color: var(--on-dark-muted);
+}
+
+.score strong {
+  min-width: 3ch;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  text-align: right;
+}
+
+.quit {
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.quit:hover {
+  border-color: #ef4444;
+  background: rgb(239 68 68 / 0.18);
+}
+
+.field {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(52 103 244 / 0.25), transparent 70%), #0e2150;
+  cursor: crosshair;
+}
+
+/* Below this line the game is lost. */
+.danger {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed rgb(239 68 68 / 0.6);
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 3px 6px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+.bubble img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* The professor: a gold-ringed bomb. */
+.bomb {
+  box-shadow:
+    0 0 0 3px #ffd34d,
+    0 0 14px 4px rgb(255 211 77 / 0.7);
+}
+
+.bomb::after {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  font-size: 1rem;
+  content: "💥";
+}
+
+/* The bubble in flight is moved every frame: no easing. */
+.flying {
+  transition: none;
+  will-change: transform;
+}
+
+.popping {
+  animation: pop 0.3s ease-out forwards;
+}
+
+@keyframes pop {
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+.falling {
+  animation: fall 0.8s ease-in forwards;
+}
+
+@keyframes fall {
+  to {
+    opacity: 0;
+    translate: 0 420px;
+  }
+}
+
+.boom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff7c2 0 15%,
+    #ffb020 35%,
+    rgb(239 68 68 / 0.5) 60%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: boom 0.6s ease-out forwards;
+}
+
+@keyframes boom {
+  from {
+    opacity: 1;
+    scale: 0.2;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+.guide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.guide polyline {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-dasharray: 4 10;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.next {
+  position: absolute;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--on-dark-muted);
+  font-size: 0.7rem;
+}
+
+.next .mini {
+  position: relative;
+  transform: none;
+}
+
+.status {
+  position: absolute;
+  right: 12px;
+  margin: 0;
+  color: var(--on-dark-muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  text-align: right;
+}
+
+/* Game over, over the field. */
+.result {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: auto;
+  padding: 20px;
+  background: rgb(4 16 42 / 0.9);
+  text-align: center;
+  cursor: default;
+  animation: fade-in 0.3s ease both;
+}
+
+.result .actions {
+  justify-content: center;
+}
+
+.result .ranking {
+  max-height: 40%;
+  margin-top: 12px;
+}
+
+.resultHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.resultLine {
+  margin: 8px 0 4px;
+  color: var(--on-dark-muted);
+}
+
+.place {
+  margin: 0;
+  color: #ffd34d;
+  font-weight: 700;
+}
+
+@media (width <= 480px) {
+  .top .heading {
+    display: none;
+  }
+
+  .top .quit {
+    margin-left: auto;
+  }
+}
