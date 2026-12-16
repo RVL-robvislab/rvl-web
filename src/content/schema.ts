@@ -114,8 +114,10 @@ export const publicationSchema = z.object({
   type: z.enum(["paper", "patent"]).default("paper"),
   /** Patents only: where it was granted — us (default) or tw (Republic of China). */
   country: z.enum(["us", "tw"]).optional(),
-  /** Papers only: journal (default), conference or book chapter. */
-  kind: z.enum(["journal", "conference", "book"]).default("journal"),
+  /** Papers only: journal (default), conference, book chapter, or thesis (a student's, supervised by the professor). */
+  kind: z.enum(["journal", "conference", "book", "thesis"]).default("journal"),
+  /** Theses only: ms (default) or phd. */
+  degree: z.enum(["ms", "phd"]).optional(),
   title: z.string().min(1),
   authors: z.array(z.string().min(1)).min(1),
   /** Where it appeared: everything after the title in the citation. */

@@ -58,7 +58,10 @@
       "journal": "Journal",
       "conference": "Conference",
       "book": "Book chapter",
-      "patent": "Patent"
+      "patent": "Patent",
+      "thesis": "Thesis",
+      "phdThesis": "Ph.D. thesis",
+      "masterThesis": "Master's thesis"
     },
     "filter": "Filter by type",
     "undated": "Undated"

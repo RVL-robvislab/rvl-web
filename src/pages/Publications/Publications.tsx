@@ -6,7 +6,7 @@ import type { Publication } from "../../content/schema";
 import styles from "./Publications.module.css";
 
 const linkLabels = { pdf: "PDF", doi: "DOI", code: "Code" } as const;
-const categories = ["journal", "conference", "book", "patent"] as const;
+const categories = ["journal", "conference", "book", "patent", "thesis"] as const;
 type Category = (typeof categories)[number];
 type Filter = "all" | Category;
 
@@ -14,9 +14,9 @@ const categoryOf = (item: Publication): Category =>
   item.type === "patent" ? "patent" : item.kind;
 
 /*
- * Papers and patents by year. Each item carries a colour tag — journal
- * (blue), conference (teal), book chapter (violet), patent (amber) — and the
- * tags at the top double as a filter.
+ * Papers, patents and supervised theses by year. Each item carries a colour
+ * tag — journal (blue), conference (teal), book chapter (violet), patent
+ * (amber), thesis (rose) — and the tags at the top double as a filter.
  */
 export default function Publications() {
   const { t } = useTranslation();
@@ -81,7 +81,13 @@ export default function Publications() {
                     >
                       <p className={styles.meta}>
                         <span className={`${styles.tag} ${styles[`tag_${category}`]}`}>
-                          {t(`publications.type.${category}`)}
+                          {paper.kind === "thesis"
+                            ? t(
+                                paper.degree === "phd"
+                                  ? "publications.type.phdThesis"
+                                  : "publications.type.masterThesis",
+                              )
+                            : t(`publications.type.${category}`)}
                         </span>
                       </p>
                       <h3>{paper.title}</h3>

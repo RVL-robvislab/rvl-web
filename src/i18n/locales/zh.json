@@ -58,7 +58,10 @@
       "journal": "期刊論文",
       "conference": "研討會論文",
       "book": "專書章節",
-      "patent": "專利"
+      "patent": "專利",
+      "thesis": "碩博士論文",
+      "phdThesis": "博士論文",
+      "masterThesis": "碩士論文"
     },
     "filter": "依類型篩選",
     "undated": "未註明年份"
