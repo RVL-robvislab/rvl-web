@@ -25,11 +25,12 @@
   box-shadow:
     inset 0 5px 0 var(--blue),
     var(--shadow-soft);
+  transform: translateY(-4px);
 }
 
 .badge {
   padding: 3px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--tint);
   color: var(--blue-deep);
   font-size: 0.8rem;

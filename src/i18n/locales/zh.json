@@ -85,8 +85,7 @@
     "emailUs": "寫信給我們"
   },
   "footer": {
-    "sitemap": "網站導覽",
-    "rights": "版權所有。"
+    "sitemap": "網站導覽"
   },
   "notFound": {
     "title": "頁面不存在",
@@ -258,9 +257,5 @@
     "keys": "點杯子，或按鍵盤 1、2、3（由左到右）",
     "result": "你闖過了 {{count}} 關",
     "record": "🎉 新紀錄！"
-  },
-  "header": {
-    "institution": "上層單位",
-    "breadcrumb": "目前位置"
   }
 }

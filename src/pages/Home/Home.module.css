@@ -1,7 +1,5 @@
 /* Deep-navy hero: a faint grid plus two static colour glows. */
 .hero {
-  --link: currentColor;
-
   position: relative;
   overflow: hidden;
   background-color: var(--navy);
@@ -198,6 +196,7 @@
 
 .area:hover {
   box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
 }
 
 /* The title link covers the whole area block, so the block opens its page. */
@@ -254,7 +253,7 @@
 
 .topics li {
   padding: 4px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   font-size: 0.9rem;
 }

@@ -218,9 +218,3 @@ social:
     url: https://github.com/
   - label: Google Scholar
     url: https://scholar.google.com/
-# 頁面最上方細長的機構導覽列（IEEE 網站的 meta navigation 作法）：學校、系所等上層單位。
-institution:
-  - label: { zh: 國立臺北科技大學, en: Taipei Tech }
-    url: https://www.ntut.edu.tw/
-  - label: { zh: 資訊工程系, en: Dept. of CSIE }
-    url: https://www.csie.ntut.edu.tw/

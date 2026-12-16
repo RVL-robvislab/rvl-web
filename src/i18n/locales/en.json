@@ -85,8 +85,7 @@
     "emailUs": "Email us"
   },
   "footer": {
-    "sitemap": "Explore",
-    "rights": "All rights reserved."
+    "sitemap": "Explore"
   },
   "notFound": {
     "title": "Page not found",
@@ -262,9 +261,5 @@
     "result_one": "You cleared {{count}} level",
     "result_other": "You cleared {{count}} levels",
     "record": "🎉 New record!"
-  },
-  "header": {
-    "institution": "Institution",
-    "breadcrumb": "Breadcrumb"
   }
 }
