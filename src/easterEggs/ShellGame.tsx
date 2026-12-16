@@ -286,7 +286,7 @@ export default function ShellGame({
                 <span className={styles.shadow} />
                 {cup === hidden && (
                   <img
-                    className={styles.professor}
+                    className={`${styles.professor} ${up ? styles.shown : ""}`}
                     src={photo}
                     alt=""
                     draggable={false}
