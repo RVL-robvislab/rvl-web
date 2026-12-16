@@ -217,7 +217,10 @@
     "dragPanel": "Drag to move the score panel; double-click to put it back",
     "bubbles": "Bubble shooter",
     "bubblesReset": "Reset bubble shooter",
-    "bubblesHint": "Pop 3–6 members' faces"
+    "bubblesHint": "Pop 3–6 members' faces",
+    "shell": "Where's the professor?",
+    "shellReset": "Reset cups game",
+    "shellHint": "Follow the cups, find the professor"
   },
   "bubbles": {
     "pickHeading": "Bubble shooter: pick faces",
@@ -239,5 +242,24 @@
     "repick": "New faces",
     "sharedBoard": "Shared by everyone (highest score first)",
     "localBoard": "Saved in this browser only (highest score first)"
+  },
+  "shell": {
+    "intro": "The professor is hiding under one of the cups",
+    "watch": "Watch closely — here he is!",
+    "shuffling": "Shuffling…",
+    "pick": "Which cup is the professor under?",
+    "right": "Right! Next level",
+    "wrong": "Wrong… he was here",
+    "level": "Level",
+    "best": "Best",
+    "exit": "Quit the cups game",
+    "cupLabel": "Cup {{n}}",
+    "start": "Start",
+    "help": "Remember which cup the professor is under; the cups then cover him and get swapped around. When they stop, click the cup you think he's under. Each right guess is a new level with faster swaps; one wrong guess ends the game.",
+    "speed": "{{count}} swaps this level, {{ms}} ms each",
+    "keys": "Click a cup, or press 1, 2 or 3 (left to right)",
+    "result_one": "You cleared {{count}} level",
+    "result_other": "You cleared {{count}} levels",
+    "record": "🎉 New record!"
   }
 }
