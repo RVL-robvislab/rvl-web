@@ -57,7 +57,7 @@
 /* Doubled class beats the global underline rule for bare links in <main>. */
 .links.links a {
   padding: 2px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--tint);
   color: var(--blue-deep);
   font-size: 0.85rem;
@@ -111,14 +111,12 @@
 
 /* Featured (the professor on the home page): a wide navy card like the hero. */
 .featured {
-  --link: currentColor;
-
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: clamp(24px, 4vw, 48px);
   padding: clamp(28px, 4vw, 48px);
-  border-radius: var(--radius);
+  border-radius: 28px;
   background-color: var(--navy);
   background-image:
     radial-gradient(60% 120% at 100% 0%, rgb(52 103 244 / 0.4), transparent 70%),
@@ -139,6 +137,7 @@
 
 .featured:hover {
   box-shadow: 0 26px 60px rgb(4 16 42 / 0.35);
+  transform: translateY(-3px);
 }
 
 .featured .photo {
@@ -186,7 +185,7 @@
 .interests li {
   padding: 4px 14px;
   border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: rgb(255 255 255 / 0.08);
   font-size: 0.9rem;
 }
@@ -196,7 +195,7 @@
   display: inline-flex;
   margin-top: 22px;
   padding: 10px 20px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--on-dark);
   color: var(--navy);
   font-size: 0.95rem;
@@ -311,7 +310,7 @@
   left: 50%;
   width: max-content;
   padding: 3px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--navy);
   color: var(--on-dark);
   font-size: 0.75rem;

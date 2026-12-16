@@ -93,7 +93,7 @@
 
 .chips li {
   padding: 3px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   font-size: 0.85rem;
   white-space: nowrap;
@@ -119,7 +119,7 @@
 .area {
   display: inline-block;
   padding: 3px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
   font-size: 0.85rem;
@@ -140,7 +140,7 @@
   align-items: center;
   gap: 6px;
   padding: 3px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: #e3f6ec;
   color: #137a46;
   font-size: 0.75rem;

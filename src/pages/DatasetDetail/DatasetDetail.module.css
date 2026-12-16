@@ -22,7 +22,7 @@
 .count {
   margin-left: 10px;
   padding: 2px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--tint);
   color: var(--blue-deep);
   font-family: var(--font);
@@ -46,7 +46,7 @@
   gap: 16px;
   padding: 18px 20px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 18px;
   background: var(--surface);
   transition:
     transform var(--dur-snap) var(--ease-snap),
@@ -55,6 +55,7 @@
 
 .files li:hover {
   box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
 }
 
 .name {
@@ -71,7 +72,7 @@
 .download {
   flex: none;
   padding: 8px 16px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--tint);
   color: var(--blue-deep);
   font-weight: 700;
