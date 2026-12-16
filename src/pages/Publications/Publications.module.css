@@ -26,7 +26,8 @@
   gap: 16px;
 }
 
-/* Category colours: journal blue, conference teal, book violet, patent amber. */
+/* Category colours: journal blue, conference teal, book violet, patent amber,
+   thesis rose. */
 .item_journal,
 .tag_journal,
 .tag_all {
@@ -54,6 +55,13 @@
   --type: #e8890c;
   --type-ink: #a35c00;
   --type-tint: #fff1dc;
+}
+
+.item_thesis,
+.tag_thesis {
+  --type: #d6456b;
+  --type-ink: #a3214a;
+  --type-tint: #fde7ee;
 }
 
 .paper {

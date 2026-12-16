@@ -3,7 +3,7 @@
 # 美國專利取自同一頁與舊網站 GitHub ntut-rvl/web 的 patents.json；
 # 中華民國（台灣）專利取自教授提供的著作目錄（arch-2026），民國年換算成西元年。
 #
-# type: paper（預設）或 patent；專利另有 country：us（預設，美國）或 tw（中華民國）；論文另有 kind：journal（期刊）、conference（研討會）、book（專書章節），
+# type: paper（預設）或 patent；專利另有 country：us（預設，美國）或 tw（中華民國）；論文另有 kind：journal（期刊）、conference（研討會）、book（專書章節）、thesis（指導學生的碩博士論文，另有 degree：ms 碩士（預設）或 phd 博士），
 # 頁面以顏色標籤區分。year 原文沒寫可省略（排在最後）。
 - id: journal-2027-csformer-an-end-to-end-framework
   kind: journal
@@ -1676,3 +1676,951 @@
   authors: ["林惠勇"]
   venue: "中華民國發明專利 第 I243903 號（民國 94 年核准）"
   year: 2005
+
+# 碩博士論文：教授指導的學生學位論文，取自教授提供的著作目錄（arch-2026「指導學生」），
+# 依原目錄順序；尚未畢業（2026 年以後）的不列。authors 是學生，venue 是畢業年月。
+- id: thesis-2025-010
+  kind: thesis
+  degree: ms
+  title: "基於大型語言模型與影像的自動駕駛決策系統"
+  authors: ["蕭宥羽"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-011
+  kind: thesis
+  degree: ms
+  title: "結合大型語言模型及視覺語言模型之機械手臂夾取技術開發"
+  authors: ["賴靖嫺"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-012
+  kind: thesis
+  degree: ms
+  title: "結合位置資訊之車載影像場景語意分割與物件偵測"
+  authors: ["蔡媃安"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-013
+  kind: thesis
+  degree: ms
+  title: "利用下視角空拍影像之無人機視覺里程計建置"
+  authors: ["鄭泳禎"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-014
+  kind: thesis
+  degree: ms
+  title: "基於環境感知與視覺語言模型之多模態視障導航介面開發"
+  authors: ["番鈺翔"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-015
+  kind: thesis
+  degree: ms
+  title: "以高動態範圍影像進行非監督領域自適應強化之多天候語意分割"
+  authors: ["陳明躍"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-016
+  kind: thesis
+  degree: ms
+  title: "基於大語言模型與骨架拓撲地圖的零樣本學習目標導航系統"
+  authors: ["游婷婷"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-017
+  kind: thesis
+  degree: ms
+  title: "透過車載影像序列分析之多任務環境感知技術"
+  authors: ["魏士涵"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-018
+  kind: thesis
+  degree: ms
+  title: "透過空拍影像與衛星影像比對進行無人機無通訊自主定位"
+  authors: ["陳柏勳"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2025-019
+  kind: thesis
+  degree: ms
+  title: "基於衛星圖資與車載影像之車輛定位技術"
+  authors: ["呂欣玲"]
+  venue: "碩士論文，2025 年 7 月"
+  year: 2025
+- id: thesis-2024-020
+  kind: thesis
+  degree: ms
+  title: "HuKIS-SLAM 基於人形機器人運動學的SLAM系統的開發"
+  authors: ["康愷辰"]
+  venue: "碩士論文，2024 年 7 月"
+  year: 2024
+- id: thesis-2024-021
+  kind: thesis
+  degree: ms
+  title: "RMSeg-UDA: 利用無監督領域自適應增強不同天候下之交通標線語意分割"
+  authors: ["蔡益昌"]
+  venue: "碩士論文，2024 年 7 月"
+  year: 2024
+- id: thesis-2024-022
+  kind: thesis
+  degree: ms
+  title: "人機互動之物品手持遞送技術開發"
+  authors: ["陳薏雅"]
+  venue: "碩士論文，2024 年 7 月"
+  year: 2024
+- id: thesis-2024-023
+  kind: thesis
+  degree: ms
+  title: "無 GNSS 訊號下利用影像資訊之無人機定位技術開發"
+  authors: ["陳立宇"]
+  venue: "碩士論文，2024 年 7 月"
+  year: 2024
+- id: thesis-2024-024
+  kind: thesis
+  degree: ms
+  title: "FuseRoad: 結合道路語義知識及跨資料集多任務學習強化車道線之偵測"
+  authors: ["蕭恒智"]
+  venue: "碩士論文，2024 年 7 月"
+  year: 2024
+- id: thesis-2024-025
+  kind: thesis
+  degree: ms
+  title: "基於正負樣本資料擴增之交通標誌偵測"
+  authors: ["林敬倫"]
+  venue: "碩士論文，2024 年 7 月"
+  year: 2024
+- id: thesis-2024-026
+  kind: thesis
+  degree: ms
+  title: "基於深度強化學習之無人機室內環境三維探索技術開發"
+  authors: ["張席盛"]
+  venue: "碩士論文，2024 年 7 月"
+  year: 2024
+- id: thesis-2023-027
+  kind: thesis
+  degree: ms
+  title: "利用場景相似度特徵圖融合多任務學習網路之輕軌駕駛安全輔助系統"
+  authors: ["林鈺琴"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-028
+  kind: thesis
+  degree: ms
+  title: "基於資料強健擴增及集成學習之交通標誌偵測辨識技術"
+  authors: ["陳泳慈"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-029
+  kind: thesis
+  degree: ms
+  title: "基於多任務學習之行車環境感知及違規停車辨識"
+  authors: ["郭禮嘉"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-030
+  kind: thesis
+  degree: ms
+  title: "應用於室內環境之無人機導航技術開發及系統整合實現"
+  authors: ["張凱倫"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-031
+  kind: thesis
+  degree: ms
+  title: "結合行車影像及衛星圖資之高精度車輛定位技術開發"
+  authors: ["陳育鉉"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-032
+  kind: thesis
+  degree: ms
+  title: "基於強化學習之無人機倉儲盤點系統開發"
+  authors: ["黃馨瑩"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-033
+  kind: thesis
+  degree: ms
+  title: "基於對抗式學習與半監督式學習之全天候車輛偵測技術"
+  authors: ["黃一釗"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-034
+  kind: thesis
+  degree: ms
+  title: "基於膨脹捲積神經網路與遷移式學習之視線偵測技術開發"
+  authors: ["黃彥勛"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-035
+  kind: thesis
+  degree: ms
+  title: "利用多光譜影像資訊進行番茄之偵測辨識與成熟度及產量估計"
+  authors: ["白筑安"]
+  venue: "碩士論文，2023 年 7 月"
+  year: 2023
+- id: thesis-2023-036
+  kind: thesis
+  degree: ms
+  title: "立體匹配於影像灰階值量化下之視差運算分析及預測"
+  authors: ["許采玉"]
+  venue: "碩士論文，2023 年 1 月"
+  year: 2023
+- id: thesis-2022-037
+  kind: thesis
+  degree: ms
+  title: "基於行車影像之端到端道路代理人行爲分類系統"
+  authors: ["謝豐安"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-038
+  kind: thesis
+  degree: ms
+  title: "運用紅外線影像之夜間疲勞駕駛偵測技術開發"
+  authors: ["涂凱鈞"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-039
+  kind: thesis
+  degree: ms
+  title: "以生成對抗網路產生業績紅外線影像進行駕駛分心偵測"
+  authors: ["沈宏澤"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-040
+  kind: thesis
+  degree: ms
+  title: "利用地理資訊及雲端資料之無相機攝影系統開發"
+  authors: ["林蕙芳"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-041
+  kind: thesis
+  degree: ms
+  title: "以像素強度直方圖分佈學習進行高動態範圍影像合成"
+  authors: ["林依融"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-042
+  kind: thesis
+  degree: ms
+  title: "運用無人機之室內倉儲盤點導航技術開發"
+  authors: ["李溢豪"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-043
+  kind: thesis
+  degree: ms
+  title: "利用圖資及車載影像資訊進行同步車道線偵測及定位精度提升"
+  authors: ["李俊毅"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-044
+  kind: thesis
+  degree: ms
+  title: "基於深度神經網路及視覺注意力模型輔助之道路場景評估"
+  authors: ["吳文嘉"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2022-045
+  kind: thesis
+  degree: ms
+  title: "結合車載影像與 GPS/GIS 資訊之交通標誌偵測技術開發"
+  authors: ["楊淞淇"]
+  venue: "碩士論文，2022 年 7 月"
+  year: 2022
+- id: thesis-2021-046
+  kind: thesis
+  degree: ms
+  title: "基於深度神經網路之小型巴士乘客異常行爲辨識"
+  authors: ["曾俊翰"]
+  venue: "碩士論文，2021 年 7 月"
+  year: 2021
+- id: thesis-2021-047
+  kind: thesis
+  degree: ms
+  title: "利用環境資訊及騎乘數據進行自行車檔位預測"
+  authors: ["何承學"]
+  venue: "碩士論文，2021 年 7 月"
+  year: 2021
+- id: thesis-2021-048
+  kind: thesis
+  degree: ms
+  title: "車載影像系統基於深度神經網路之車道線偵測技術開發"
+  authors: ["張浚格"]
+  venue: "碩士論文，2021 年 7 月"
+  year: 2021
+- id: thesis-2021-049
+  kind: thesis
+  degree: ms
+  title: "夜間交通號誌偵測辨識及日間指向燈分類技術開發"
+  authors: ["蔡沐雲"]
+  venue: "碩士論文，2021 年 7 月"
+  year: 2021
+- id: thesis-2021-050
+  kind: thesis
+  degree: ms
+  title: "商場之顧客視線分析及商品辨識應用技術開發"
+  authors: ["謝博宇"]
+  venue: "碩士論文，2021 年 7 月"
+  year: 2021
+- id: thesis-2021-051
+  kind: thesis
+  degree: ms
+  title: "融合 UWB 定位資訊及二維標的物之 SLAM 技術開發"
+  authors: ["葉洺齊"]
+  venue: "碩士論文，2021 年 7 月"
+  year: 2021
+- id: thesis-2021-052
+  kind: thesis
+  degree: ms
+  title: "以 UWB 技術改善視覺里程計定位累積誤差"
+  authors: ["詹佳融"]
+  venue: "碩士論文，2021 年 7 月"
+  year: 2021
+- id: thesis-2020-053
+  kind: thesis
+  degree: phd
+  title: "用於語義分割和全身脊柱檢查的多任務深度神經網絡"
+  authors: ["Van Luan Tran"]
+  venue: "博士論文，2020 年 11 月"
+  year: 2020
+- id: thesis-2020-054
+  kind: thesis
+  degree: ms
+  title: "利用兩階段機器學習架構進行交通號誌偵測與辨識"
+  authors: ["邱映綺"]
+  venue: "碩士論文，2020 年 7 月"
+  year: 2020
+- id: thesis-2020-055
+  kind: thesis
+  degree: ms
+  title: "利用開放圖資與行車數據之訓練測試進行駕駛行爲分析"
+  authors: ["張濬識"]
+  venue: "碩士論文，2020 年 7 月"
+  year: 2020
+- id: thesis-2020-056
+  kind: thesis
+  degree: ms
+  title: "以燈號優先之兩階段網路架構進行交通燈偵測與辨識"
+  authors: ["林思妘"]
+  venue: "碩士論文，2020 年 7 月"
+  year: 2020
+- id: thesis-2020-057
+  kind: thesis
+  degree: ms
+  title: "駕駛疲勞及分心偵測技術開發及車載系統之實現"
+  authors: ["董秉庭"]
+  venue: "碩士論文，2020 年 7 月"
+  year: 2020
+- id: thesis-2020-058
+  kind: thesis
+  degree: ms
+  title: "基於深度神經網路之小型巴士乘客偵測及動作姿態辨識"
+  authors: ["高士峰"]
+  venue: "碩士論文，2020 年 7 月"
+  year: 2020
+- id: thesis-2020-059
+  kind: thesis
+  degree: ms
+  title: "基於圖資與群眾外包之交通號誌偵測與高精地圖更新"
+  authors: ["劉奕廷"]
+  venue: "碩士論文，2020 年 7 月"
+  year: 2020
+- id: thesis-2020-060
+  kind: thesis
+  degree: ms
+  title: "台灣車牌追蹤資料庫 2020 之製作與測試評估"
+  authors: ["吳信鋐"]
+  venue: "碩士論文，2020 年 1 月"
+  year: 2020
+- id: thesis-2019-061
+  kind: thesis
+  degree: ms
+  title: "結合光學變焦與立體視覺進行視差運算"
+  authors: ["卓柏揚"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2019-062
+  kind: thesis
+  degree: ms
+  title: "基於深度學習的視覺辨識輔助自駕車的前方碰撞警示系統"
+  authors: ["王淮慕"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2019-063
+  kind: thesis
+  degree: ms
+  title: "基於機器學習之語義分割及幾何建模配對進行物件姿態估測及夾取"
+  authors: ["孫國禎"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2019-064
+  kind: thesis
+  degree: ms
+  title: "基於騎乘環境及生理資訊之自動變速設計及智慧自行車研製"
+  authors: ["吳宗耀"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2019-065
+  kind: thesis
+  degree: ms
+  title: "利用少量資料進行特定魚類偵測之深度學習網路建置"
+  authors: ["曾世綸"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2019-066
+  kind: thesis
+  degree: ms
+  title: "基於兩階段網路架構之紅綠燈偵測及辨識系統開發"
+  authors: ["葉天文"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2019-067
+  kind: thesis
+  degree: ms
+  title: "運用深度學習技術進行空拍影像之車輛偵測及分類"
+  authors: ["李芝逸"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2019-068
+  kind: thesis
+  degree: ms
+  title: "利用多光譜影像及機器學習技術進行番茄數量及成熟度估測"
+  authors: ["陳怡姿"]
+  venue: "碩士論文，2019 年 7 月"
+  year: 2019
+- id: thesis-2018-069
+  kind: thesis
+  degree: ms
+  title: "基於多視角與 CAD 模型之物件姿態估測及隨機推疊物件抓取技術"
+  authors: ["陳昱凱"]
+  venue: "碩士論文，2018 年 2 月"
+  year: 2018
+- id: thesis-2018-070
+  kind: thesis
+  degree: ms
+  title: "視覺慣性測量：用以強化即時定位與地圖構建"
+  authors: ["劉哲安"]
+  venue: "碩士論文，2018 年 7 月"
+  year: 2018
+- id: thesis-2018-071
+  kind: thesis
+  degree: ms
+  title: "基於機器學習及追蹤法之前車碰撞偵測及其硬體實現"
+  authors: ["賴程威"]
+  venue: "碩士論文，2018 年 7 月"
+  year: 2018
+- id: thesis-2018-072
+  kind: thesis
+  degree: ms
+  title: "基於工業 4.0 架構之網宇實體系統預測性維護大數據平台開發"
+  authors: ["楊方寧"]
+  venue: "碩士論文，2018 年 7 月"
+  year: 2018
+- id: thesis-2018-073
+  kind: thesis
+  degree: ms
+  title: "基於快速探索隨機樹之自主移動機器人室內未知環境探索"
+  authors: ["吳承諺"]
+  venue: "碩士論文，2018 年 7 月"
+  year: 2018
+- id: thesis-2018-074
+  kind: thesis
+  degree: ms
+  title: "多機器人協同探索與未知環境之完整覆蓋系統開發"
+  authors: ["黃翊淳"]
+  venue: "碩士論文，2018 年 7 月"
+  year: 2018
+- id: thesis-2018-075
+  kind: thesis
+  degree: ms
+  title: "使用深度與影像的倒車障礙物警示系統"
+  authors: ["黃柏源"]
+  venue: "碩士論文，2018 年 7 月"
+  year: 2018
+- id: thesis-2018-076
+  kind: thesis
+  degree: ms
+  title: "使用 GPS 和視覺里程計融合進行室外移動機器人定位"
+  authors: ["蔡國勝"]
+  venue: "碩士論文，2018 年 7 月"
+  year: 2018
+- id: thesis-2017-077
+  kind: thesis
+  degree: ms
+  title: "利用路面辨識技術於路徑推薦系統之設計研究"
+  authors: ["戴俊旻"]
+  venue: "碩士論文，2017 年 2 月"
+  year: 2017
+- id: thesis-2017-078
+  kind: thesis
+  degree: ms
+  title: "基於 RGB-D 攝影機場景重建及定位之擴增實境系統"
+  authors: ["葉昀嘉"]
+  venue: "碩士論文，2017 年 7 月"
+  year: 2017
+- id: thesis-2017-079
+  kind: thesis
+  degree: ms
+  title: "利用 RGB-D 攝影機及離散邊緣點之視覺里程計"
+  authors: ["許志磊"]
+  venue: "碩士論文，2017 年 7 月"
+  year: 2017
+- id: thesis-2017-080
+  kind: thesis
+  degree: ms
+  title: "結合影像輪廓層次及深度學習之交通標誌辨識系統"
+  authors: ["黃書君"]
+  venue: "碩士論文，2017 年 7 月"
+  year: 2017
+- id: thesis-2017-081
+  kind: thesis
+  degree: ms
+  title: "基於光流及深度學習的超車偵測技術"
+  authors: ["吳律廷"]
+  venue: "碩士論文，2017 年 7 月"
+  year: 2017
+- id: thesis-2017-082
+  kind: thesis
+  degree: ms
+  title: "利用類神經模糊邏輯輔助卡爾曼濾波器之即時定位與地圖構建"
+  authors: ["Cong Hung Do"]
+  venue: "碩士論文，2017 年 7 月"
+  year: 2017
+- id: thesis-2016-083
+  kind: thesis
+  degree: ms
+  title: "混合區域性特徵及全域性驗證的三維辨識系統"
+  authors: ["鄭蓋聲"]
+  venue: "碩士論文，2016 年 7 月"
+  year: 2016
+- id: thesis-2016-084
+  kind: thesis
+  degree: ms
+  title: "基於轉動攝影系統之動態三維場景重建"
+  authors: ["鄒育淵"]
+  venue: "碩士論文，2016 年 7 月"
+  year: 2016
+- id: thesis-2016-085
+  kind: thesis
+  degree: ms
+  title: "車載攝影系統之交通標誌辨識技術開發"
+  authors: ["施建合"]
+  venue: "碩士論文，2016 年 7 月"
+  year: 2016
+- id: thesis-2016-086
+  kind: thesis
+  degree: ms
+  title: "應用於物件抓取之三維視覺檢測技術開發"
+  authors: ["梁世承"]
+  venue: "碩士論文，2016 年 7 月"
+  year: 2016
+- id: thesis-2015-087
+  kind: thesis
+  degree: ms
+  title: "基於像素空間與亮度值相關性之影像動態範圍擴增技術"
+  authors: ["劉亞帆"]
+  venue: "碩士論文，2015 年 7 月"
+  year: 2015
+- id: thesis-2015-088
+  kind: thesis
+  degree: ms
+  title: "基於標準模型與套合進行 C-arm 影像立體模型之三維重建"
+  authors: ["陳妍如"]
+  venue: "碩士論文，2015 年 7 月"
+  year: 2015
+- id: thesis-2015-089
+  kind: thesis
+  degree: ms
+  title: "結合動態車牌辨識之智慧路拱系統設計"
+  authors: ["何承祐"]
+  venue: "碩士論文，2015 年 7 月"
+  year: 2015
+- id: thesis-2015-090
+  kind: thesis
+  degree: ms
+  title: "利用改變焦距輔助立體影像匹配"
+  authors: ["陳昱廷"]
+  venue: "碩士論文，2015 年 7 月"
+  year: 2015
+- id: thesis-2015-091
+  kind: thesis
+  degree: ms
+  title: "基於光流法避障及路徑規劃之四旋翼自主導航研究"
+  authors: ["彭信忠"]
+  venue: "碩士論文，2015 年 7 月"
+  year: 2015
+- id: thesis-2015-092
+  kind: thesis
+  degree: ms
+  title: "結合街景影像比對與地理資訊之視覺導覽輔助技術"
+  authors: ["許智宏"]
+  venue: "碩士論文，2015 年 7 月"
+  year: 2015
+- id: thesis-2014-093
+  kind: thesis
+  degree: ms
+  title: "適用於高動態範圍影像之立體匹配技術"
+  authors: ["高崇傑"]
+  venue: "碩士論文，2014 年 7 月"
+  year: 2014
+- id: thesis-2014-094
+  kind: thesis
+  degree: ms
+  title: "利用場景辨識與拓樸地圖之車載導航輔助技術"
+  authors: ["姚家瑋"]
+  venue: "碩士論文，2014 年 7 月"
+  year: 2014
+- id: thesis-2014-095
+  kind: thesis
+  degree: ms
+  title: "基於遠近視角變換之影像擷取實現互動式物體尺寸與距離估測系統"
+  authors: ["廖裕銘"]
+  venue: "碩士論文，2014 年 7 月"
+  year: 2014
+- id: thesis-2013-096
+  kind: thesis
+  degree: ms
+  title: "利用單一相機視角平行且共平面轉動之多重基準線立體視覺技術"
+  authors: ["蔡君龍"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2013-097
+  kind: thesis
+  degree: ms
+  title: "利用標準模型之形變及實體輪廓套合進行物體三維模型之重建"
+  authors: ["蔣泳洋"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2013-098
+  kind: thesis
+  degree: ms
+  title: "藉由實景影像特徵與模擬環境資訊之比對建立移動平台之行走路徑"
+  authors: ["何建興"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2013-099
+  kind: thesis
+  degree: ms
+  title: "景深與光圈適應性之智慧型對焦"
+  authors: ["康圃銓"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2013-100
+  kind: thesis
+  degree: ms
+  title: "整合電腦視覺與電磁技術之手術器械三維定位及追蹤系統"
+  authors: ["楊世夆"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2013-101
+  kind: thesis
+  degree: ms
+  title: "以減低空間取樣之方式進行高動態範圍影像之合成"
+  authors: ["黃瑞雯"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2013-102
+  kind: thesis
+  degree: ms
+  title: "基於三維建模與多視角影像擷取之物體三維定位及追蹤技術"
+  authors: ["莊曜誠"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2013-103
+  kind: thesis
+  degree: ms
+  title: "運用於改善人類視覺色彩辨識力異常之影像調整與強化技術"
+  authors: ["陳立奇"]
+  venue: "碩士論文，2013 年 7 月"
+  year: 2013
+- id: thesis-2012-104
+  kind: thesis
+  degree: ms
+  title: "以影像失焦邊緣之模糊程度進行深度量測及影像品質評估"
+  authors: ["周昕翰"]
+  venue: "碩士論文，2012 年 7 月"
+  year: 2012
+- id: thesis-2012-105
+  kind: thesis
+  degree: ms
+  title: "基於非均值三維取樣表示法與點基礎渲染技術之自由視角"
+  authors: ["陳柏任"]
+  venue: "碩士論文，2012 年 7 月"
+  year: 2012
+- id: thesis-2012-106
+  kind: thesis
+  degree: ms
+  title: "基於全方位影像之場景變化偵測與拓墣地圖之建構"
+  authors: ["林昱享"]
+  venue: "碩士論文，2012 年 7 月"
+  year: 2012
+- id: thesis-2012-107
+  kind: thesis
+  degree: ms
+  title: "利用局部特徵群聚分析偵測影像之特定結構區域"
+  authors: ["許晉瑜"]
+  venue: "碩士論文，2012 年 7 月"
+  year: 2012
+- id: thesis-2011-108
+  kind: thesis
+  degree: ms
+  title: "字元辨識系統之演算法開發及嵌入式平台實現"
+  authors: ["黃南錡"]
+  venue: "碩士論文，2011 年 7 月"
+  year: 2011
+- id: thesis-2011-109
+  kind: thesis
+  degree: ms
+  title: "基於顯著主體偵測之影片高寬比調整系統"
+  authors: ["黃智勇"]
+  venue: "碩士論文，2011 年 7 月"
+  year: 2011
+- id: thesis-2011-110
+  kind: thesis
+  degree: ms
+  title: "基於多視角影像擷取之三維模型重建系統開發"
+  authors: ["李柏翰"]
+  venue: "碩士論文，2011 年 7 月"
+  year: 2011
+- id: thesis-2011-111
+  kind: thesis
+  degree: ms
+  title: "利用影像及深度資訊之移動平台自主定位技術"
+  authors: ["黃文采"]
+  venue: "碩士論文，2011 年 7 月"
+  year: 2011
+- id: thesis-2011-112
+  kind: thesis
+  degree: phd
+  title: "反射折射式攝影機於地方辨識和三維場景重建之研究"
+  authors: ["王民良"]
+  venue: "博士論文，2011 年 5 月"
+  year: 2011
+- id: thesis-2010-113
+  kind: thesis
+  degree: ms
+  title: "以非均勻三維取樣表示法之建構進行自由視角影像之合成"
+  authors: ["蕭郁樺"]
+  venue: "碩士論文，2010 年 7 月"
+  year: 2010
+- id: thesis-2010-114
+  kind: thesis
+  degree: ms
+  title: "基於影像灰階量化程度之階層式立體匹配演算法"
+  authors: ["林品芝"]
+  venue: "碩士論文，2010 年 7 月"
+  year: 2010
+- id: thesis-2010-115
+  kind: thesis
+  degree: ms
+  title: "移動機器人之自主導航及辨識系統之研究"
+  authors: ["鄒嘉恆"]
+  venue: "碩士論文，2010 年 7 月"
+  year: 2010
+- id: thesis-2010-116
+  kind: thesis
+  degree: ms
+  title: "基於三維模型之形變進行新視角影像之合成"
+  authors: ["賈孟軒"]
+  venue: "碩士論文，2010 年 7 月"
+  year: 2010
+- id: thesis-2010-117
+  kind: thesis
+  degree: ms
+  title: "利用移動相機所產生之立體視覺進行室內之三維模型重建"
+  authors: ["林正祐"]
+  venue: "碩士論文，2010 年 7 月"
+  year: 2010
+- id: thesis-2010-118
+  kind: thesis
+  degree: ms
+  title: "基於深度資訊及內容的影片大小調整系統"
+  authors: ["謝家豪"]
+  venue: "碩士論文，2010 年 7 月"
+  year: 2010
+- id: thesis-2009-119
+  kind: thesis
+  degree: ms
+  title: "基於單一攝影機之人體三維動作擷取及其於擴增實境之應用"
+  authors: ["陳鼎文"]
+  venue: "碩士論文，2009 年 7 月"
+  year: 2009
+- id: thesis-2009-120
+  kind: thesis
+  degree: ms
+  title: "以繪圖晶片加速方式進行多視角影像之前景擷取及三維重建"
+  authors: ["劉庭宏"]
+  venue: "碩士論文，2009 年 7 月"
+  year: 2009
+- id: thesis-2009-121
+  kind: thesis
+  degree: ms
+  title: "基於繪圖處理器之視覺系統開發及機器手臂姿態估測之應用"
+  authors: ["陳永維"]
+  venue: "碩士論文，2009 年 7 月"
+  year: 2009
+- id: thesis-2009-122
+  kind: thesis
+  degree: ms
+  title: "應用於公路之多前車偵測及追蹤系統"
+  authors: ["陳奎呈"]
+  venue: "碩士論文，2009 年 7 月"
+  year: 2009
+- id: thesis-2009-123
+  kind: thesis
+  degree: ms
+  title: "以模糊測距移除高動態範圍影像之鬼影"
+  authors: ["王鴻嘉"]
+  venue: "碩士論文，2009 年 7 月"
+  year: 2009
+- id: thesis-2008-124
+  kind: thesis
+  degree: ms
+  title: "基於文件影像紋理特徵進行碎紙重建"
+  authors: ["范姜文成"]
+  venue: "碩士論文，2008 年 7 月"
+  year: 2008
+- id: thesis-2008-125
+  kind: thesis
+  degree: ms
+  title: "立體顯影之高動態範圍影像合成"
+  authors: ["張維哲"]
+  venue: "碩士論文，2008 年 7 月"
+  year: 2008
+- id: thesis-2008-126
+  kind: thesis
+  degree: ms
+  title: "結合全景與 PTZ 攝影機之視覺監控系統"
+  authors: ["余孟勳"]
+  venue: "碩士論文，2008 年 7 月"
+  year: 2008
+- id: thesis-2008-127
+  kind: thesis
+  degree: ms
+  title: "結合視覺與紅外線感測之機器人自我定位及路徑規劃系統"
+  authors: ["高立煒"]
+  venue: "碩士論文，2008 年 7 月"
+  year: 2008
+- id: thesis-2007-128
+  kind: thesis
+  degree: ms
+  title: "基於實際相機模型之影像景深模擬"
+  authors: ["古凱達"]
+  venue: "碩士論文，2007 年 7 月"
+  year: 2007
+- id: thesis-2007-129
+  kind: thesis
+  degree: ms
+  title: "利用人臉及手勢辨識之人機介面"
+  authors: ["涂又仁"]
+  venue: "碩士論文，2007 年 7 月"
+  year: 2007
+- id: thesis-2007-130
+  kind: thesis
+  degree: ms
+  title: "以多視角剪影與立體視覺進行物體三維重建"
+  authors: ["吳景仁"]
+  venue: "碩士論文，2007 年 7 月"
+  year: 2007
+- id: thesis-2007-131
+  kind: thesis
+  degree: ms
+  title: "基於視覺之後接式物體動態三維重建方式"
+  authors: ["余秉修"]
+  venue: "碩士論文，2007 年 7 月"
+  year: 2007
+- id: thesis-2007-132
+  kind: thesis
+  degree: ms
+  title: "基於全方位視覺之機器人同步定位及建圖"
+  authors: ["鍾元基"]
+  venue: "碩士論文，2007 年 7 月"
+  year: 2007
+- id: thesis-2006-133
+  kind: thesis
+  degree: ms
+  title: "利用動態模糊影像進行物體速度及深度之測量"
+  authors: ["張嘉宏"]
+  venue: "碩士論文，2006 年 7 月"
+  year: 2006
+- id: thesis-2006-134
+  kind: thesis
+  degree: ms
+  title: "利用全方位攝影機進行移動物體座標定位"
+  authors: ["黃啓彰"]
+  venue: "碩士論文，2006 年 7 月"
+  year: 2006
+- id: thesis-2005-135
+  kind: thesis
+  degree: ms
+  title: "以視覺爲基礎之移動自主定位系統"
+  authors: ["林任宏"]
+  venue: "碩士論文，2005 年 7 月"
+  year: 2005
+- id: thesis-2005-136
+  kind: thesis
+  degree: ms
+  title: "利用即時影像擷取及註冊進行物體之三維重建"
+  authors: ["梁松峻"]
+  venue: "碩士論文，2005 年 7 月"
+  year: 2005
+- id: thesis-2005-137
+  kind: thesis
+  degree: ms
+  title: "利用動態影像進行物體追蹤與速度量測"
+  authors: ["蔡博文"]
+  venue: "碩士論文，2005 年 7 月"
+  year: 2005
+- id: thesis-2005-138
+  kind: thesis
+  degree: ms
+  title: "基於單眼視覺及水平測邊之三維重建系統"
+  authors: ["何泉億"]
+  venue: "碩士論文，2005 年 7 月"
+  year: 2005
+- id: thesis-2005-139
+  kind: thesis
+  degree: ms
+  title: "應用於巷道監控中移動物體辨識與追蹤系統之開發"
+  authors: ["魏壯宇"]
+  venue: "碩士論文，2005 年 7 月"
+  year: 2005
+- id: thesis-2005-140
+  kind: thesis
+  degree: ms
+  title: "以影像爲基礎之即時條碼掃描系統"
+  authors: ["林伯諭"]
+  venue: "碩士論文，2005 年 7 月"
+  year: 2005
+- id: thesis-2004-141
+  kind: thesis
+  degree: ms
+  title: "小型足球機器人之即時視覺系統"
+  authors: ["黃偉菘"]
+  venue: "碩士論文，2004 年 7 月"
+  year: 2004
+- id: thesis-2004-142
+  kind: thesis
+  degree: ms
+  title: "利用影像動態模糊進行車輛速度之偵測"
+  authors: ["李坤治"]
+  venue: "碩士論文，2004 年 7 月"
+  year: 2004
+- id: thesis-2004-143
+  kind: thesis
+  degree: ms
+  title: "由單張或多張爲校正影像進行建築物三維電腦模型重建"
+  authors: ["陳炫良"]
+  venue: "碩士論文，2004 年 7 月"
+  year: 2004
+- id: thesis-2004-144
+  kind: thesis
+  degree: ms
+  title: "動態車輛之車牌辨識系統"
+  authors: ["黃正龍"]
+  venue: "碩士論文，2004 年 7 月"
+  year: 2004
