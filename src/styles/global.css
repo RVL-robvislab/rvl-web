@@ -1,11 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Noto+Serif+TC:wght@500;600;700&display=swap");
 @import "./motion.css";
 
 /*
- * Plan B — showcase (planning/v0.1.1 §3.3), restyled after aris2027.org:
- * deep-navy hero and footer, white page with soft blue bands, blue gradient
- * calls to action, small uppercase eyebrows over section titles, and the three
- * research colours used everywhere a project or area appears.
+ * Plan B — showcase (planning/v0.1.1 §3.3), restyled after aris2027.org and
+ * then given a more academic finish: serif headings, square-ish corners
+ * (small radii, square portraits), flat buttons, thin rules, no hover lifts.
+ * Kept from before: the deep-navy hero and footer, the blue accent, soft blue
+ * bands, small uppercase eyebrows, and the research colours everywhere a
+ * project or area appears.
  */
 :root {
   --page: #fbfcff;
@@ -20,7 +22,7 @@
   --on-dark-muted: #a9b3c8;
   --blue: #3467f4;
   --blue-deep: #1f50d6;
-  --gradient: linear-gradient(135deg, #3467f4 0%, #7a9cf8 100%);
+  --gradient: linear-gradient(135deg, #3467f4 0%, #2a58dc 100%);
   --gradient-text: linear-gradient(90deg, #6f95ff 0%, #a98bff 100%);
   --violet: #7a4cff;
   --coral: #ff6a45;
@@ -30,10 +32,11 @@
   --max-width: 1240px;
   --header-height: 72px;
   --section-space: clamp(72px, 10vw, 128px);
-  --radius: 24px;
+  --radius: 6px;
+  --radius-sm: 3px;
   --shadow-soft: 0 10px 30px rgb(20 40 90 / 0.08);
   --font: "DM Sans", "Noto Sans TC", sans-serif;
-  --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+  --font-display: "Source Serif 4", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   color: var(--ink);
   background: var(--page);
   font-family: var(--font);
@@ -79,9 +82,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
@@ -156,40 +159,47 @@ video {
   white-space: nowrap;
 }
 
-/* Small uppercase label above a section title. */
+/* Small uppercase label above a section title, after a short rule. */
 .eyebrow {
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
   color: var(--blue-deep);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-/* Primary call to action: blue gradient pill with a soft glow. */
+.eyebrow::before {
+  width: 28px;
+  height: 2px;
+  flex: none;
+  background: currentcolor;
+  content: "";
+}
+
+/* Primary call to action: a flat blue button with square-ish corners. */
 .button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 28px;
-  border-radius: 999px;
-  background: var(--gradient);
-  box-shadow: 0 4px 16px rgb(52 103 244 / 0.3);
+  padding: 12px 24px;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--blue);
   color: #fff;
   font-weight: 700;
+  letter-spacing: 0.02em;
   transition:
-    transform var(--dur-snap) var(--ease-snap),
-    box-shadow var(--dur-snap) var(--ease-snap),
-    background var(--dur-snap) var(--ease-snap);
+    background var(--dur-snap) var(--ease-snap),
+    border-color var(--dur-snap) var(--ease-snap);
 }
 
 .button:hover {
-  box-shadow: 0 8px 24px rgb(52 103 244 / 0.4);
-  transform: translateY(-1px);
-}
-
-.button:active {
-  transform: scale(0.97);
+  border-color: var(--blue-deep);
+  background: var(--blue-deep);
 }
 
 .skip-link {
@@ -210,7 +220,6 @@ video {
 @media (max-width: 700px) {
   :root {
     --header-height: 64px;
-    --radius: 18px;
   }
 
   .container {

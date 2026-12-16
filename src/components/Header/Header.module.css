@@ -63,7 +63,7 @@
 .menuButton {
   display: none;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--ink);
   cursor: pointer;
