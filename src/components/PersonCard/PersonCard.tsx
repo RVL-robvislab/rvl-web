@@ -18,6 +18,21 @@ const Bubbles = lazy(() => import("../../easterEggs/Bubbles"));
 const ShellGame = lazy(() => import("../../easterEggs/ShellGame"));
 const Tetris = lazy(() => import("../../easterEggs/Tetris"));
 
+/*
+ * Inside a game, a long press on a touch screen fires `contextmenu` too (on
+ * Android): that is a held finger, not a request for the play menu, so only a
+ * mouse (or the keyboard's menu key) opens it there. The photo's own long press
+ * still opens it (see onPointerDown below).
+ */
+let lastPointer = "mouse";
+document.addEventListener(
+  "pointerdown",
+  (event) => {
+    lastPointer = event.pointerType;
+  },
+  true,
+);
+
 const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as const;
 
 /*
@@ -89,6 +104,9 @@ export default function PersonCard({
   const [tetrisLeaving, setTetrisLeaving] = useState(false);
   const speed = useSpinBounce(photo, toys.spin, toys.bounce);
   const closeMenu = useCallback(() => setMenu(null), []);
+  const gameMenu = (x: number, y: number) => {
+    if (lastPointer !== "touch") setMenu({ x, y });
+  };
   const endBilliards = useCallback(() => setLeaving(true), []);
   const billiardsGone = useCallback(() => {
     setLeaving(false);
@@ -270,7 +288,7 @@ export default function PersonCard({
           <Billiards
             leaving={leaving}
             onLeft={billiardsGone}
-            onMenu={(x, y) => setMenu({ x, y })}
+            onMenu={gameMenu}
             onExit={endBilliards}
           />
         )}
@@ -278,7 +296,7 @@ export default function PersonCard({
           <Bubbles
             leaving={bubblesLeaving}
             onLeft={bubblesGone}
-            onMenu={(x, y) => setMenu({ x, y })}
+            onMenu={gameMenu}
             onExit={endBubbles}
           />
         )}
@@ -287,7 +305,7 @@ export default function PersonCard({
             photo={asset(person.photo)}
             leaving={shellLeaving}
             onLeft={shellGone}
-            onMenu={(x, y) => setMenu({ x, y })}
+            onMenu={gameMenu}
             onExit={endShell}
           />
         )}
@@ -295,7 +313,7 @@ export default function PersonCard({
           <Tetris
             leaving={tetrisLeaving}
             onLeft={tetrisGone}
-            onMenu={(x, y) => setMenu({ x, y })}
+            onMenu={gameMenu}
             onExit={endTetris}
           />
         )}

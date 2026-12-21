@@ -76,6 +76,10 @@ const EASE_HOP = "cubic-bezier(0.2, 0.9, 0.3, 1)";
 /** How long a piece may rest on the stack before it locks, and how many moves reset that. */
 const LOCK_MS = 500;
 const LOCK_RESETS = 15;
+/** Held touch buttons: wait before repeating, then a move every so often. */
+const REPEAT_AFTER_MS = 170;
+const MOVE_REPEAT_MS = 50;
+const DROP_REPEAT_MS = 35;
 // I O T S Z J L
 const COLORS = [
   "#06b6d4",
@@ -587,26 +591,46 @@ export default function Tetris({
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // Touch buttons repeat while held (left, right, down).
-  const repeat = useRef(0);
-  const stopRepeat = () => window.clearTimeout(repeat.current);
-  useEffect(() => stopRepeat, []);
-  const press = (action: Parameters<typeof act>[0], repeats: boolean) => ({
-    onPointerDown: (event: React.PointerEvent) => {
+  // Touch buttons, the main controls on a phone. Held, ◀ ▶ ▼ repeat (after a
+  // short wait, like a game pad). Each finger repeats on its own, so holding ▶
+  // while tapping ⟳ keeps moving. The button keeps the finger even if it slides
+  // off, and a long press is never taken as a right-click.
+  const held = useRef(new Map<number, number>());
+  useEffect(() => {
+    const timers = held.current;
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+  const release = (event: React.PointerEvent<HTMLButtonElement>) => {
+    window.clearTimeout(held.current.get(event.pointerId));
+    held.current.delete(event.pointerId);
+    delete event.currentTarget.dataset.down;
+  };
+  const press = (action: Parameters<typeof act>[0], repeatMs?: number) => ({
+    onPointerDown: (event: React.PointerEvent<HTMLButtonElement>) => {
       event.preventDefault();
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.dataset.down = "";
       act(action);
-      if (!repeats) return;
+      if (repeatMs === undefined) return;
+      const { pointerId } = event;
       const again = (delay: number) => {
-        repeat.current = window.setTimeout(() => {
-          act(action);
-          again(60);
-        }, delay);
+        held.current.set(
+          pointerId,
+          window.setTimeout(() => {
+            act(action);
+            again(repeatMs);
+          }, delay),
+        );
       };
-      again(200);
+      again(REPEAT_AFTER_MS);
     },
-    onPointerUp: stopRepeat,
-    onPointerLeave: stopRepeat,
-    onPointerCancel: stopRepeat,
+    onPointerUp: release,
+    onPointerCancel: release,
+    onLostPointerCapture: release,
+    onContextMenu: (event: React.MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+    },
   });
 
   const quitHome = () => {
@@ -1004,45 +1028,47 @@ export default function Tetris({
                 <i />
               </span>
             ))}
-          <div className={styles.pad} aria-label={t("tetris.controls")}>
-            <button
-              type="button"
-              aria-label={t("tetris.hold")}
-              {...press("hold", false)}
-            >
-              ⇄
-            </button>
-            <button
-              type="button"
-              aria-label={t("tetris.left")}
-              {...press("left", true)}
-            >
-              ◀
-            </button>
-            <button type="button" aria-label={t("tetris.turn")} {...press("cw", false)}>
-              ⟳
-            </button>
-            <button
-              type="button"
-              aria-label={t("tetris.right")}
-              {...press("right", true)}
-            >
-              ▶
-            </button>
-            <button
-              type="button"
-              aria-label={t("tetris.down")}
-              {...press("down", true)}
-            >
-              ▼
-            </button>
-            <button
-              type="button"
-              aria-label={t("tetris.drop")}
-              {...press("drop", false)}
-            >
-              ⤓
-            </button>
+          <div className={styles.pad} role="group" aria-label={t("tetris.controls")}>
+            {/* Left thumb moves, right thumb turns, drops and holds. */}
+            <div className={styles.padSide}>
+              <button
+                type="button"
+                aria-label={t("tetris.left")}
+                {...press("left", MOVE_REPEAT_MS)}
+              >
+                ◀
+              </button>
+              <button
+                type="button"
+                aria-label={t("tetris.down")}
+                {...press("down", DROP_REPEAT_MS)}
+              >
+                ▼
+              </button>
+              <button
+                type="button"
+                aria-label={t("tetris.right")}
+                {...press("right", MOVE_REPEAT_MS)}
+              >
+                ▶
+              </button>
+            </div>
+            <div className={styles.padSide}>
+              <button type="button" aria-label={t("tetris.hold")} {...press("hold")}>
+                ⇄
+              </button>
+              <button type="button" aria-label={t("tetris.drop")} {...press("drop")}>
+                ⤓
+              </button>
+              <button
+                type="button"
+                className={styles.turn}
+                aria-label={t("tetris.turn")}
+                {...press("cw")}
+              >
+                ⟳
+              </button>
+            </div>
           </div>
         </div>
       )}
