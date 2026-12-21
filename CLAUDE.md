@@ -4,20 +4,21 @@ Guidance for Claude Code working in this repository.
 
 ## Project Overview
 
-RVL (Robot Vision Lab) lab website. The app is scaffolded and builds; the v0.1.1 redesign is settled — design B (showcase) won the internal vote (2026-11-10) and is merged into `dev`; A and C were discarded. Per the vote rules, B's design is final: only real content gets filled in, no further design changes. Plans live in `planning/` (gitignored, local only); `planning/v0.1.1/README.md` is the current source of truth for design decisions.
+RVL (Robot Vision Lab) lab website. The v0.1.1 redesign (design B, showcase) was merged and has since evolved through PRs on `main` (detail pages, professor page, publications/patents/theses, a rolling meeting schedule, a rounded visual style, seasonal decorations and easter-egg mini-games). `main` is the only long-lived branch: work happens on short-lived feature branches merged via PR. Plans live in `planning/` (gitignored, local only).
 
 ## Commands
 
 ```
 bun install
 bun run dev            # vite dev server
-bun run build          # prebuild runs lint:copy, lint:content, lint:motion, check:week; then tsc -b && vite build
+bun run build          # prebuild runs lint:copy, lint:content, lint:motion, check:week, check:board; then tsc -b && vite build
 bun run lint           # eslint
 bun run format         # prettier --write
 bun run lint:copy      # copy budget for content/*.yaml + locales
 bun run lint:content   # zod + cross-file validation of content/*.yaml
-bun run lint:motion    # no rAF loops, canvas, or infinite animations in src/
+bun run lint:motion    # no rAF loops, canvas, or infinite animations in src/ (src/easterEggs/ exempt)
 bun run check:week     # self-check for src/utils/week.ts date semantics
+bun run check:board    # self-check for the leaderboard Functions against an in-memory KV
 ```
 
 ## Tech Stack
@@ -30,7 +31,7 @@ Settled decisions — confirm with a human before deviating from any of these:
 - react-i18next for zh/en, copy in `src/i18n/locales/{zh,en}.json`
 - zod schemas in `src/content/schema.ts` validate `content/*.yaml` at build time
 - ESLint + Prettier
-- Cloudflare Pages (static output)
+- Cloudflare Pages (static output), plus Pages Functions in `functions/api/` for the easter-egg leaderboards (Workers KV; without the binding they return 503 and scores stay in the browser)
 
 ## Content Lives in `content/`, Not `src/`
 
@@ -45,7 +46,7 @@ Every list must render correctly with 0, 1, or many entries; optional fields tha
 - **Language routing (settled)**: explicit path prefix `/zh/...` and `/en/...`; the URL is the only source of the render language. `nav[].route` in yaml stays language-agnostic; `useLocalizedPath` adds the prefix. Switching language keeps path + hash.
 - **Bilingual fields** in `content/*.yaml` use a nested `{ zh: ..., en: ... }` shape.
 - **Navigation**: conventional top header and normal vertical scrolling. No page-order/swipe/overscroll navigation (removed in v0.1.1).
-- **Motion**: animations must be triggered by user action (navigation, hover, focus, expand). `lint:motion` enforces this; `prefers-reduced-motion` disables motion.
+- **Motion**: animations must be triggered by user action (navigation, hover, focus, expand). `lint:motion` enforces this; `prefers-reduced-motion` disables motion. `src/easterEggs/` is exempt: its games need frame loops but only start when a visitor opens them.
 - **Dates**: "this week" is computed only via `src/utils/week.ts` (Asia/Taipei, Monday-start, evaluated in the browser). Schedule `weekOf` must be a Monday.
 - **Styling**: each component/page pairs with a same-named `*.module.css`. Shared tokens (color, type scale, spacing, motion) live in `src/styles/`; reference them instead of hardcoding values.
 
