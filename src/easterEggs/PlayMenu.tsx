@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./PlayMenu.module.css";
 
-export type Toy = "spin" | "bounce" | "billiards" | "bubbles" | "shell";
+export type Toy = "spin" | "bounce" | "billiards" | "bubbles" | "shell" | "tetris";
 
 /*
  * The professor photo's right-click menu. Each toy toggles: picking one that is
@@ -65,6 +65,7 @@ export default function PlayMenu({
     { toy: "billiards", icon: "🎱" },
     { toy: "bubbles", icon: "🫧" },
     { toy: "shell", icon: "🥤" },
+    { toy: "tetris", icon: "🧱" },
   ];
 
   return createPortal(
@@ -106,6 +107,7 @@ export default function PlayMenu({
             {toy === "billiards" && <small>{t("play.billiardsHint")}</small>}
             {toy === "bubbles" && <small>{t("play.bubblesHint")}</small>}
             {toy === "shell" && <small>{t("play.shellHint")}</small>}
+            {toy === "tetris" && <small>{t("play.tetrisHint")}</small>}
           </span>
         </button>
       ))}

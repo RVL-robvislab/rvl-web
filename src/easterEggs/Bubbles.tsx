@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
 import { type Candidate, gatherCandidates } from "./candidates";
-import { type BubbleBoard, loadBubbleBoard, saveBubbleScore } from "./bubbleBoard";
+import { type BubbleBoard, loadBubbleBoard, saveBubbleScore } from "./scoreBoard";
 import { isAllowedName, rememberName, rememberedName } from "./leaderboard";
 import { useModalFocus } from "./useModalFocus";
 import styles from "./Bubbles.module.css";
@@ -23,7 +23,7 @@ import styles from "./Bubbles.module.css";
  * misses a new row comes down from the top. Every eighth bubble is the
  * professor — a bomb that blows away everything within two rings of where it
  * lands. Clear the board to win; let the bubbles reach the line at the bottom
- * and the game is over. Scores go on their own leaderboard (./bubbleBoard.ts).
+ * and the game is over. Scores go on their own leaderboard (./scoreBoard.ts).
  */
 
 const COLS = 8;

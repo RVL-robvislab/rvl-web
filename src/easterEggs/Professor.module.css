@@ -1,0 +1,659 @@
+/*
+ * The professor: his face on a bold stick figure, drawn in units of one cell
+ * (--u). Facing right by default; --dir: -1 mirrors the body (not the face).
+ * Every line is a rounded bar pivoting at its top joint (shoulder, hip) with
+ * its lower half (forearm, shin) pivoting at the elbow or knee. Each moving
+ * part animates its own transform property (translate / rotate / scale), so
+ * moods layer without overriding each other.
+ */
+
+/* Moves sideways; its child moves up and down. Both clip to the well. */
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.lift {
+  position: absolute;
+  inset: 0;
+}
+
+.figure {
+  /* Line weight and colour; the far arm and leg are dimmer, for depth. */
+  --w: max(3px, calc(var(--u) * 0.16));
+  --ink: #f4f6fb;
+  --ink-far: #9fabc8;
+  /* Joints, measured from the top of the figure. */
+  --neck: calc(var(--u) * 0.98);
+  --shoulder: calc(var(--u) * 1.08);
+  --hip: calc(var(--u) * 1.46);
+  --upper-arm: calc(var(--u) * 0.27);
+  --forearm: calc(var(--u) * 0.25);
+  --thigh: calc(var(--u) * 0.32);
+  --shin: calc(var(--u) * 0.32);
+
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--u) * -0.2);
+  width: calc(var(--u) * 1.4);
+  height: calc(var(--u) * 2.1);
+  transform-origin: 50% 100%;
+}
+
+.figure[data-paused],
+.figure[data-paused] * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- parts ---------- */
+
+.shadow {
+  position: absolute;
+  bottom: calc(var(--u) * -0.05);
+  left: 50%;
+  width: calc(var(--u) * 0.8);
+  height: calc(var(--u) * 0.14);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), transparent);
+  translate: -50% 0;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  scale: var(--dir) 1;
+}
+
+/* Neck to hip. */
+.spine {
+  position: absolute;
+  top: calc(var(--neck) - var(--w) / 2);
+  left: 50%;
+  width: var(--w);
+  height: calc(var(--hip) - var(--neck) + var(--w));
+  border-radius: var(--w);
+  margin-left: calc(var(--w) / -2);
+  background: var(--ink);
+  box-shadow: 0 0 calc(var(--u) * 0.06) rgb(0 0 0 / 0.35);
+  transform-origin: 50% 100%;
+}
+
+/* Upper arm or thigh: a bar hanging from its joint. */
+.limb,
+.lower {
+  position: absolute;
+  width: var(--w);
+  border-radius: var(--w);
+  background: var(--ink);
+  transform-origin: 50% calc(var(--w) / 2);
+}
+
+.limb {
+  left: 50%;
+  margin-left: calc(var(--w) / -2);
+  box-shadow: 0 0 calc(var(--u) * 0.06) rgb(0 0 0 / 0.35);
+}
+
+/* Forearm or shin: hangs from the bottom end of its upper half. */
+.lower {
+  top: calc(100% - var(--w));
+  left: 0;
+}
+
+.far,
+.far .lower {
+  background: var(--ink-far);
+}
+
+.arm {
+  top: calc(var(--shoulder) - var(--w) / 2);
+  height: calc(var(--upper-arm) + var(--w));
+}
+
+.arm .lower {
+  height: calc(var(--forearm) + var(--w));
+}
+
+.leg {
+  top: calc(var(--hip) - var(--w) / 2);
+  height: calc(var(--thigh) + var(--w));
+}
+
+.leg .lower {
+  height: calc(var(--shin) + var(--w));
+}
+
+/* Standing pose: feet a little apart, elbows soft. */
+.leg.near {
+  rotate: -8deg;
+}
+
+.leg.far {
+  rotate: 8deg;
+}
+
+.arm.near {
+  rotate: -10deg;
+}
+
+.arm.far {
+  rotate: 12deg;
+}
+
+.arm .lower {
+  rotate: -14deg;
+}
+
+/* His face, cut from the photo: an oval, no frame. The crop is set for the
+   photo's framing (face a little above centre). */
+.head {
+  position: absolute;
+  top: calc(var(--neck) - var(--u) * 0.96);
+  left: 50%;
+  width: calc(var(--u) * 0.88);
+  height: calc(var(--u) * 1.02);
+  border-radius: 50%;
+  margin-left: calc(var(--u) * -0.44);
+  background-position: 52% 22%;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: drop-shadow(0 calc(var(--u) * 0.05) calc(var(--u) * 0.06) rgb(0 0 0 / 0.45));
+  transform-origin: 50% 95%;
+}
+
+/* A drop of sweat by his temple: shows when he is worried. */
+.sweat {
+  position: absolute;
+  top: calc(var(--u) * 0.3);
+  left: calc(50% + var(--u) * 0.36);
+  width: calc(var(--u) * 0.2);
+  height: calc(var(--u) * 0.2);
+  border-radius: 0 50% 50%;
+  background: linear-gradient(135deg, #e6f6ff, #7cc8f2);
+  box-shadow: 0 0 0 max(1px, calc(var(--u) * 0.03)) rgb(30 80 120 / 0.35);
+  opacity: 0;
+  rotate: 45deg;
+}
+
+/* Stars circling his head (an ellipse: a circle seen from the side). */
+.stars {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--u) * -0.62);
+  left: 50%;
+  width: calc(var(--u) * 1.3);
+  height: calc(var(--u) * 1.3);
+  margin-left: calc(var(--u) * -0.65);
+  opacity: 0;
+  scale: 1 0.35;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+}
+
+.orbit span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--u) * 0.26);
+  height: calc(var(--u) * 0.26);
+  margin: calc(var(--u) * -0.13);
+  background: #ffd34d;
+  clip-path: polygon(
+    50% 0,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+
+.orbit span:nth-child(1) {
+  transform: rotate(0deg) translateX(calc(var(--u) * 0.6)) scale(1, 2.6);
+}
+
+.orbit span:nth-child(2) {
+  transform: rotate(120deg) translateX(calc(var(--u) * 0.6)) scale(1, 2.6);
+}
+
+.orbit span:nth-child(3) {
+  transform: rotate(240deg) translateX(calc(var(--u) * 0.6)) scale(1, 2.6);
+}
+
+/* ---------- idle: breathing, looking around ---------- */
+
+.figure[data-mood="idle"] .spine {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.figure[data-mood="idle"] .head {
+  animation: look 4.8s ease-in-out infinite;
+}
+
+.figure[data-mood="idle"] .arm.near {
+  animation: sway 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    scale: 1 1.06;
+  }
+}
+
+@keyframes look {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  30% {
+    rotate: -8deg;
+  }
+
+  45%,
+  60% {
+    rotate: 7deg;
+  }
+}
+
+@keyframes sway {
+  50% {
+    rotate: -18deg;
+  }
+}
+
+/* ---------- walk / worry / panic: the walk cycle at three speeds ---------- */
+
+.figure[data-mood="walk"],
+.figure[data-mood="worry"],
+.figure[data-mood="panic"] {
+  --swing: 28deg;
+  --cycle: calc(var(--stride) * 2);
+
+  /* One bob per footfall: two per cycle. */
+  animation: bob var(--stride) ease-in-out infinite;
+}
+
+.figure[data-mood="worry"] {
+  --swing: 34deg;
+}
+
+.figure[data-mood="panic"] {
+  --swing: 42deg;
+}
+
+/* Thighs swing; knees bend as each leg comes forward. */
+.figure[data-mood="walk"] .leg,
+.figure[data-mood="worry"] .leg,
+.figure[data-mood="panic"] .leg {
+  animation: stride var(--cycle) linear infinite;
+}
+
+.figure[data-mood="walk"] .leg .lower,
+.figure[data-mood="worry"] .leg .lower,
+.figure[data-mood="panic"] .leg .lower {
+  animation: knee var(--cycle) linear infinite;
+}
+
+.figure[data-mood="walk"] .leg.near,
+.figure[data-mood="worry"] .leg.near,
+.figure[data-mood="panic"] .leg.near,
+.figure[data-mood="walk"] .leg.near .lower,
+.figure[data-mood="worry"] .leg.near .lower,
+.figure[data-mood="panic"] .leg.near .lower {
+  animation-delay: calc(var(--cycle) / -2);
+}
+
+/* Arms swing against the legs, elbows bent. */
+.figure[data-mood="walk"] .arm,
+.figure[data-mood="worry"] .arm {
+  animation: stride var(--cycle) linear infinite reverse;
+}
+
+.figure[data-mood="walk"] .arm.near,
+.figure[data-mood="worry"] .arm.near {
+  animation-delay: calc(var(--cycle) / -2);
+}
+
+.figure[data-mood="walk"] .arm .lower,
+.figure[data-mood="worry"] .arm .lower {
+  rotate: -40deg;
+}
+
+.figure[data-mood="walk"] .head {
+  rotate: calc(var(--dir) * 4deg);
+}
+
+@keyframes stride {
+  0%,
+  100% {
+    rotate: calc(var(--swing) * -1);
+  }
+
+  50% {
+    rotate: var(--swing);
+  }
+}
+
+/* The knee, in step with `stride`: straight while the foot is planted and
+   pushing back, bent as the leg swings forward again. */
+@keyframes knee {
+  0%,
+  100% {
+    rotate: 2deg;
+  }
+
+  40% {
+    rotate: 8deg;
+  }
+
+  65% {
+    rotate: 60deg;
+  }
+
+  88% {
+    rotate: 18deg;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 calc(var(--u) * -0.08);
+  }
+}
+
+/* Worry: hurrying, eyes on the piece above, a bead of sweat. */
+.figure[data-mood="worry"] .head {
+  rotate: calc(var(--dir) * -10deg);
+  translate: 0 calc(var(--u) * -0.04);
+}
+
+.figure[data-mood="worry"] .sweat {
+  opacity: 1;
+}
+
+/* Panic: leaning into the run, both arms up and flailing, sweat flying. */
+.figure[data-mood="panic"] .body {
+  rotate: calc(var(--dir) * 12deg);
+}
+
+.figure[data-mood="panic"] .arm {
+  animation: flail calc(var(--cycle) / 1.5) ease-in-out infinite alternate;
+}
+
+.figure[data-mood="panic"] .arm.near {
+  animation-delay: calc(var(--cycle) / -3);
+}
+
+.figure[data-mood="panic"] .arm .lower {
+  animation: wave calc(var(--cycle) / 3) ease-in-out infinite alternate;
+}
+
+.figure[data-mood="panic"] .head {
+  animation: shake 0.14s linear infinite alternate;
+}
+
+.figure[data-mood="panic"] .sweat {
+  animation: drip 0.45s ease-in infinite;
+}
+
+@keyframes flail {
+  from {
+    rotate: 145deg;
+  }
+
+  to {
+    rotate: 205deg;
+  }
+}
+
+@keyframes wave {
+  from {
+    rotate: -35deg;
+  }
+
+  to {
+    rotate: 35deg;
+  }
+}
+
+@keyframes shake {
+  from {
+    rotate: -8deg;
+  }
+
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes drip {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  to {
+    opacity: 0;
+    translate: calc(var(--dir) * var(--u) * -0.3) calc(var(--u) * 0.5);
+  }
+}
+
+/* ---------- climb: facing the wall, hand over hand, feet scrabbling ---------- */
+
+.figure[data-mood="climb"] .body,
+.figure[data-mood="climb"] .head {
+  translate: calc(var(--dir) * var(--u) * 0.16) 0;
+}
+
+.figure[data-mood="climb"] .body {
+  rotate: calc(var(--dir) * -8deg);
+}
+
+/* Arms reach up and forward, onto the wall, one then the other. */
+.figure[data-mood="climb"] .arm {
+  animation: reach calc(var(--stride) * 2) ease-in-out infinite;
+}
+
+.figure[data-mood="climb"] .arm.far {
+  animation-delay: calc(var(--stride) * -1);
+}
+
+.figure[data-mood="climb"] .arm .lower {
+  rotate: 25deg;
+}
+
+/* Knees come up against the wall, alternately. */
+.figure[data-mood="climb"] .leg {
+  animation: scrabble calc(var(--stride) * 2) ease-in-out infinite;
+}
+
+.figure[data-mood="climb"] .leg .lower {
+  animation: scrabble-knee calc(var(--stride) * 2) ease-in-out infinite;
+}
+
+.figure[data-mood="climb"] .leg.far,
+.figure[data-mood="climb"] .leg.far .lower {
+  animation-delay: calc(var(--stride) * -1);
+}
+
+.figure[data-mood="climb"] .head {
+  rotate: calc(var(--dir) * -12deg);
+}
+
+@keyframes reach {
+  0%,
+  100% {
+    rotate: -165deg;
+  }
+
+  50% {
+    rotate: -115deg;
+  }
+}
+
+@keyframes scrabble {
+  0%,
+  100% {
+    rotate: -60deg;
+  }
+
+  50% {
+    rotate: -10deg;
+  }
+}
+
+@keyframes scrabble-knee {
+  0%,
+  100% {
+    rotate: 85deg;
+  }
+
+  50% {
+    rotate: 25deg;
+  }
+}
+
+/* ---------- fall / land ---------- */
+
+.figure[data-mood="fall"] {
+  scale: 0.94 1.08;
+}
+
+.figure[data-mood="fall"] .arm.near {
+  animation: flail 0.16s ease-in-out infinite alternate;
+}
+
+.figure[data-mood="fall"] .arm.far {
+  animation: flail 0.16s ease-in-out infinite alternate-reverse;
+}
+
+.figure[data-mood="fall"] .leg.near {
+  rotate: -45deg;
+}
+
+.figure[data-mood="fall"] .leg.far {
+  rotate: 20deg;
+}
+
+.figure[data-mood="fall"] .leg .lower {
+  rotate: 70deg;
+}
+
+.figure[data-mood="fall"] .head {
+  rotate: calc(var(--dir) * -6deg);
+}
+
+.figure[data-mood="land"] {
+  animation: land 0.24s ease-out;
+}
+
+.figure[data-mood="land"] .leg .lower {
+  rotate: 35deg;
+}
+
+.figure[data-mood="land"] .leg.near {
+  rotate: -30deg;
+}
+
+@keyframes land {
+  0% {
+    scale: 1.3 0.7;
+  }
+
+  55% {
+    scale: 0.92 1.08;
+  }
+
+  100% {
+    scale: 1 1;
+  }
+}
+
+/* ---------- squash: flattened, limbs splayed ---------- */
+
+.figure[data-mood="squash"] {
+  animation: squash 0.12s ease-out forwards;
+}
+
+.figure[data-mood="squash"] .arm.near {
+  rotate: -95deg;
+}
+
+.figure[data-mood="squash"] .arm.far {
+  rotate: 95deg;
+}
+
+.figure[data-mood="squash"] .leg.near {
+  rotate: -70deg;
+}
+
+.figure[data-mood="squash"] .leg.far {
+  rotate: 70deg;
+}
+
+.figure[data-mood="squash"] .lower {
+  rotate: 0deg;
+}
+
+@keyframes squash {
+  from {
+    scale: 1.2 0.8;
+  }
+
+  to {
+    scale: 1.6 0.22;
+  }
+}
+
+/* ---------- dizzy: back in the well, seeing stars ---------- */
+
+.figure[data-mood="dizzy"] {
+  animation: wobble 0.5s ease-in-out infinite alternate;
+}
+
+.figure[data-mood="dizzy"] .stars {
+  opacity: 1;
+}
+
+.figure[data-mood="dizzy"] .orbit {
+  animation: orbit 0.8s linear infinite;
+}
+
+.figure[data-mood="dizzy"] .head {
+  animation: look 1s ease-in-out infinite;
+}
+
+.figure[data-mood="dizzy"] .arm .lower {
+  rotate: 25deg;
+}
+
+@keyframes wobble {
+  from {
+    rotate: -7deg;
+  }
+
+  to {
+    rotate: 7deg;
+  }
+}
+
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}

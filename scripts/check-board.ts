@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import type { KV } from "../functions/_shared/board";
 import * as billiards from "../functions/api/leaderboard";
 import * as bubbles from "../functions/api/bubbles";
+import * as tetris from "../functions/api/tetris";
 
 class MemoryKV implements KV {
   data = new Map<string, { value: string; metadata?: unknown }>();
@@ -270,6 +271,24 @@ const read = async (response: Response) => ({
       })
     ).status,
     503,
+  );
+}
+
+// Tetris: ranked by score, and refuses impossible scores or line counts.
+{
+  const kv = new MemoryKV();
+  const env = { LEADERBOARD: kv };
+  const send = (body: unknown) =>
+    tetris.onRequestPost({ request: post("/api/tetris", body), env });
+  assert.equal((await send({ name: "Low", score: 100, lines: 1 })).status, 200);
+  assert.equal((await send({ name: "High", score: 2400, lines: 12 })).status, 200);
+  assert.equal((await send({ name: "A", score: 101, lines: 1 })).status, 400);
+  assert.equal((await send({ name: "A", score: 100, lines: -1 })).status, 400);
+  assert.equal((await send({ name: "A", score: 100 })).status, 400, "no lines");
+  const board = await read(await tetris.onRequestGet({ env }));
+  assert.deepEqual(
+    board.body.entries.map((entry: { name: string }) => entry.name),
+    ["High", "Low"],
   );
 }
 
