@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
+import { useModalFocus } from "./useModalFocus";
 import styles from "./ShellGame.module.css";
 
 /*
@@ -70,6 +71,8 @@ export default function ShellGame({
   const [picked, setPicked] = useState<number | null>(null);
   const [newRecord, setNewRecord] = useState(false);
   const cups = useRef<(HTMLDivElement | null)[]>([]);
+  const dialog = useRef<HTMLDivElement>(null);
+  useModalFocus(dialog);
   const run = useRef(0);
   const [width, setWidth] = useState(() => Math.min(720, window.innerWidth - 32));
 
@@ -222,6 +225,7 @@ export default function ShellGame({
 
   return createPortal(
     <div
+      ref={dialog}
       className={`${styles.overlay} ${phase === "leave" ? styles.fading : ""}`}
       role="dialog"
       aria-modal="true"

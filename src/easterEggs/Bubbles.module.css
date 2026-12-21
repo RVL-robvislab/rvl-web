@@ -98,6 +98,17 @@
   font-weight: 600;
 }
 
+.nameField input[aria-invalid="true"] {
+  border-color: #ff8a8a;
+}
+
+/* Shown under the name while it has characters the shared board refuses. */
+.nameRule {
+  margin: -6px 0 12px;
+  color: #ffb4b4;
+  font-size: 0.78rem;
+}
+
 .nameField input:focus {
   border-color: #ffd34d;
   outline: none;
@@ -244,6 +255,7 @@
   .pickBody .roster,
   .pickBody .ranking {
     max-height: none;
+    min-height: auto;
     overflow: visible;
   }
 }
@@ -315,6 +327,8 @@
 /* ---------- playing ---------- */
 
 .machine {
+  /* Wide enough for the top bar even when a short screen shrinks the field. */
+  min-width: min(360px, calc(100vw - 24px));
   overflow: hidden;
   border-radius: 20px;
   background: #0b1a3e;
@@ -376,6 +390,7 @@
 
 .field {
   position: relative;
+  margin-inline: auto;
   overflow: hidden;
   background:
     radial-gradient(80% 60% at 50% 0%, rgb(52 103 244 / 0.25), transparent 70%), #0e2150;
@@ -565,7 +580,7 @@
   font-weight: 700;
 }
 
-@media (width <= 480px) {
+@media (width <= 480px), (height <= 480px) {
   .top .heading {
     display: none;
   }

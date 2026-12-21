@@ -15,11 +15,13 @@ import SantaHat from "./SantaHat";
 import { isChristmasSeason } from "./season";
 import {
   type Board,
+  isAllowedName,
   loadBoard,
   rememberName,
   rememberedName,
   saveScore,
 } from "./leaderboard";
+import { useModalFocus } from "./useModalFocus";
 import styles from "./Billiards.module.css";
 
 /*
@@ -230,6 +232,8 @@ export default function Billiards({
 }) {
   const { t } = useTranslation();
   const table = useRef<Table>(makeTable());
+  const dialog = useRef<HTMLDivElement>(null);
+  useModalFocus(dialog);
   const balls = useRef<Ball[]>([]);
   const nodes = useRef(new Map<string, HTMLDivElement>());
   const [list, setList] = useState<Ball[]>([]);
@@ -655,6 +659,7 @@ export default function Billiards({
 
   return createPortal(
     <div
+      ref={dialog}
       className={`${styles.table} ${phase === "leave" ? styles.fading : ""}`}
       role="dialog"
       aria-modal="true"
@@ -773,8 +778,15 @@ export default function Billiards({
               autoComplete="nickname"
               onChange={(event) => setPlayer(event.target.value)}
               onKeyDown={(event) => event.stopPropagation()}
+              aria-invalid={!isAllowedName(player)}
+              aria-describedby={isAllowedName(player) ? undefined : "rvl-name-rule"}
             />
           </label>
+          {!isAllowedName(player) && (
+            <p id="rvl-name-rule" className={styles.nameRule} role="status">
+              {t("play.nameRule")}
+            </p>
+          )}
           <div
             className={styles.games}
             role="radiogroup"

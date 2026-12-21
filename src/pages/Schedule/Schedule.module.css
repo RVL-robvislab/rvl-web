@@ -134,6 +134,12 @@
   background: transparent;
 }
 
+/* Cancelled this week: keep the navy card, so the light text stays readable. */
+.current.off {
+  border-color: rgb(255 255 255 / 0.35);
+  background: var(--navy);
+}
+
 .cancelled {
   align-self: center;
   color: var(--muted);

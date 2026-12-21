@@ -3,7 +3,7 @@ import { Navigate, Outlet, useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { isContentRoute } from "../routes";
 import NotFound from "../pages/NotFound/NotFound";
-import { getPreferredLanguage } from "./language";
+import { getPreferredLanguage, rememberLanguage } from "./language";
 
 export function LanguageRedirect() {
   const location = useLocation();
@@ -41,7 +41,7 @@ export default function LanguageRoute() {
       if (!cancelled) setActiveLanguage(language);
     });
     document.documentElement.lang = language === "zh" ? "zh-Hant" : "en";
-    window.localStorage.setItem("rvl-language", language);
+    rememberLanguage(language);
 
     const languageFreePath = location.pathname.replace(/^\/(?:zh|en)/, "") || "/";
     for (const alternateLanguage of ["zh", "en"] as const) {

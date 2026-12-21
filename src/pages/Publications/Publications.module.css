@@ -212,4 +212,23 @@
   .year h2 {
     position: static;
   }
+
+  /* 400+ entries: tighter cards so the list isn't endless on a phone. */
+  .list {
+    gap: 10px;
+  }
+
+  .paper {
+    padding: 16px 18px;
+  }
+
+  .paper h3 {
+    margin-top: 8px;
+    font-size: 1.05rem;
+  }
+
+  .authors,
+  .venue {
+    font-size: 0.85rem;
+  }
 }

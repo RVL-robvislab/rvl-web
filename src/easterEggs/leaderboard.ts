@@ -87,6 +87,14 @@ export async function saveScore(score: Omit<Entry, "at">): Promise<Board> {
   return shared ?? { ...local, shared: false };
 }
 
+/**
+ * The characters the shared boards accept (same rule as functions/_shared/board.ts):
+ * letters in any script, digits, spaces, "-" and "_".
+ */
+export function isAllowedName(name: string) {
+  return /^[\p{L}\p{M}\p{N} _-]*$/u.test(name.normalize("NFKC"));
+}
+
 export function rememberedName() {
   try {
     return localStorage.getItem(NAME_KEY) ?? "";
