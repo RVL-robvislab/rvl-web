@@ -1,0 +1,335 @@
+/* Full-screen dim backdrop; the game sits in the middle. */
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(4 16 42 / 0.86);
+  color: var(--on-dark);
+  font-family: var(--font);
+  user-select: none;
+  animation: fade-in 0.3s ease both;
+}
+
+.fading {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.panel {
+  overflow: hidden;
+  width: min(760px, calc(100vw - 24px));
+  border-radius: 22px;
+  background: #0b1a3e;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+}
+
+.top {
+  display: flex;
+  height: 60px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.heading {
+  overflow: hidden;
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.stat span {
+  color: var(--on-dark-muted);
+}
+
+.stat strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.quit {
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.quit:hover {
+  border-color: #ef4444;
+  background: rgb(239 68 68 / 0.18);
+}
+
+.close {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+/* The 3D view: drawn small, scaled up with crisp pixels. */
+.view {
+  position: relative;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 320 / 180;
+  background: #04102a;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  padding: 16px;
+  background: rgb(4 16 42 / 0.72);
+  text-align: center;
+}
+
+.cover p {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Turn hint: the view's left and right halves, each with its arrow and key. */
+.keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(360px, 80vw);
+}
+
+.keys span {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.keys span + span {
+  border-left: 2px dashed rgb(255 255 255 / 0.25);
+}
+
+.keys b {
+  color: #46d282;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.keys kbd {
+  min-width: 40px;
+  padding: 4px 10px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.over {
+  color: #f87171;
+  font-size: 1.15rem;
+}
+
+.won {
+  color: #4ade80;
+  font-size: 1.15rem;
+}
+
+.record {
+  color: #ffd34d;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.actions button {
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actions .start {
+  padding: 10px 26px;
+  border: 0;
+  background: var(--gradient);
+  color: #fff;
+}
+
+/* Turn buttons: big targets for thumbs, also usable by keyboard. */
+.pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 14px 16px;
+}
+
+.pad button {
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.pad button:not(:disabled):active {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.pad button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (width <= 480px) {
+  .heading {
+    display: none;
+  }
+
+  .quit {
+    margin-left: auto;
+  }
+
+  .keys b {
+    font-size: 2rem;
+  }
+}
+
+/* The professor's comeback on a catch: pops in over the view, then fades. */
+.quip {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgb(4 16 42 / 0.85);
+  box-shadow: 0 0 0 2px #ffd86b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  pointer-events: none;
+  text-align: center;
+  transform: translateX(-50%);
+  animation: quip 2.6s ease both;
+}
+
+@keyframes quip {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+
+  8%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.said {
+  color: #ffd86b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quip {
+    animation: none;
+  }
+}
+
+/* The effect in play: its emoji and a bar running down with the steps left. */
+.effect {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  width: 120px;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 10px 8px;
+  border-radius: 12px;
+  background: rgb(4 16 42 / 0.8);
+  font-size: 1.1rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.effect i {
+  position: absolute;
+  bottom: 3px;
+  left: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* Each effect tints the view, so it is felt even without looking at the badge. */
+.coffee {
+  filter: saturate(1.5) contrast(1.1);
+}
+
+.nap {
+  filter: brightness(0.7) saturate(0.5);
+}
+
+.bug {
+  filter: hue-rotate(150deg) saturate(1.4);
+}
