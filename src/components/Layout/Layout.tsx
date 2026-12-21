@@ -1,8 +1,11 @@
-import { useLayoutEffect } from "react";
-import ChristmasWelcome from "../../easterEggs/ChristmasWelcome";
+import { lazy, Suspense, useLayoutEffect } from "react";
+import { isChristmasSeason } from "../../easterEggs/season";
 import { Outlet, useLocation } from "react-router-dom";
 import Footer from "../Footer/Footer";
 import Header from "../Header/Header";
+
+// Only fetched in December, so the rest of the year skips it entirely.
+const ChristmasWelcome = lazy(() => import("../../easterEggs/ChristmasWelcome"));
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
@@ -22,7 +25,11 @@ export default function Layout() {
       </main>
       <Footer />
       {/* December only, for the first ten seconds after the site opens. */}
-      <ChristmasWelcome />
+      {isChristmasSeason() && (
+        <Suspense fallback={null}>
+          <ChristmasWelcome />
+        </Suspense>
+      )}
     </>
   );
 }

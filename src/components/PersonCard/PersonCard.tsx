@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { Person } from "../../content/schema";
 import { useLanguage } from "../../i18n/useLanguage";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { asset } from "../../utils/asset";
-import Billiards from "../../easterEggs/Billiards";
-import Bubbles from "../../easterEggs/Bubbles";
-import ShellGame from "../../easterEggs/ShellGame";
 import SantaHat from "../../easterEggs/SantaHat";
 import { isChristmasSeason } from "../../easterEggs/season";
 import PlayMenu, { type Toy } from "../../easterEggs/PlayMenu";
 import { useSpinBounce } from "../../easterEggs/useSpinBounce";
 import PhotoViewer from "../PhotoViewer/PhotoViewer";
 import styles from "./PersonCard.module.css";
+
+// The games are only opened from the photo's right-click menu: load them then.
+const Billiards = lazy(() => import("../../easterEggs/Billiards"));
+const Bubbles = lazy(() => import("../../easterEggs/Bubbles"));
+const ShellGame = lazy(() => import("../../easterEggs/ShellGame"));
 
 const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as const;
 
@@ -210,31 +212,33 @@ export default function PersonCard({
           onClose={closeMenu}
         />
       )}
-      {toys.billiards && (
-        <Billiards
-          leaving={leaving}
-          onLeft={billiardsGone}
-          onMenu={(x, y) => setMenu({ x, y })}
-          onExit={endBilliards}
-        />
-      )}
-      {toys.bubbles && (
-        <Bubbles
-          leaving={bubblesLeaving}
-          onLeft={bubblesGone}
-          onMenu={(x, y) => setMenu({ x, y })}
-          onExit={endBubbles}
-        />
-      )}
-      {toys.shell && person.photo && (
-        <ShellGame
-          photo={asset(person.photo)}
-          leaving={shellLeaving}
-          onLeft={shellGone}
-          onMenu={(x, y) => setMenu({ x, y })}
-          onExit={endShell}
-        />
-      )}
+      <Suspense fallback={null}>
+        {toys.billiards && (
+          <Billiards
+            leaving={leaving}
+            onLeft={billiardsGone}
+            onMenu={(x, y) => setMenu({ x, y })}
+            onExit={endBilliards}
+          />
+        )}
+        {toys.bubbles && (
+          <Bubbles
+            leaving={bubblesLeaving}
+            onLeft={bubblesGone}
+            onMenu={(x, y) => setMenu({ x, y })}
+            onExit={endBubbles}
+          />
+        )}
+        {toys.shell && person.photo && (
+          <ShellGame
+            photo={asset(person.photo)}
+            leaving={shellLeaving}
+            onLeft={shellGone}
+            onMenu={(x, y) => setMenu({ x, y })}
+            onExit={endShell}
+          />
+        )}
+      </Suspense>
       <div>
         {featured && (
           <p className={styles.eyebrow}>{t(`people.role.${person.role}`)}</p>
