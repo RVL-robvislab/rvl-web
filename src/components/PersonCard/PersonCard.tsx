@@ -16,6 +16,7 @@ import styles from "./PersonCard.module.css";
 const Billiards = lazy(() => import("../../easterEggs/Billiards"));
 const Bubbles = lazy(() => import("../../easterEggs/Bubbles"));
 const ShellGame = lazy(() => import("../../easterEggs/ShellGame"));
+const Tetris = lazy(() => import("../../easterEggs/Tetris"));
 
 const linkLabels = { email: "Email", scholar: "Scholar", github: "GitHub" } as const;
 
@@ -80,10 +81,12 @@ export default function PersonCard({
     billiards: false,
     bubbles: false,
     shell: false,
+    tetris: false,
   });
   const [leaving, setLeaving] = useState(false);
   const [bubblesLeaving, setBubblesLeaving] = useState(false);
   const [shellLeaving, setShellLeaving] = useState(false);
+  const [tetrisLeaving, setTetrisLeaving] = useState(false);
   const speed = useSpinBounce(photo, toys.spin, toys.bounce);
   const closeMenu = useCallback(() => setMenu(null), []);
   const endBilliards = useCallback(() => setLeaving(true), []);
@@ -101,17 +104,24 @@ export default function PersonCard({
     setShellLeaving(false);
     setToys((on) => ({ ...on, shell: false }));
   }, []);
+  const endTetris = useCallback(() => setTetrisLeaving(true), []);
+  const tetrisGone = useCallback(() => {
+    setTetrisLeaving(false);
+    setToys((on) => ({ ...on, tetris: false }));
+  }, []);
   const pickToy = (toy: Toy) => {
     // Picking a toy that is on resets it. One game at a time.
     if (toy === "billiards" && toys.billiards) endBilliards();
     else if (toy === "bubbles" && toys.bubbles) endBubbles();
     else if (toy === "shell" && toys.shell) endShell();
-    else if (toy === "billiards" || toy === "bubbles" || toy === "shell")
+    else if (toy === "tetris" && toys.tetris) endTetris();
+    else if (toy !== "spin" && toy !== "bounce")
       setToys((on) => ({
         ...on,
         billiards: toy === "billiards",
         bubbles: toy === "bubbles",
         shell: toy === "shell",
+        tetris: toy === "tetris",
       }));
     else setToys((on) => ({ ...on, [toy]: !on[toy] }));
   };
@@ -120,6 +130,7 @@ export default function PersonCard({
     if (toys.billiards) endBilliards();
     if (toys.bubbles) endBubbles();
     if (toys.shell) endShell();
+    if (toys.tetris) endTetris();
     setDodge({ x: 0, y: 0 });
     setMisses(0);
     setTaunting(false);
@@ -247,6 +258,7 @@ export default function PersonCard({
             billiards: toys.billiards && !leaving,
             bubbles: toys.bubbles && !bubblesLeaving,
             shell: toys.shell && !shellLeaving,
+            tetris: toys.tetris && !tetrisLeaving,
           }}
           onPick={pickToy}
           onResetAll={resetAll}
@@ -277,6 +289,14 @@ export default function PersonCard({
             onLeft={shellGone}
             onMenu={(x, y) => setMenu({ x, y })}
             onExit={endShell}
+          />
+        )}
+        {toys.tetris && (
+          <Tetris
+            leaving={tetrisLeaving}
+            onLeft={tetrisGone}
+            onMenu={(x, y) => setMenu({ x, y })}
+            onExit={endTetris}
           />
         )}
       </Suspense>

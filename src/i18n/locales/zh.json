@@ -220,7 +220,10 @@
     "bubblesHint": "選 3–6 位成員來消除",
     "shell": "猜猜老師在哪裡",
     "shellReset": "重置猜老師",
-    "shellHint": "跟著杯子，找出老師"
+    "shellHint": "跟著杯子，找出老師",
+    "tetris": "俄羅斯方塊",
+    "tetrisReset": "重置俄羅斯方塊",
+    "tetrisHint": "把實驗室的臉疊起來消掉"
   },
   "bubbles": {
     "pickHeading": "泡泡龍：選泡泡",
@@ -258,5 +261,34 @@
     "keys": "點杯子，或按鍵盤 1、2、3（由左到右）",
     "result": "你闖過了 {{count}} 關",
     "record": "🎉 新紀錄！"
+  },
+  "tetris": {
+    "pickHeading": "俄羅斯方塊：選臉",
+    "pickRule": "挑 1–{{max}} 位成員，七種方塊輪流換上他們的臉；老師會在井裡散步。",
+    "picked": "已選 {{picked}} / {{max}}",
+    "start": "開始！",
+    "exit": "結束俄羅斯方塊",
+    "score": "分數",
+    "lines": "行數",
+    "level": "等級",
+    "hold": "保留",
+    "next": "下一個",
+    "linesShort": "{{count}} 行",
+    "pause": "暫停",
+    "resume": "繼續",
+    "paused": "暫停中，按 P 或「繼續」",
+    "help": "鍵盤：← → 移動、↑ 或 X 旋轉、Z 反轉、↓ 加速下落、空白鍵直接落下、C 保留、P 暫停。手機請用下方按鈕。排滿一行就消除，一次消越多行分數越高，每 10 行速度加快。老師會在方塊堆上散步，看到方塊要落到他頭上就會逃；還是砸中他的話有額外加分。",
+    "lost": "🧱 疊到頂了",
+    "resultLine": "{{name}}：{{score}} 分，消了 {{lines}} 行",
+    "repick": "換一組",
+    "controls": "操作按鈕",
+    "left": "左移",
+    "right": "右移",
+    "turn": "旋轉",
+    "down": "加速下落",
+    "drop": "直接落下",
+    "sharedBoard": "所有人共用的排行榜（分數高者在前）",
+    "localBoard": "目前只存在這台電腦的瀏覽器裡（分數高者在前）",
+    "walker": "在井裡散步"
   }
 }

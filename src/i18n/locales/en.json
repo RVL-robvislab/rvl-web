@@ -221,7 +221,10 @@
     "bubblesHint": "Pop 3–6 members' faces",
     "shell": "Where's the professor?",
     "shellReset": "Reset cups game",
-    "shellHint": "Follow the cups, find the professor"
+    "shellHint": "Follow the cups, find the professor",
+    "tetris": "Tetris",
+    "tetrisReset": "Reset Tetris",
+    "tetrisHint": "Stack the lab's faces, clear lines"
   },
   "bubbles": {
     "pickHeading": "Bubble shooter: pick faces",
@@ -262,5 +265,35 @@
     "result_one": "You cleared {{count}} level",
     "result_other": "You cleared {{count}} levels",
     "record": "🎉 New record!"
+  },
+  "tetris": {
+    "pickHeading": "Tetris: pick faces",
+    "pickRule": "Pick 1–{{max}} members; the seven shapes take turns wearing their faces. The professor wanders the well.",
+    "picked": "{{picked}} / {{max}} picked",
+    "start": "Start!",
+    "exit": "Quit Tetris",
+    "score": "Score",
+    "lines": "Lines",
+    "level": "Level",
+    "hold": "Hold",
+    "next": "Next",
+    "linesShort_one": "{{count}} line",
+    "linesShort_other": "{{count}} lines",
+    "pause": "Pause",
+    "resume": "Resume",
+    "paused": "Paused — press P or Resume",
+    "help": "Keyboard: ← → move, ↑ or X turn, Z turn back, ↓ soft drop, space hard drop, C hold, P pause. On a phone, use the buttons under the well. Fill a row to clear it; clearing more rows at once scores more, and every 10 lines speeds things up. The professor strolls about on the stack and runs from where your piece will land; land a piece on him anyway for bonus points.",
+    "lost": "🧱 Stacked to the top",
+    "resultLine": "{{name}}: {{score}} points, {{lines}} lines",
+    "repick": "New faces",
+    "controls": "Controls",
+    "left": "Move left",
+    "right": "Move right",
+    "turn": "Turn",
+    "down": "Soft drop",
+    "drop": "Hard drop",
+    "sharedBoard": "Shared by everyone (highest score first)",
+    "localBoard": "Saved in this browser only (highest score first)",
+    "walker": "Wanders the well"
   }
 }
