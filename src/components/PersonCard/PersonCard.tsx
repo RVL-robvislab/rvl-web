@@ -67,6 +67,13 @@ export default function PersonCard({
   const photo = useRef<HTMLSpanElement>(null);
   const [santa] = useState(() => dodges && isChristmasSeason());
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  // iOS Safari never fires contextmenu, so a touch long-press opens the menu too.
+  const press = useRef<{ timer: number; x: number; y: number; opened: boolean } | null>(
+    null,
+  );
+  const cancelPress = () => {
+    if (press.current) window.clearTimeout(press.current.timer);
+  };
   const [toys, setToys] = useState<Record<Toy, boolean>>({
     spin: false,
     bounce: false,
@@ -149,9 +156,43 @@ export default function PersonCard({
                 }
               : undefined
           }
+          onPointerDown={
+            dodges
+              ? (event) => {
+                  if (event.pointerType === "mouse") return;
+                  const { clientX: x, clientY: y } = event;
+                  cancelPress();
+                  press.current = {
+                    x,
+                    y,
+                    opened: false,
+                    timer: window.setTimeout(() => {
+                      if (press.current) press.current.opened = true;
+                      setMenu({ x, y });
+                    }, 500),
+                  };
+                }
+              : undefined
+          }
+          onPointerMove={(event) => {
+            // A finger that moves is scrolling, not pressing.
+            const start = press.current;
+            if (
+              start &&
+              Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10
+            )
+              cancelPress();
+          }}
+          onPointerUp={cancelPress}
+          onPointerCancel={cancelPress}
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
+            // The release that ends a long-press is not a tap.
+            if (press.current?.opened) {
+              press.current = null;
+              return;
+            }
             if (dodges) {
               const rect = event.currentTarget.getBoundingClientRect();
               const next = nextDodge(event.currentTarget, dodge);

@@ -244,6 +244,7 @@
   .pickBody .roster,
   .pickBody .ranking {
     max-height: none;
+    min-height: auto;
     overflow: visible;
   }
 }
@@ -315,6 +316,8 @@
 /* ---------- playing ---------- */
 
 .machine {
+  /* Wide enough for the top bar even when a short screen shrinks the field. */
+  min-width: min(360px, calc(100vw - 24px));
   overflow: hidden;
   border-radius: 20px;
   background: #0b1a3e;
@@ -376,6 +379,7 @@
 
 .field {
   position: relative;
+  margin-inline: auto;
   overflow: hidden;
   background:
     radial-gradient(80% 60% at 50% 0%, rgb(52 103 244 / 0.25), transparent 70%), #0e2150;
@@ -565,7 +569,7 @@
   font-weight: 700;
 }
 
-@media (width <= 480px) {
+@media (width <= 480px), (height <= 480px) {
   .top .heading {
     display: none;
   }

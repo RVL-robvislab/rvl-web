@@ -63,8 +63,14 @@ interface Field {
 }
 
 function makeField(): Field {
-  const w = Math.min(520, window.innerWidth - 24);
-  const r = w / (COLS * 2);
+  // Bubble size from the width, but small enough that 20 radii fit the height:
+  // the starting rows (~9r), room to play, the red line and the shooter (~3.4r).
+  // Otherwise a landscape phone starts with bubbles already past the line.
+  const r = Math.min(
+    Math.min(520, window.innerWidth - 24) / (COLS * 2),
+    (window.innerHeight - 24 - 64) / 20,
+  );
+  const w = r * COLS * 2;
   const h = Math.min(window.innerHeight - 24 - 64, r * 2 * 14);
   return {
     w,
@@ -759,7 +765,11 @@ export default function Bubbles({
                 <img src={photoOf(loaded.next)} alt="" draggable={false} />
               </div>
             </div>
-            <p className={styles.status} style={{ top: shooterY - r * 0.6 }}>
+            {/* Right of the shooter, growing upward when it wraps on narrow screens. */}
+            <p
+              className={styles.status}
+              style={{ bottom: h - shooterY - r * 0.9, maxWidth: w / 2 - r * 1.4 - 12 }}
+            >
               {t("bubbles.dropIn", { count: DROP_AFTER - tally.current.misses })}
               <br />
               {t("bubbles.bombIn", { count: bombIn })}
