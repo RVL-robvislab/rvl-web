@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import {
   BUG_FROM,
+  FIELD,
   ITEM_TTL,
   MIN_LENGTH,
   SIZE,
@@ -70,6 +71,7 @@ const square: Snake = {
   eaten: 0,
   score: 0,
   alive: true,
+  won: false,
   item: null,
   effect: null,
   steps: 0,
@@ -158,5 +160,44 @@ assert.ok(
 // The bug only turns up once the game is under way.
 assert.ok(!itemPool(BUG_FROM - 1).includes("bug"));
 assert.ok(itemPool(BUG_FROM).includes("bug"));
+
+// A missing professor comes back on a free cell, off the snake and any item.
+const missing = step(
+  { ...first, food: null, item: { kind: "nap", at: [1, 1], ttl: 5 } },
+  0,
+  zero,
+);
+assert.ok(missing.food);
+assert.ok(
+  ![...missing.body, [1, 1]].some(
+    (c) => c[0] === missing.food![0] && c[1] === missing.food![1],
+  ),
+);
+
+// Filling the field wins. A path over every inside cell, row by row; the
+// snake covers all but the last cell, where the professor stands.
+const path: [number, number][] = [];
+for (let y = 1; y < SIZE - 1; y++) {
+  for (let i = 1; i < SIZE - 1; i++) path.push([y % 2 ? i : SIZE - 1 - i, y]);
+}
+assert.equal(path.length, FIELD);
+const last = path[FIELD - 1];
+const nearlyFull: Snake = {
+  ...first,
+  body: path.slice(0, -1).reverse(),
+  dir: 2,
+  food: last,
+};
+assert.equal(nearlyFull.body[0][1], last[1]);
+assert.equal(
+  nearlyFull.body[0][0] - 1,
+  last[0],
+  "the head is just east of the last cell",
+);
+const filled = step(nearlyFull, 2, zero);
+assert.equal(filled.alive, true);
+assert.equal(filled.won, true);
+assert.equal(filled.food, null);
+assert.equal(step(filled, 2, zero), filled, "nothing moves once won");
 
 console.log("check:snake ok");

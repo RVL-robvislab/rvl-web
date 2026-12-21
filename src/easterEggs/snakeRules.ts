@@ -9,6 +9,10 @@
  * doubles what a catch is worth; a nap slows it down; a bug (only once the
  * game is under way) swaps left and right. Timed effects last a number of
  * steps, one at a time: a new one replaces the old.
+ *
+ * Whenever the professor is missing (no room when he was caught, or his cell
+ * taken by an item) he comes back on the next free cell. A snake that fills
+ * the whole field has won.
  */
 
 export const SIZE = 16;
@@ -54,6 +58,8 @@ export const BUG_FROM = 5;
 /** A deadline extension cuts this many segments, never below MIN_LENGTH. */
 export const CUT = 3;
 export const MIN_LENGTH = 3;
+/** Cells inside the walls: a snake this long fills the field. */
+export const FIELD = (SIZE - 2) ** 2;
 
 export interface Snake {
   /** Head first. */
@@ -65,6 +71,8 @@ export interface Snake {
   /** Points: one a catch, two under coffee. */
   score: number;
   alive: boolean;
+  /** The snake fills the field: the game is over, and won. */
+  won: boolean;
   item: Item | null;
   effect: Effect | null;
   steps: number;
@@ -107,6 +115,7 @@ export function start(random: () => number): Snake {
     eaten: 0,
     score: 0,
     alive: true,
+    won: false,
     item: null,
     effect: null,
     steps: 0,
@@ -115,7 +124,7 @@ export function start(random: () => number): Snake {
 
 /** One step forward in `dir`: eat, pick up, grow, or crash. */
 export function step(snake: Snake, dir: Dir, random: () => number): Snake {
-  if (!snake.alive) return snake;
+  if (!snake.alive || snake.won) return snake;
   const [hx, hy] = snake.body[0];
   const head: Cell = [hx + STEP[dir][0], hy + STEP[dir][1]];
   const eats = snake.food !== null && same(head, snake.food);
@@ -144,7 +153,10 @@ export function step(snake: Snake, dir: Dir, random: () => number): Snake {
 
   const score = snake.score + (eats ? (snake.effect?.kind === "coffee" ? 2 : 1) : 0);
   const eaten = snake.eaten + (eats ? 1 : 0);
-  const food = eats ? freeCell(item ? [...body, item.at] : body, random) : snake.food;
+  const food =
+    eats || !snake.food
+      ? freeCell(item ? [...body, item.at] : body, random)
+      : snake.food;
   const steps = snake.steps + 1;
 
   if (!item && steps % SPAWN_EVERY === 0) {
@@ -154,7 +166,8 @@ export function step(snake: Snake, dir: Dir, random: () => number): Snake {
     if (at) item = { kind, at, ttl: ITEM_TTL };
   }
 
-  return { body, dir, food, eaten, score, alive: true, item, effect, steps };
+  const won = body.length >= FIELD;
+  return { body, dir, food, eaten, score, alive: true, won, item, effect, steps };
 }
 
 /**

@@ -136,6 +136,8 @@ export default function Snake({
   const [phase, setPhase] = useState<Phase>("intro");
   const [eaten, setEaten] = useState(0);
   const [score, setScore] = useState(0);
+  /** The last game ended with the field full, not a crash. */
+  const [won, setWon] = useState(false);
   /** The timed effect in play, for the badge over the view. */
   const [effect, setEffect] = useState<Effect | null>(null);
   /** While the bug is on, left and right are swapped. */
@@ -238,9 +240,10 @@ export default function Snake({
         setScore(snake.score);
         setEffect(snake.effect);
         swapped.current = snake.effect?.kind === "bug";
-        if (!snake.alive) {
+        if (!snake.alive || snake.won) {
           draw(1);
-          say("overQuips", now);
+          say(snake.won ? "wonQuips" : "overQuips", now);
+          setWon(snake.won);
           end(snake.score);
           return;
         }
@@ -437,6 +440,7 @@ export default function Snake({
   const play = () => {
     setEaten(0);
     setScore(0);
+    setWon(false);
     setEffect(null);
     setQuip(null);
     setNewRecord(false);
@@ -519,7 +523,9 @@ export default function Snake({
             <div className={styles.cover}>
               {phase === "over" && (
                 <>
-                  <p className={styles.over}>{t("snake.over")}</p>
+                  <p className={won ? styles.won : styles.over}>
+                    {won ? t("snake.won") : t("snake.over")}
+                  </p>
                   {quip && <p className={styles.said}>{quip.text}</p>}
                   <p>{t("snake.result", { count: eaten, score })}</p>
                   {newRecord && <p className={styles.record}>{t("snake.record")}</p>}

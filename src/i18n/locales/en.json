@@ -334,6 +334,8 @@
       "bug": [
         "Student: It's not a bug, it's a feature… why are left and right swapped?"
       ]
-    }
+    },
+    "won": "🎓 Field full!",
+    "wonQuips": ["Prof: All right, you can graduate."]
   }
 }
