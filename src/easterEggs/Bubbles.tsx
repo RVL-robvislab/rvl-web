@@ -12,6 +12,7 @@ import { useLocalizedPath } from "../i18n/useLocalizedPath";
 import { type Candidate, gatherCandidates } from "./candidates";
 import { type BubbleBoard, loadBubbleBoard, saveBubbleScore } from "./bubbleBoard";
 import { isAllowedName, rememberName, rememberedName } from "./leaderboard";
+import { useModalFocus } from "./useModalFocus";
 import styles from "./Bubbles.module.css";
 
 /*
@@ -109,6 +110,8 @@ export default function Bubbles({
     board: BubbleBoard | null;
   } | null>(null);
   const field = useRef<Field>(makeField());
+  const dialog = useRef<HTMLDivElement>(null);
+  useModalFocus(dialog);
   const grid = useRef<(Cell | null)[][]>([]);
   const parity = useRef(0);
   const kinds = useRef<Candidate[]>([]);
@@ -546,6 +549,7 @@ export default function Bubbles({
 
   return createPortal(
     <div
+      ref={dialog}
       className={`${styles.overlay} ${phase === "leave" ? styles.fading : ""}`}
       role="dialog"
       aria-modal="true"

@@ -27,6 +27,15 @@ export type ContentSources = {
   professor: string;
 };
 
+function rejectDuplicateIds(items: readonly { id: string }[], filename: string) {
+  const seen = new Set<string>();
+  for (const { id } of items) {
+    if (seen.has(id))
+      throw new Error(`${filename} has more than one entry with id "${id}"`);
+    seen.add(id);
+  }
+}
+
 function parseYaml(source: string, filename: string): unknown {
   try {
     return yaml.load(source);
@@ -57,6 +66,15 @@ export function buildContent(sources: ContentSources) {
   const projects = projectsSchema.parse(
     parseYaml(sources.projects, "content/projects.yaml"),
   );
+  // Ids link pages, presenters and publications: a copy-pasted duplicate would
+  // quietly show the wrong entry, so it fails the build instead.
+  rejectDuplicateIds(site.nav, "content/site.config.yaml (nav)");
+  rejectDuplicateIds(site.researchAreas, "content/site.config.yaml (researchAreas)");
+  rejectDuplicateIds(people, "content/people.yaml");
+  rejectDuplicateIds(datasets, "content/datasets.yaml");
+  rejectDuplicateIds(publications, "content/publications.yaml");
+  rejectDuplicateIds(projects, "content/projects.yaml");
+
   const areaIds = new Set(site.researchAreas.map((area) => area.id));
   const strayProject = projects.find(
     (project) => project.area !== undefined && !areaIds.has(project.area),

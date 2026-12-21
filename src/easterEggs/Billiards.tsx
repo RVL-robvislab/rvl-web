@@ -21,6 +21,7 @@ import {
   rememberedName,
   saveScore,
 } from "./leaderboard";
+import { useModalFocus } from "./useModalFocus";
 import styles from "./Billiards.module.css";
 
 /*
@@ -231,6 +232,8 @@ export default function Billiards({
 }) {
   const { t } = useTranslation();
   const table = useRef<Table>(makeTable());
+  const dialog = useRef<HTMLDivElement>(null);
+  useModalFocus(dialog);
   const balls = useRef<Ball[]>([]);
   const nodes = useRef(new Map<string, HTMLDivElement>());
   const [list, setList] = useState<Ball[]>([]);
@@ -656,6 +659,7 @@ export default function Billiards({
 
   return createPortal(
     <div
+      ref={dialog}
       className={`${styles.table} ${phase === "leave" ? styles.fading : ""}`}
       role="dialog"
       aria-modal="true"

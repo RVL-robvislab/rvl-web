@@ -210,11 +210,11 @@ contact:
   phoneUrl: "tel:+886-2-2771-2171,4265"
   address:
     zh: 10608台北市忠孝東路三段一號宏裕科技研究大樓 14樓 1421實驗室
-    en: Room R000, Engineering Building, University Campus, Taiwan
+    en: "Lab 1421, 14F, Hong-Yu Technology Research Building, National Taipei University of Technology, No. 1, Sec. 3, Zhongxiao E. Rd., Taipei 10608, Taiwan"
   mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8C%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E5%AE%8F%E8%A3%95%E7%A7%91%E6%8A%80%E7%A0%94%E7%A9%B6%E5%A4%A7%E6%A8%93"
   mapEmbedUrl: "https://www.google.com/maps?q=%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8C%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E5%AE%8F%E8%A3%95%E7%A7%91%E6%8A%80%E7%A0%94%E7%A9%B6%E5%A4%A7%E6%A8%93&output=embed"
-social:
-  - label: GitHub
-    url: https://github.com/
-  - label: Google Scholar
-    url: https://scholar.google.com/
+# Lab profiles (GitHub, Google Scholar, …): add real links here; an empty list
+# hides the section. Example:
+#   - label: GitHub
+#     url: https://github.com/<org>
+social: []

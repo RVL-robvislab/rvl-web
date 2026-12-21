@@ -135,12 +135,23 @@ export const publicationSchema = z.object({
     .optional(),
 });
 
+/**
+ * A real calendar date that falls on a Monday. JS rolls impossible dates over
+ * (2026-02-30 → 2026-03-02, a Monday), so the date must also round-trip.
+ */
+function isRealMonday(value: string) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value &&
+    date.getUTCDay() === 1
+  );
+}
+
 const mondaySchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date")
-  .refine((value) => new Date(`${value}T00:00:00Z`).getUTCDay() === 1, {
-    message: "Must be a Monday",
-  });
+  .refine(isRealMonday, { message: "Must be a real date that is a Monday" });
 
 const talkSchema = z.object({
   presenter: z.string().min(1),
@@ -167,9 +178,7 @@ export const scheduleEntrySchema = z.object({
   weekOf: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date")
-    .refine((value) => new Date(`${value}T00:00:00Z`).getUTCDay() === 1, {
-      message: "weekOf must be a Monday",
-    }),
+    .refine(isRealMonday, { message: "weekOf must be a real date that is a Monday" }),
   track: z.enum(["A", "B"]),
   presenterId: z.string().min(1),
   paper: z.object({
