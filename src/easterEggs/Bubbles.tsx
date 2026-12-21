@@ -11,7 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
 import { type Candidate, gatherCandidates } from "./candidates";
 import { type BubbleBoard, loadBubbleBoard, saveBubbleScore } from "./bubbleBoard";
-import { rememberName, rememberedName } from "./leaderboard";
+import { isAllowedName, rememberName, rememberedName } from "./leaderboard";
 import styles from "./Bubbles.module.css";
 
 /*
@@ -574,8 +574,15 @@ export default function Bubbles({
               placeholder={t("play.namePlaceholder")}
               autoComplete="nickname"
               onChange={(event) => setPlayer(event.target.value)}
+              aria-invalid={!isAllowedName(player)}
+              aria-describedby={isAllowedName(player) ? undefined : "rvl-name-rule"}
             />
           </label>
+          {!isAllowedName(player) && (
+            <p id="rvl-name-rule" className={styles.nameRule} role="status">
+              {t("play.nameRule")}
+            </p>
+          )}
           <p className={styles.rule}>
             {t("bubbles.pickRule", { min: MIN_PICK, max: MAX_PICK })}
             <strong>

@@ -195,6 +195,7 @@
     "again": "再來一局",
     "playerName": "玩家名稱",
     "namePlaceholder": "輸入名字才能上排行榜",
+    "nameRule": "名字只能用文字、數字、空白、- 和 _",
     "needName": "請先輸入名字",
     "remaining": "剩餘",
     "quitHome": "中止比賽，回首頁",

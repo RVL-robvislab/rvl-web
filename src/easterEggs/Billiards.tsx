@@ -15,6 +15,7 @@ import SantaHat from "./SantaHat";
 import { isChristmasSeason } from "./season";
 import {
   type Board,
+  isAllowedName,
   loadBoard,
   rememberName,
   rememberedName,
@@ -773,8 +774,15 @@ export default function Billiards({
               autoComplete="nickname"
               onChange={(event) => setPlayer(event.target.value)}
               onKeyDown={(event) => event.stopPropagation()}
+              aria-invalid={!isAllowedName(player)}
+              aria-describedby={isAllowedName(player) ? undefined : "rvl-name-rule"}
             />
           </label>
+          {!isAllowedName(player) && (
+            <p id="rvl-name-rule" className={styles.nameRule} role="status">
+              {t("play.nameRule")}
+            </p>
+          )}
           <div
             className={styles.games}
             role="radiogroup"

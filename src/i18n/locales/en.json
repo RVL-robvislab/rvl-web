@@ -196,6 +196,7 @@
     "again": "Play again",
     "playerName": "Player",
     "namePlaceholder": "Your name for the leaderboard",
+    "nameRule": "Letters, numbers, spaces, - and _ only",
     "needName": "Enter your name first",
     "remaining": "Left",
     "quitHome": "Quit to home page",

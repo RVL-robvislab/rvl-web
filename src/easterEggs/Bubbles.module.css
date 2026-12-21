@@ -98,6 +98,17 @@
   font-weight: 600;
 }
 
+.nameField input[aria-invalid="true"] {
+  border-color: #ff8a8a;
+}
+
+/* Shown under the name while it has characters the shared board refuses. */
+.nameRule {
+  margin: -6px 0 12px;
+  color: #ffb4b4;
+  font-size: 0.78rem;
+}
+
 .nameField input:focus {
   border-color: #ffd34d;
   outline: none;

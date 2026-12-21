@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "bun run lint:copy && bun run lint:content && bun run lint:motion && bun run check:week",
+    "prebuild": "bun run lint:copy && bun run lint:content && bun run lint:motion && bun run check:week && bun run check:board",
     "build": "tsc -b && vite build",
     "lint:copy": "bun scripts/lint-copy.ts",
     "lint:content": "bun scripts/check-content.ts",
@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview",
-    "check:week": "bun scripts/check-week.ts"
+    "check:week": "bun scripts/check-week.ts",
+    "check:board": "bun scripts/check-board.ts"
   },
   "dependencies": {
     "i18next": "^25.3.2",
