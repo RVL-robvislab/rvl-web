@@ -17,6 +17,7 @@ const Billiards = lazy(() => import("../../easterEggs/Billiards"));
 const Bubbles = lazy(() => import("../../easterEggs/Bubbles"));
 const ShellGame = lazy(() => import("../../easterEggs/ShellGame"));
 const Tetris = lazy(() => import("../../easterEggs/Tetris"));
+const Snake = lazy(() => import("../../easterEggs/Snake"));
 
 /*
  * Inside a game, a long press on a touch screen fires `contextmenu` too (on
@@ -97,11 +98,13 @@ export default function PersonCard({
     bubbles: false,
     shell: false,
     tetris: false,
+    snake: false,
   });
   const [leaving, setLeaving] = useState(false);
   const [bubblesLeaving, setBubblesLeaving] = useState(false);
   const [shellLeaving, setShellLeaving] = useState(false);
   const [tetrisLeaving, setTetrisLeaving] = useState(false);
+  const [snakeLeaving, setSnakeLeaving] = useState(false);
   const speed = useSpinBounce(photo, toys.spin, toys.bounce);
   const closeMenu = useCallback(() => setMenu(null), []);
   const gameMenu = (x: number, y: number) => {
@@ -127,12 +130,18 @@ export default function PersonCard({
     setTetrisLeaving(false);
     setToys((on) => ({ ...on, tetris: false }));
   }, []);
+  const endSnake = useCallback(() => setSnakeLeaving(true), []);
+  const snakeGone = useCallback(() => {
+    setSnakeLeaving(false);
+    setToys((on) => ({ ...on, snake: false }));
+  }, []);
   const pickToy = (toy: Toy) => {
     // Picking a toy that is on resets it. One game at a time.
     if (toy === "billiards" && toys.billiards) endBilliards();
     else if (toy === "bubbles" && toys.bubbles) endBubbles();
     else if (toy === "shell" && toys.shell) endShell();
     else if (toy === "tetris" && toys.tetris) endTetris();
+    else if (toy === "snake" && toys.snake) endSnake();
     else if (toy !== "spin" && toy !== "bounce")
       setToys((on) => ({
         ...on,
@@ -140,6 +149,7 @@ export default function PersonCard({
         bubbles: toy === "bubbles",
         shell: toy === "shell",
         tetris: toy === "tetris",
+        snake: toy === "snake",
       }));
     else setToys((on) => ({ ...on, [toy]: !on[toy] }));
   };
@@ -149,6 +159,7 @@ export default function PersonCard({
     if (toys.bubbles) endBubbles();
     if (toys.shell) endShell();
     if (toys.tetris) endTetris();
+    if (toys.snake) endSnake();
     setDodge({ x: 0, y: 0 });
     setMisses(0);
     setTaunting(false);
@@ -277,6 +288,7 @@ export default function PersonCard({
             bubbles: toys.bubbles && !bubblesLeaving,
             shell: toys.shell && !shellLeaving,
             tetris: toys.tetris && !tetrisLeaving,
+            snake: toys.snake && !snakeLeaving,
           }}
           onPick={pickToy}
           onResetAll={resetAll}
@@ -315,6 +327,14 @@ export default function PersonCard({
             onLeft={tetrisGone}
             onMenu={gameMenu}
             onExit={endTetris}
+          />
+        )}
+        {toys.snake && (
+          <Snake
+            leaving={snakeLeaving}
+            onLeft={snakeGone}
+            onMenu={gameMenu}
+            onExit={endSnake}
           />
         )}
       </Suspense>

@@ -11,7 +11,7 @@ RVL (Robot Vision Lab) lab website. The v0.1.1 redesign (design B, showcase) was
 ```
 bun install
 bun run dev            # vite dev server
-bun run build          # prebuild runs lint:copy, lint:content, lint:motion, check:week, check:board, check:tetris; then tsc -b && vite build
+bun run build          # prebuild runs lint:copy, lint:content, lint:motion, check:week, check:board, check:tetris, check:snake; then tsc -b && vite build
 bun run lint           # eslint
 bun run format         # prettier --write
 bun run lint:copy      # copy budget for content/*.yaml + locales
@@ -20,6 +20,7 @@ bun run lint:motion    # no rAF loops, canvas, or infinite animations in src/ (s
 bun run check:week     # self-check for src/utils/week.ts date semantics
 bun run check:board    # self-check for the leaderboard Functions against an in-memory KV
 bun run check:tetris   # self-check for the Tetris rules (src/easterEggs/tetrisRules.ts)
+bun run check:snake    # self-check for the first-person snake rules (src/easterEggs/snakeRules.ts)
 ```
 
 ## Tech Stack

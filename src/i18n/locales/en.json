@@ -224,7 +224,10 @@
     "shellHint": "Follow the cups, find the professor",
     "tetris": "Tetris",
     "tetrisReset": "Reset Tetris",
-    "tetrisHint": "Stack the lab's faces, clear lines"
+    "tetrisHint": "Stack the lab's faces, clear lines",
+    "snake": "3D Snake",
+    "snakeReset": "Reset 3D Snake",
+    "snakeHint": "Chase the professor through your own maze"
   },
   "bubbles": {
     "pickHeading": "Bubble shooter: pick faces",
@@ -295,5 +298,42 @@
     "sharedBoard": "Shared by everyone (highest score first)",
     "localBoard": "Saved in this browser only (highest score first)",
     "walker": "Wanders the well"
+  },
+  "snake": {
+    "start": "Start!",
+    "exit": "End 3D Snake",
+    "best": "Best",
+    "help": "← → to turn, or tap either half of the view",
+    "over": "💥 Hit a wall",
+    "result": "Caught the professor {{count}} times, {{score}} points",
+    "record": "🎉 New record!",
+    "controls": "Turn buttons",
+    "left": "Left",
+    "right": "Right",
+    "quips": [
+      "Prof: Nice result. When do we go sim-to-real?",
+      "Prof: Come meet me at 15:00 and walk me through it.",
+      "Prof: Just one more tweak to this figure. (Version 10)",
+      "Prof: Not bad. Go make me a slide deck on it.",
+      "Prof: What we build has to have real-world value.",
+      "Prof: Try the small arena first, then the medium and large ones.",
+      "Prof: Send me something to look at the day after tomorrow.",
+      "Prof: This is actually a little awkward."
+    ],
+    "overQuips": [
+      "Student: Hit a wall, just like my experiments.",
+      "Student: It's fine, I'll just report progress next week.",
+      "Student: Time for a mighty power nap.",
+      "Student: My defense is indefensible."
+    ],
+    "score": "Score",
+    "pickup": {
+      "deadline": ["Prof: Fine, next week then."],
+      "coffee": ["Student: Caffeine online. Double points!"],
+      "nap": ["Student: Time for a mighty power nap."],
+      "bug": [
+        "Student: It's not a bug, it's a feature… why are left and right swapped?"
+      ]
+    }
   }
 }
