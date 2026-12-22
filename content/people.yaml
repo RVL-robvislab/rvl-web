@@ -388,8 +388,8 @@
   photo: /images/people/yi-chang-tsai.webp
   graduated: 2024
   title:
-    zh: "碩士"
-    en: "M.S."
+    zh: "碩士 · 鈺登"
+    en: "M.S. · Yudeng"
 - id: heng-chih-hsiao
   name:
     zh: "蕭恒智"
@@ -408,8 +408,8 @@
   photo: /images/people/ching-lun-lin.webp
   graduated: 2024
   title:
-    zh: "碩士"
-    en: "M.S."
+    zh: "碩士 · 西門子"
+    en: "M.S. · Siemens"
 - id: xi-sheng-zhang
   name:
     zh: "張席盛"
@@ -418,8 +418,8 @@
   photo: /images/people/xi-sheng-zhang.webp
   graduated: 2024
   title:
-    zh: "碩士"
-    en: "M.S."
+    zh: "碩士 · 友達"
+    en: "M.S. · AUO"
 - id: kai-chen-kang
   name:
     zh: "康愷辰"
@@ -477,8 +477,8 @@
   photo: /images/people/yu-chin-lin.webp
   graduated: 2023
   title:
-    zh: "碩士"
-    en: "M.S."
+    zh: "碩士 · 安矽思"
+    en: "M.S. · Ansys"
 - id: chu-an-pai
   name:
     zh: "白筑安"
@@ -487,8 +487,8 @@
   photo: /images/people/chu-an-pai.webp
   graduated: 2023
   title:
-    zh: "碩士"
-    en: "M.S."
+    zh: "碩士 · 瑞傳"
+    en: "M.S. · Portwell"
 - id: hsin-ying-huang
   name:
     zh: "黃馨瑩"
@@ -517,8 +517,8 @@
   photo: /images/people/li-chia-kuo.webp
   graduated: 2023
   title:
-    zh: "碩士 · 正文"
-    en: "M.S. · Gemtek"
+    zh: "碩士 · 鈺登"
+    en: "M.S. · Yudeng"
 - id: yan-hsun-huang
   name:
     zh: "黃彥勛"
@@ -557,8 +557,8 @@
   photo: /images/people/yong-ci-chen.webp
   graduated: 2023
   title:
-    zh: "碩士"
-    en: "M.S."
+    zh: "碩士 · 啟碁"
+    en: "M.S. · WNC"
 - id: sung-chi-yang
   name:
     zh: "楊淞淇"
@@ -637,8 +637,8 @@
   photo: /images/people/huei-fang-lin.webp
   graduated: 2022
   title:
-    zh: "碩士"
-    en: "M.S."
+    zh: "碩士 · 鴻海"
+    en: "M.S. · Foxconn"
 - id: yi-rung-lin
   name:
     zh: "林依融"
@@ -677,8 +677,8 @@
   photo: /images/people/po-yu-hsieh.webp
   graduated: 2021
   title:
-    zh: "碩士 · 工研院（研發替代役）"
-    en: "M.S. · ITRI (alternative service)"
+    zh: "碩士 · 工研院量測中心（研發替代役）"
+    en: "M.S. · ITRI CMS (alternative service)"
 - id: ming-chi-yeh
   name:
     zh: "葉洺齊"
@@ -776,8 +776,8 @@
   photo: /images/people/shih-feng-kao.webp
   graduated: 2020
   title:
-    zh: "碩士 · 台積電"
-    en: "M.S. · TSMC"
+    zh: "碩士 · 敦泰"
+    en: "M.S. · FocalTech"
 - id: yi-ting-liu
   name:
     zh: "劉奕廷"
@@ -856,8 +856,8 @@
   photo: /images/people/tien-wen-yeh.webp
   graduated: 2019
   title:
-    zh: "碩士 · 工研院"
-    en: "M.S. · ITRI"
+    zh: "碩士 · 歐特明"
+    en: "M.S. · oToBrite"
 - id: chih-yi-li
   name:
     zh: "李芝逸"
@@ -876,8 +876,8 @@
   photo: /images/people/i-tzu-chen.webp
   graduated: 2019
   title:
-    zh: "碩士 · 佳能"
-    en: "M.S. · Canon"
+    zh: "碩士 · 千竣"
+    en: "M.S. · Qianjun"
 - id: yu-kai-chen
   name:
     zh: "陳昱凱"
@@ -977,8 +977,8 @@
   role: alumni
   graduated: 2017
   title:
-    zh: "碩士 · HTC 宏達電（研發替代役）"
-    en: "M.S. · HTC (alternative service)"
+    zh: "碩士 · 高通"
+    en: "M.S. · Qualcomm"
 - id: shu-jun-huang
   name:
     zh: "黃書君"
@@ -1022,8 +1022,8 @@
   role: alumni
   graduated: 2016
   title:
-    zh: "碩士 · 大心電子"
-    en: "M.S. · Hyperstone"
+    zh: "碩士 · 慧榮"
+    en: "M.S. · Silicon Motion"
 - id: jian-he-shi
   name:
     zh: "施建合"
@@ -1049,8 +1049,8 @@
   role: alumni
   graduated: 2015
   title:
-    zh: "碩士 · 點旭"
-    en: "M.S. · Diansyu"
+    zh: "碩士 · 慧榮"
+    en: "M.S. · Silicon Motion"
 - id: yan-ru-chen
   name:
     zh: "陳妍如"
@@ -1211,8 +1211,8 @@
   role: alumni
   graduated: 2012
   title:
-    zh: "碩士 · QNAP 威聯通"
-    en: "M.S. · QNAP"
+    zh: "碩士 · 鴻海"
+    en: "M.S. · Foxconn"
 - id: yu-hsiang-lin
   name:
     zh: "林昱享"
@@ -1409,8 +1409,8 @@
   role: alumni
   graduated: 2008
   title:
-    zh: "碩士 · 耐能智慧"
-    en: "M.S. · Kneron"
+    zh: "碩士 · 聯發科"
+    en: "M.S. · MediaTek"
 - id: li-wei-kao
   name:
     zh: "高立煒"
@@ -1517,8 +1517,8 @@
   role: alumni
   graduated: 2005
   title:
-    zh: "碩士 · 安泰人壽"
-    en: "M.S. · ING Life Taiwan"
+    zh: "碩士 · 山達基"
+    en: "M.S. · Shandaji"
 - id: juang-yu-wei
   name:
     zh: "魏壯宇"
