@@ -101,7 +101,12 @@
     "projectsEyebrow": "Projects",
     "areasEyebrow": "Research",
     "teamEyebrow": "People",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "cfpEyebrow": "Call for Papers",
+    "cfpDates": "Important dates",
+    "cfpNext": "Next",
+    "cfpSubmit": "Author information",
+    "cfpSite": "Conference website"
   },
   "detail": {
     "topics": "Topics",

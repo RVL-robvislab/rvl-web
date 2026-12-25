@@ -1,0 +1,153 @@
+.section {
+  padding-top: var(--section-space);
+  scroll-margin-top: var(--header-height);
+}
+
+/* A navy card echoing the hero: soft glows, light text. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  overflow: hidden;
+  padding: clamp(28px, 4.5vw, 56px);
+  border-radius: var(--radius);
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(55% 80% at 100% 0%, rgb(52 103 244 / 0.4), transparent 70%),
+    radial-gradient(45% 70% at 0% 100%, rgb(122 76 255 / 0.3), transparent 70%);
+  color: var(--on-dark);
+}
+
+@media (max-width: 860px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  color: #8fb0ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.name {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.theme {
+  margin-top: 8px;
+  color: var(--on-dark-muted);
+  font-style: italic;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.note {
+  margin-top: 10px;
+  color: var(--on-dark-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-top: 26px;
+}
+
+.actions .secondary {
+  background: var(--on-dark);
+  box-shadow: none;
+  color: var(--navy);
+}
+
+.actions .secondary:hover {
+  background: #fff;
+}
+
+/* Important dates: a glassy panel with a vertical timeline. */
+.dates {
+  align-self: center;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: calc(var(--radius) * 0.75);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.dates h3 {
+  font-size: 1.05rem;
+}
+
+.dates ol {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dates li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.8em 1fr;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.dates li::before {
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #8fb0ff;
+  border-radius: 50%;
+  content: "";
+}
+
+.dates time {
+  color: #8fb0ff;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.past {
+  opacity: 0.45;
+}
+
+.next::before {
+  background: #8fb0ff;
+  box-shadow: 0 0 10px #8fb0ff;
+}
+
+.next span {
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 0.75rem;
+  font-style: normal;
+  vertical-align: 0.1em;
+}

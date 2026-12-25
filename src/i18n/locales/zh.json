@@ -101,7 +101,12 @@
     "projectsEyebrow": "Projects",
     "areasEyebrow": "Research",
     "teamEyebrow": "People",
-    "viewAll": "查看全部"
+    "viewAll": "查看全部",
+    "cfpEyebrow": "論文徵稿",
+    "cfpDates": "重要日期",
+    "cfpNext": "下一個",
+    "cfpSubmit": "投稿資訊",
+    "cfpSite": "研討會網站"
   },
   "detail": {
     "topics": "研究主題",

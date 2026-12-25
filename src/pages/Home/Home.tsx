@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import CallForPapers from "../../components/CallForPapers/CallForPapers";
 import PersonCard from "../../components/PersonCard/PersonCard";
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
 import ViewAll from "../../components/ViewAll/ViewAll";
@@ -68,6 +69,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {content.site.callForPapers && <CallForPapers cfp={content.site.callForPapers} />}
 
       <section id="research" className={`container ${styles.section}`}>
         <p className="eyebrow">{t("home.areasEyebrow")}</p>
