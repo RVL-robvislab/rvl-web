@@ -57,6 +57,31 @@ export const siteConfigSchema = z.object({
       }),
     )
     .min(1),
+  /**
+   * Call for papers of a conference the lab organises, shown on the home page
+   * above the research areas until `hideAfter` (the last conference day).
+   */
+  callForPapers: z
+    .object({
+      acronym: z.string().min(1),
+      name: z.string().min(1),
+      theme: z.string().min(1).optional(),
+      dates: localizedTextSchema,
+      location: localizedTextSchema,
+      hostNote: localizedTextSchema.optional(),
+      url: nonEmptyStringSchema,
+      cfpUrl: nonEmptyStringSchema.optional(),
+      hideAfter: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      deadlines: z
+        .array(
+          z.object({
+            label: localizedTextSchema,
+            date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+          }),
+        )
+        .default([]),
+    })
+    .optional(),
   contact: z.object({
     email: z.string().min(1),
     phone: z.string().min(1),

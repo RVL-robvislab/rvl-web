@@ -31,6 +31,31 @@ nav:
   - id: join
     route: /join
     label: { zh: 聯絡資訊, en: Contact }
+# 研討會徵稿：首頁「研究領域」上方的 Call for Papers 區塊，hideAfter（會議最後一天）過後自動隱藏。
+# 換下一屆時改這裡就好；整段刪掉則不顯示。
+callForPapers:
+  acronym: ARIS 2027
+  name: International Conference on Advanced Robotics and Intelligent Systems
+  theme: "Advanced Robotics and Embodied Intelligence: Towards Generalizable Real-World Deployment"
+  dates: { zh: 2027 年 8 月 25–28 日, en: 25–28 August 2027 }
+  location: { zh: 泰國普吉島, en: Phuket, Thailand }
+  hostNote:
+    zh: 由本實驗室參與主辦的國際研討會，歡迎投稿。
+    en: An international conference co-organised by our lab — submissions welcome.
+  url: https://aris-2027.org/
+  cfpUrl: https://aris-2027.org/authors
+  hideAfter: "2027-08-28"
+  deadlines:
+    - label: { zh: 開放投稿, en: Submission opens }
+      date: "2027-03-01"
+    - label: { zh: 工作坊與特別議程提案, en: Workshop & special sessions }
+      date: "2027-04-15"
+    - label: { zh: 投稿截止, en: Paper deadline }
+      date: "2027-05-01"
+    - label: { zh: 錄取通知, en: Notification }
+      date: "2027-06-30"
+    - label: { zh: 定稿上傳, en: Camera-ready }
+      date: "2027-07-15"
 # 研究領域：取自舊網站 https://ntut-rvl.github.io/web/ 的六個研究領域（GitHub ntut-rvl/web
 # src/components/Research.tsx 與 src/views/Research*Page.tsx）。中文名稱、英文簡介為轉入時補譯。
 # 點研究領域會進到 /research/<id>；works 是該領域的研究成果（標題、說明、圖片，原資料只有中文）。
