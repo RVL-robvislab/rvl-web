@@ -159,11 +159,10 @@
     "onThisPage": "On this page",
     "background": "Background",
     "toPublications": "Go to {{page}}",
-    "usPatents": "U.S. patents",
+    "patents": "Patents",
     "soundReplay": "Play again",
     "soundOn": "Sound on",
     "soundOff": "Mute",
-    "twPatents": "Taiwan (ROC) Patents",
     "present": "present"
   },
   "play": {
