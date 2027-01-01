@@ -67,10 +67,12 @@ export default function Professor() {
     { id: "conferences", items: papers.filter((item) => item.kind === "conference") },
     { id: "bookChapters", items: papers.filter((item) => item.kind === "book") },
   ].filter(({ items }) => items.length > 0);
-  // Patents by where they were granted: US first, then Taiwan (ROC).
+  // US and Taiwan (ROC) patents in one list, newest first.
   const patentGroups = [
-    { id: "usPatents", items: patents.filter((item) => item.country !== "tw") },
-    { id: "twPatents", items: patents.filter((item) => item.country === "tw") },
+    {
+      id: "patents",
+      items: [...patents].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
+    },
   ].filter(({ items }) => items.length > 0);
   const hasWorks = works.length > 0 || patents.length > 0;
 
